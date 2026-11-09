@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.mp4 binary
+# Preserve exact upstream reference bytes for recorded SHA-256 provenance.
+.agents/references/** -text
