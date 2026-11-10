@@ -7,6 +7,29 @@ import {
 } from '../../src/lib/illustrative-scenarios';
 
 describe('illustrative examples and contact handoff', () => {
+  it('assigns illustrative audience groups without restoring hidden or repurposed topics', () => {
+    const store = new DomainStore();
+    const examples = requestExamplesForServices(store.getPublic('service'));
+    expect(examples.map(({ id, audience }) => [id, audience])).toEqual([
+      ['roof-leak', 'household'],
+      ['new-gate', 'household'],
+      ['ceiling', 'household'],
+      ['door-repair', 'shop'],
+      ['fence', 'business'],
+      ['carport', 'business'],
+    ]);
+    const steel = store.listContent('service').find((item) => item.id === 'service-2')!;
+    store.mutateContent(steel.id, { action: 'hide', version: steel.version });
+    expect(
+      requestExamplesForServices(store.getPublic('service')).some(
+        (item) => item.audience === 'shop',
+      ),
+    ).toBe(false);
+    const repurposed = store
+      .getPublic('service')
+      .map((service) => ({ ...service, slug: 'new-topic' }));
+    expect(requestExamplesForServices(repurposed)).toEqual([]);
+  });
   it('suppresses curated samples when a CMS service is repurposed', () => {
     const services = new DomainStore()
       .getPublic('service')

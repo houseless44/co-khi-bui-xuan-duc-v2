@@ -1,7 +1,16 @@
 import type { ContactPrefill, PublicContent } from './types';
 
+export type RequestAudience = 'household' | 'shop' | 'business';
+
+export const requestAudienceLabels: Record<RequestAudience, string> = {
+  household: 'Hộ gia đình',
+  shop: 'Cửa hàng',
+  business: 'Doanh nghiệp',
+};
+
 export interface RequestExample {
   id: string;
+  audience: RequestAudience;
   serviceId: string;
   title: string;
   need: string;
@@ -12,6 +21,7 @@ export interface RequestExample {
 const examples: RequestExample[] = [
   {
     id: 'roof-leak',
+    audience: 'household',
     serviceId: 'service-3',
     title: 'Mái tôn bị dột khi trời mưa',
     need: 'Muốn kiểm tra nguyên nhân trước khi trao đổi phương án sửa chữa.',
@@ -21,6 +31,7 @@ const examples: RequestExample[] = [
   },
   {
     id: 'new-gate',
+    audience: 'household',
     serviceId: 'service-5',
     title: 'Làm cổng phù hợp với mặt tiền',
     need: 'Cần cân nhắc khoảng mở, sự riêng tư và cách sử dụng hằng ngày.',
@@ -30,6 +41,7 @@ const examples: RequestExample[] = [
   },
   {
     id: 'ceiling',
+    audience: 'household',
     serviceId: 'service-4',
     title: 'Hoàn thiện trần la phông',
     need: 'Muốn bố trí trần gọn gàng, có tính đến hệ thống phía trên.',
@@ -39,6 +51,7 @@ const examples: RequestExample[] = [
   },
   {
     id: 'door-repair',
+    audience: 'shop',
     serviceId: 'service-2',
     title: 'Cửa sắt đóng mở khó',
     need: 'Cần kiểm tra hiện trạng, không mặc định chỉ cần hàn lại.',
@@ -48,6 +61,7 @@ const examples: RequestExample[] = [
   },
   {
     id: 'fence',
+    audience: 'business',
     serviceId: 'service-5',
     title: 'Hàng rào cho không gian bên ngoài',
     need: 'Cân bằng ranh giới, độ thoáng và hình thức tổng thể.',
@@ -57,6 +71,7 @@ const examples: RequestExample[] = [
   },
   {
     id: 'carport',
+    audience: 'business',
     serviceId: 'service-3',
     title: 'Mái che cho khoảng để xe',
     need: 'Muốn xem xét thoát nước, lấy sáng và không gian sử dụng.',
