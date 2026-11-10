@@ -137,8 +137,8 @@ test('public page, chatbot handoff and explicit contact submission', async ({ pa
   expect(errors).toEqual([]);
 });
 
-test('desktop and mobile public layout, accessibility and reduced motion', async ({ page }) => {
-  for (const width of [320, 375, 768, 1024, 1440]) {
+for (const width of [320, 375, 768, 1024, 1440]) {
+  test(`public layout, accessibility and reduced motion at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
@@ -162,7 +162,15 @@ test('desktop and mobile public layout, accessibility and reduced motion', async
       }
       window.scrollTo(0, 0);
     });
-    await page.waitForFunction(() => [...document.images].every((image) => image.complete));
+    // Horizontal carousel slides intentionally retain lazy images off-screen.
+    await page.waitForFunction(() =>
+      [...document.images].every((image) => {
+        const rect = image.getBoundingClientRect();
+        const inViewport =
+          rect.right > 0 && rect.left < innerWidth && rect.bottom > 0 && rect.top < innerHeight;
+        return !inViewport || image.complete;
+      }),
+    );
     await page.screenshot({ path: `.artifacts/home-${width}.png`, fullPage: true });
     if (width === 320) await page.screenshot({ path: '.artifacts/home-mobile-viewport.png' });
     if (width < 800) {
@@ -171,8 +179,8 @@ test('desktop and mobile public layout, accessibility and reduced motion', async
       await page.keyboard.press('Escape');
       await expect(page.getByRole('button', { name: 'Mở điều hướng' })).toBeFocused();
     }
-  }
-});
+  });
+}
 
 test('administrator login, draft save, publication and logout through the UI', async ({ page }) => {
   await page.goto('/admin/services');

@@ -10,6 +10,15 @@ export const REQUEST_STATUSES: Record<RequestStatus, string> = {
   cancelled: 'Đã hủy',
 };
 
+export interface ContentSection {
+  heading: string;
+  body: string;
+}
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ContentDraft {
   title: string;
   slug: string;
@@ -18,6 +27,8 @@ export interface ContentDraft {
   category: string;
   image: string;
   scope: string[];
+  sections?: ContentSection[];
+  faqs?: FaqItem[];
 }
 
 export interface PublicContent extends ContentDraft {

@@ -43,6 +43,14 @@ export const contentDraftSchema = z
     category: text(80),
     image: imageSchema,
     scope: z.array(text(280)).max(12).default([]),
+    sections: z
+      .array(z.object({ heading: text(120), body: text(1200) }).strict())
+      .max(6)
+      .default([]),
+    faqs: z
+      .array(z.object({ question: text(200), answer: text(900) }).strict())
+      .max(6)
+      .default([]),
   })
   .strict();
 

@@ -46,6 +46,14 @@ export function ProjectCard({ item }: { item: PublicContent }) {
         <span className="eyebrow">{item.category}</span>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
+        <p className="project-description">{item.description}</p>
+        {item.scope.length > 0 && (
+          <ul className="project-scope">
+            {item.scope.map((entry) => (
+              <li key={entry}>{entry}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   );

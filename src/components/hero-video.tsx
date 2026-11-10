@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Illustration as Image } from '@/components/illustration';
 import { Pause, Play } from 'lucide-react';
+import { mediaPlayback } from '@/lib/media-playback';
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -17,10 +18,7 @@ export function HeroVideo() {
         setPlaying(false);
       } else {
         if (!video.getAttribute('src')) video.src = '/video/workshop.mp4';
-        video
-          .play()
-          .then(() => setPlaying(true))
-          .catch(() => setPlaying(false));
+        void mediaPlayback.play(video, true).then(setPlaying);
       }
     };
     const timer = window.setTimeout(sync, 1200);
@@ -30,6 +28,8 @@ export function HeroVideo() {
       window.clearTimeout(timer);
       media.removeEventListener('change', sync);
       desktop.removeEventListener('change', sync);
+      video.pause();
+      mediaPlayback.release(video);
     };
   }, []);
   async function toggle() {
@@ -40,8 +40,7 @@ export function HeroVideo() {
     } else {
       try {
         if (!ref.current.getAttribute('src')) ref.current.src = '/video/workshop.mp4';
-        await ref.current.play();
-        setPlaying(true);
+        setPlaying(await mediaPlayback.play(ref.current));
       } catch {
         setFailed(true);
       }
@@ -66,6 +65,16 @@ export function HeroVideo() {
             playsInline
             preload="none"
             poster="/images/workshop.jpg"
+            onPlay={() => {
+              if (ref.current && !ref.current.paused) mediaPlayback.claim(ref.current);
+              setPlaying(true);
+            }}
+            onPause={() => {
+              if (ref.current?.paused) {
+                mediaPlayback.release(ref.current);
+                setPlaying(false);
+              }
+            }}
             onError={() => setFailed(true)}
           />
         )}

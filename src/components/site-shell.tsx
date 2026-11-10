@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowUpRight, Menu, X, MoveUpRight } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChatWidget } from './chat-widget';
+import { businessProfile } from '@/lib/business-profile';
+import { MotionSystem } from './motion-system';
 
 const links = [
   ['/', 'Trang chủ'],
@@ -28,6 +30,24 @@ export function Brand() {
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (header.current) header.current.dataset.scrolled = String(window.scrollY > 24);
+    };
+    const scroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', scroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   if (pathname.startsWith('/admin')) return <>{children}</>;
   return (
     <>
@@ -42,12 +62,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Link>
         </div>
       </div>
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <div className="container header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Điều hướng chính">
             {links.map(([href, label]) => (
-              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
+              <Link
+                key={href}
+                href={href}
+                aria-current={
+                  pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
+                    ? 'page'
+                    : undefined
+                }
+              >
                 {label}
               </Link>
             ))}
@@ -82,7 +110,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Dialog.Root>
         </div>
       </header>
-      <main id="main-content">{children}</main>
+      <MotionSystem>{children}</MotionSystem>
       <footer className="site-footer">
         <div className="container footer-top">
           <div>
@@ -101,11 +129,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h3>Bắt đầu một cuộc trao đổi</h3>
-            <p>
-              Chia sẻ nhu cầu của bạn.
-              <br />
-              Chúng tôi sẽ cùng làm rõ hạng mục.
-            </p>
+            <address className="footer-address">{businessProfile.address}</address>
+            <a href={businessProfile.phoneHref}>Điện thoại: {businessProfile.phone}</a>
+            <a href={businessProfile.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook · Mở trong tab mới ↗
+            </a>
             <Link className="footer-contact" href="/contact">
               Gửi yêu cầu tư vấn <MoveUpRight size={22} />
             </Link>

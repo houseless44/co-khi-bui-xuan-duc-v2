@@ -8,6 +8,7 @@ import { ArrowLeft, Plus, Save, Send, Trash2, Undo2, EyeOff, AlertTriangle } fro
 import { MediaUpload } from './media-upload';
 import { contentDraftSchema } from '@/lib/validation';
 import type { ContentDraft, ContentKind, ContentRecord } from '@/lib/types';
+import { ContentEditorialFields } from './content-editorial-fields';
 import { useAdminSession } from './admin-shell';
 const blank: ContentDraft = {
   title: '',
@@ -503,6 +504,7 @@ function DraftFields({
           onChange={(e) => onChange({ ...value, scope: e.target.value.split('\n') })}
         />
       </div>
+      <ContentEditorialFields value={value} onChange={onChange} />
     </>
   );
 }

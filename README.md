@@ -14,6 +14,10 @@ Các lệnh:
 - `npm run dev`: loopback.
 - `npm run build`, `npm run typecheck`, `npm run lint`, `npm test`.
 - `npm run test:e2e`: trình duyệt.
+- `npm run local:setup`: tạo cấu hình local nếu chưa tồn tại.
+- `npm run local:reset`: chủ động tạo lại mật khẩu mock; cần dừng rồi khởi động lại server.
+
+Đăng nhập tại `/admin/login` bằng `LOCAL_ADMIN_EMAIL` và `LOCAL_ADMIN_PASSWORD` trong `.env.local`, mở trực tiếp bằng editor trên máy của bạn. Không in hoặc gửi các giá trị này. Xem [hướng dẫn đăng nhập/reset an toàn](docs/handover/local-admin.md).
 
 Sau build, chạy `npm start` để mở bản production tại `http://127.0.0.1:3000`; giữ server chạy khi thực hiện E2E. Playwright dùng Edge đã cài nếu có; nếu không, tải Chromium vào cache V2 với `PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright` theo cú pháp shell rồi `npx playwright install chromium`.
 

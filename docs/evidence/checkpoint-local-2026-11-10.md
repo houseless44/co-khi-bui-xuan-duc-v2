@@ -44,6 +44,8 @@ Audit finding GHSA-g3hv-75wg-m249 affected minimatch in the development lint tre
 
 ## Limits and next work
 
+Historical checkpoint below: content, media sizes and motion checks have subsequent updates in [content/motion refresh](content-motion-refresh-2026-11-10.md). Live limitations remain applicable.
+
 - Domain data, sessions, counters and budget reference are single-process memory. Restart resets them. Local image files persist separately under ignored `.artifacts/local-media`; this is not Supabase Storage.
 - Local admin uses unique credentials in ignored `.env.local`, never V1 secrets. Runtime is explicit mock opt-in, loopback scripts, hosted-provider guards; deployment remains unauthorized.
 - Chat is deterministic mock; no model, OpenAI request, credit or billing activation. Budget ledger is not a durable/distributed cost guarantee. Broader conversation, injection, failure and real-model evaluation remains pending.

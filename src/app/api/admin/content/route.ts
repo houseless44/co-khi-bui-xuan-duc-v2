@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   return handle(async () => {
     await requireAdmin(request, true);
-    const parsed = createSchema.safeParse(await readJson(request));
+    const parsed = createSchema.safeParse(await readJson(request, 131_072));
     if (!parsed.success)
       throw new DomainError('VALIDATION_ERROR', 422, 'Kiểm tra nội dung đã nhập.');
     await assertMediaReference(parsed.data.draft.image);

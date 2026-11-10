@@ -11,11 +11,11 @@ export function PageIntro({
   return (
     <section className="page-intro">
       <div className="container">
-        <div className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Đường dẫn trang">
           <Link href="/">Trang chủ</Link>
           <span>/</span>
           <span>{title}</span>
-        </div>
+        </nav>
         <span className="eyebrow">{eyebrow}</span>
         <h1>{title}</h1>
         <p>{description}</p>

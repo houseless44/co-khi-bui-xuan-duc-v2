@@ -39,11 +39,10 @@ export async function handle(work: () => unknown | Promise<unknown>) {
   }
 }
 
-export async function readJson(request: Request): Promise<unknown> {
+export async function readJson(request: Request, limit = 32_768): Promise<unknown> {
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
     throw new AppError('CONTENT_TYPE', 415, 'Yêu cầu phải sử dụng dữ liệu JSON.');
   }
-  const limit = 32_768;
   if (Number(request.headers.get('content-length')) > limit)
     throw new AppError('PAYLOAD_TOO_LARGE', 413, 'Nội dung quá dài.');
   const reader = request.body?.getReader();

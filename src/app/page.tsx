@@ -4,6 +4,11 @@ import { ArrowDown, ArrowUpRight, Check, Ruler, Hammer, Layers3 } from 'lucide-r
 import { getPublicServices, getPublicProjects } from '@/lib/content';
 import { HeroVideo } from '@/components/hero-video';
 import { ContactBand, ServiceCard, ProjectCard } from '@/components/content-cards';
+import { IllustrationVideo } from '@/components/illustration-video';
+import { FaqList } from '@/components/faq-list';
+import { generalFaqs, processSteps } from '@/lib/business-profile';
+import { RequestExamples } from '@/components/request-examples';
+import { IllustrativeFeedback } from '@/components/illustrative-feedback';
 export const dynamic = 'force-dynamic';
 export default async function Home() {
   const services = await getPublicServices();
@@ -82,10 +87,15 @@ export default async function Home() {
             </div>
           </div>
           <div className="service-grid">
-            {services.slice(0, 3).map((s, i) => (
+            {services.map((s, i) => (
               <ServiceCard key={s.id} item={s} index={i} />
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="container">
+          <RequestExamples services={services} />
         </div>
       </section>
       <section className="about-section">
@@ -144,9 +154,9 @@ export default async function Home() {
             <div>
               <span className="eyebrow">03 / GÓC THAM KHẢO</span>
               <h2>
-                Hình dung hạng mục
+                Ý tưởng cho
                 <br />
-                cho không gian của bạn.
+                không gian của bạn.
               </h2>
             </div>
             <div>
@@ -157,6 +167,30 @@ export default async function Home() {
               </p>
               <Link href="/projects" className="text-link">
                 Xem công trình minh họa <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </div>
+          <div className="inspiration-feature">
+            <IllustrationVideo
+              src="/video/craft-detail.mp4"
+              poster="/images/craft-poster.jpg"
+              title="Từ vật liệu đến từng chi tiết"
+              caption="Video minh họa công việc cơ khí. Không phải tư liệu thi công thực tế của cơ sở."
+            />
+            <div className="inspiration-copy">
+              <span className="eyebrow">NHÌN CHI TIẾT · HIỂU CÔNG NĂNG</span>
+              <h3>Ý tưởng đẹp bắt đầu từ cách bạn sử dụng.</h3>
+              <p>
+                Một cánh cổng cần khoảng mở thuận tiện. Một mái che cần quan tâm đến thoát nước và
+                khoảng lấy sáng. Một chi tiết kim loại cần hài hòa với tổng thể, đồng thời đáp ứng
+                công năng bạn mong muốn.
+              </p>
+              <p>
+                Hãy dùng hình ảnh và video như điểm khởi đầu để chia sẻ sở thích. Kích thước, vật
+                liệu và phương án cụ thể vẫn cần được kiểm tra theo từng hạng mục.
+              </p>
+              <Link href="/projects" className="text-link">
+                Tìm góc tham khảo của bạn <ArrowUpRight size={18} />
               </Link>
             </div>
           </div>
@@ -176,22 +210,28 @@ export default async function Home() {
               <br />
               Một bước rõ ràng hơn.
             </h2>
-            {[
-              ['01', 'Chia sẻ nhu cầu', 'Mô tả hạng mục, hiện trạng và điều bạn mong muốn.'],
-              [
-                '02',
-                'Làm rõ thông tin',
-                'Bổ sung khu vực, kích thước hoặc thời gian dự kiến nếu có.',
-              ],
-              ['03', 'Kết nối tư vấn', 'Gửi yêu cầu để tiếp tục trao đổi về phương án phù hợp.'],
-            ].map(([n, t, d]) => (
-              <div className="process-step" key={n}>
-                <span>{n}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
+            {processSteps.map((step, index) => (
+              <div className="process-step" key={step.title}>
+                <span>0{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="container">
+          <FaqList
+            title="Câu hỏi thường gặp"
+            intro="Một vài điều nên biết trước khi chọn dịch vụ hoặc gửi yêu cầu tư vấn."
+            items={generalFaqs}
+          />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <IllustrativeFeedback services={services} />
         </div>
       </section>
       <ContactBand />

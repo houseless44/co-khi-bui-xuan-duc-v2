@@ -5,6 +5,10 @@ import { notFound } from 'next/navigation';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { getPublicServiceBySlug } from '@/lib/content';
 import { ServiceContactButton } from '@/components/service-contact-button';
+import { FaqList } from '@/components/faq-list';
+import { businessProfile } from '@/lib/business-profile';
+import { RequestExamples } from '@/components/request-examples';
+import { IllustrativeFeedback } from '@/components/illustrative-feedback';
 export async function generateMetadata({
   params,
 }: {
@@ -23,13 +27,13 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
     <>
       <section className="page-intro">
         <div className="container">
-          <div className="breadcrumb">
+          <nav className="breadcrumb" aria-label="Đường dẫn trang">
             <Link href="/">Trang chủ</Link>
             <span>/</span>
             <Link href="/services">Dịch vụ</Link>
             <span>/</span>
             <span>{item.title}</span>
-          </div>
+          </nav>
           <span className="eyebrow">{item.category}</span>
           <h1>{item.title}</h1>
           <p>{item.summary}</p>
@@ -53,7 +57,9 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
                 <br />
                 Bắt đầu đúng hạng mục.
               </h2>
-              <p>{item.description}</p>
+              {item.description.split('\n\n').map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               {item.scope.length > 0 && (
                 <>
                   <h2>Nội dung có thể trao đổi</h2>
@@ -67,7 +73,18 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
                   </ul>
                 </>
               )}
+              {item.sections?.map((section) => (
+                <section className="service-detail-section" key={section.heading}>
+                  <h2>{section.heading}</h2>
+                  {section.body.split('\n\n').map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </section>
+              ))}
             </div>
+            {Boolean(item.faqs?.length) && (
+              <FaqList title="Câu hỏi về hạng mục này" items={item.faqs ?? []} />
+            )}
           </article>
           <aside className="detail-aside">
             <span className="eyebrow">TRAO ĐỔI VỀ HẠNG MỤC NÀY</span>
@@ -81,6 +98,9 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
               thông tin trước khi gửi.
             </p>
             <ServiceContactButton service={item} />
+            <a href={businessProfile.phoneHref} className="aside-phone">
+              Gọi {businessProfile.phone}
+            </a>
             <p className="note">
               Phương án, chi phí và thời gian cần được trao đổi trực tiếp sau khi làm rõ yêu cầu.
             </p>
@@ -88,6 +108,16 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
               Khám phá dịch vụ khác <ArrowUpRight size={16} />
             </Link>
           </aside>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="container">
+          <RequestExamples services={[item]} serviceId={item.id} />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <IllustrativeFeedback services={[item]} serviceId={item.id} />
         </div>
       </section>
     </>

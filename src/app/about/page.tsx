@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
 import { PageIntro } from '@/components/page-intro';
 import { ContactBand } from '@/components/content-cards';
+import { IllustrationVideo } from '@/components/illustration-video';
+import { FaqList } from '@/components/faq-list';
+import { businessProfile, processSteps, generalFaqs } from '@/lib/business-profile';
 export const metadata: Metadata = {
   title: 'Giới thiệu',
   description: 'Tìm hiểu lĩnh vực gia công và thi công của Cơ khí Bùi Xuân Đức.',
@@ -58,6 +61,66 @@ export default function About() {
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">CÁCH CHÚNG TÔI TIẾP NHẬN</span>
+              <h2>
+                Rõ công việc.
+                <br />
+                Rõ bước tiếp theo.
+              </h2>
+            </div>
+            <p>
+              Một hạng mục phù hợp cần cân bằng công năng, hình thức và điều kiện sử dụng. Thông tin
+              trên website giúp bạn chuẩn bị; phương án cụ thể cần được làm rõ trong trao đổi trực
+              tiếp.
+            </p>
+          </div>
+          <div className="editorial-grid">
+            {processSteps.map((step, index) => (
+              <article className="editorial-item" key={step.title}>
+                <span className="eyebrow">0{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container story-split">
+          <IllustrationVideo
+            src="/video/craft-detail.mp4"
+            poster="/images/craft-poster.jpg"
+            title="Quan sát một công đoạn gia công kim loại"
+            caption="Video minh họa thao tác nghề cơ khí; không phải tư liệu thi công của cơ sở."
+          />
+          <div className="prose">
+            <span className="eyebrow">GIÁ TRỊ CỦA TỪNG CHI TIẾT</span>
+            <h2>Công năng đi cùng sự hài hòa.</h2>
+            <p>
+              Cửa cổng cần thuận tiện khi đóng mở. Mái che cần được xem xét cùng hướng thoát nước.
+              Trần hoàn thiện cần tính đến hệ thống phía trên và điều kiện ẩm. Mỗi chi tiết đều liên
+              quan đến cách bạn sử dụng không gian hằng ngày.
+            </p>
+            <p>
+              Vì vậy, khi trao đổi, hãy cho biết vị trí lắp đặt, hiện trạng và điều bạn muốn cải
+              thiện. Hình tham khảo là điểm bắt đầu để diễn đạt mong muốn, không thay thế việc kiểm
+              tra kích thước và điều kiện thực tế.
+            </p>
+            <p>
+              <strong>Địa chỉ liên hệ:</strong> {businessProfile.address}
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="container">
+          <FaqList title="Tìm hiểu trước khi trao đổi" items={generalFaqs.slice(0, 4)} />
         </div>
       </section>
       <ContactBand />
