@@ -17,4 +17,3 @@ No secrets/PII in docs/screens/videos/logs. Disclose simulated business/syntheti
 10–15min problem/limits→publish service→public→chat→prefill→submit→admin status→fallback/results. Backup recording labelled as recording, never pretend live.
 Target19/11 includes all outputs planning, not confirmed formal submission all same day or granted extension. Owner4–6h/day review not coding cap.
 EVID-01–10 in ../acceptance-matrix.md incorporated. Measured rehearsal required. Open official format/rubric/length/citation/student-teacher identities/slide tool/submission format; do not fabricate.
-

@@ -17,4 +17,3 @@ Contact snapshots survive CMS changes. Cover lost connection/unknown write resul
 ## Acceptance / pending
 CMS-01–11 in ../acceptance-matrix.md incorporated. Prove server permission/public-private/browser flows.
 Schema/locking/migration/media policies/cache/retention revision design pending; SQL draft allowedA, execution requiresB2.
-

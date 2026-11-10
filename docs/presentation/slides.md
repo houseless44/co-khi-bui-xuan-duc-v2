@@ -1,0 +1,120 @@
+﻿# Slide trình bày — bản thảo Markdown
+
+Không phải file PPTX cuối. Sinh viên/lớp/giảng viên: **[CHỜ OWNER]**. Mẫu chính thức chưa xác nhận. Thời lượng dưới đây là phân bổ dự kiến, **chưa diễn tập đo**. Đồng bộ với [báo cáo](../report/report.md), [bài nói](speech.md) và [demo](demo-script.md).
+
+## Slide 1 — Website Cơ khí Bùi Xuân Đức V2
+
+**Đồ án Cơ sở 2 — Website dịch vụ, CMS và trợ lý tư vấn**
+
+- Người thực hiện: [CHỜ OWNER].
+- Mục tiêu: kết nối tìm hiểu dịch vụ với tiếp nhận yêu cầu.
+- Hệ thống giả lập phục vụ trình diễn và kiểm thử.
+
+Thời lượng dự kiến: 0:30. Visual: screenshot Trang chủ thực tế sau khi được kiểm chứng, không dựng ảnh làm bằng chứng.
+
+---
+
+## Slide 2 — Bài toán và phạm vi
+
+- Khách cần biết dịch vụ phù hợp, mô tả nhu cầu và liên hệ thuận tiện.
+- Quản trị cần nội dung đúng phiên bản và quản lý yêu cầu tập trung.
+- Sáu loại trang công khai; một admin, CMS dịch vụ/công trình.
+- Không tự báo giá, đặt lịch thi công hoặc bảo hành.
+
+Thời lượng: 1:00. Không dùng số liệu khảo sát vì chưa khảo sát người dùng.
+
+---
+
+## Slide 3 — Luồng nghiệp vụ xuyên suốt
+
+**CMS → Xuất bản → Website/Trợ lý → Form có thể sửa → Khách gửi → Admin xử lý**
+
+- Chatbot chỉ chuẩn bị dữ liệu, không tự gửi.
+- Bốn trường bắt buộc, hai tùy chọn.
+- Năm trạng thái xử lý yêu cầu.
+
+Thời lượng: 0:30. “Hoàn thành” là xử lý yêu cầu, không phải thi công xong.
+
+---
+
+## Slide 4 — Kiến trúc và bảy module
+
+- Next.js App Router + TypeScript, backend cùng ứng dụng.
+- design-system / admin-auth / content-cms / contact-requests.
+- public-site / chat-assistant / project-evidence.
+- Hiện tại: mock local, bộ nhớ một tiến trình.
+- Đích tích hợp: Supabase/Auth/Storage và OpenAI, còn các cổng cấp quyền.
+
+Thời lượng: 1:00. Sơ đồ phải ghi rõ hiện tại/đề xuất; không gọi mock là database thật.
+
+---
+
+## Slide 5 — Tính đúng đắn dữ liệu
+
+- Lưu nháp khác với Xuất bản; bản đang sửa không thay bản công khai.
+- Ẩn khác thùng rác; khôi phục về Nháp.
+- Snapshot giữ thông tin dịch vụ tại lúc gửi.
+- Revision đổi: khách kiểm tra lại; replay cùng lần gửi không tạo trùng.
+
+Thời lượng: 1:00. Transaction/đồng thời đa instance cần kiểm thử live sau B2.
+
+---
+
+## Slide 6 — Giao diện và truy cập
+
+- Engineering Corporate: navy, trắng/xám, vàng điểm nhấn.
+- Responsive, điều khiển bằng bàn phím và phản hồi lỗi rõ.
+- Hero video: nguồn hợp lệ, poster, tạm dừng, reduced motion.
+- SEO kỹ thuật; ưu tiên noindex môi trường trình diễn.
+
+Thời lượng: 0:30. Không nêu điểm accessibility/Lighthouse hoặc hiệu năng chưa đo.
+
+---
+
+## Slide 7 — Demo nghiệp vụ
+
+1. CMS: sửa/lưu bản làm việc, quan sát public chưa đổi, rồi xuất bản.
+2. Public: dịch vụ hiện hành; mở trợ lý với tình huống mái dột.
+3. Form: kiểm tra thông tin, nhập dữ liệu tổng hợp, chủ động gửi.
+4. Admin: thấy yêu cầu, đổi trạng thái.
+5. Nếu đủ thời gian: minh họa ẩn hoặc xung đột revision.
+
+Thời lượng: 4:30. Chạy theo [demo-script](demo-script.md). Trạng thái hiện tại là **demo mock dự kiến, chưa browser-verified**; phải chạy thử toàn luồng trước buổi trình bày. OpenAI thật chỉ được nói khi đã có B4 và bằng chứng.
+
+---
+
+## Slide 8 — Kiểm thử: bằng chứng và giới hạn
+
+- Baseline: 75 tiêu chí nghiệm thu, không phải 75 test đã đạt.
+- Main agent báo snapshot ban đầu: 75 unit tests PASS; typecheck và build ban đầu PASS; lint phần frontend PASS.
+- Runtime đang kiểm tra lại; browser chưa có kết quả kết luận trong bản thảo này.
+- B1 inventory chỉ đọc hoàn thành; không chứng minh V2 live Auth/DB/Storage.
+
+Thời lượng: 1:00. Thay snapshot bằng log/revision mới nhất trước bảo vệ; không trình con số này như kết quả cuối.
+
+---
+
+## Slide 9 — Bảo mật, AI và ngân sách
+
+- Server xác thực/quyền; không có đăng ký công khai.
+- Chat dùng published services, không dữ liệu khách/nội dung riêng.
+- Mock không chi phí API; future OpenAI tổng tối đa USD 5.
+- Budget reservation, giới hạn/retry/unknown usage cần kiểm chứng trước AI thật.
+- Form vẫn hoạt động khi trợ lý không khả dụng.
+
+Thời lượng: 0:45. USD 4 là ngưỡng nội bộ khởi điểm, chưa là bảo đảm chi phí phân tán.
+
+---
+
+## Slide 10 — Kết quả, giới hạn và bước tiếp
+
+- Có baseline và source local đang kiểm chứng; chưa tuyên bố đạt toàn bộ 75 AC.
+- Cần B2 cho Supabase writes, B3 hosting, B4 AI thật, B5 dọn tài nguyên.
+- Hoàn thiện kiểm thử browser/live và bằng chứng, báo cáo/bài nói theo phiên bản bàn giao.
+- Mục tiêu hoàn thành 19/11/2026; không tự giảm phạm vi.
+
+Thời lượng: 0:45. Kết: nhận câu hỏi về mô hình dữ liệu, giới hạn chatbot và kiểm chứng.
+
+## Phân bổ thời gian
+
+Tổng nội dung dự kiến **11:30**, thêm khoảng 1:30 dự phòng thao tác, mục tiêu khoảng **13 phút**. Không cộng Q&A nếu giảng viên quy định ngoài phần trình bày; hiện chưa có xác nhận quy định này. Chưa đo thời lượng thực tế. Sau diễn tập, điều chỉnh độ dài bài nói, không che giấu trạng thái kiểm chứng.

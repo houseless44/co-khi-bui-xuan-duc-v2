@@ -19,4 +19,3 @@ No fabricated statistics/testimonials/certificates/warranty/construction history
 HTML/title/metadata/headings/URLs/content access with technical evidence, no Google indexing/rank requirement. Prefer noindex temporary demo, not access control. Inspect initial HTML separately from rendered DOM; specify URL status behavior.
 Licensed video/poster/pause/reduced-motion/fallback; DS rules.
 PUBLIC-01–10 in ../acceptance-matrix.md incorporated. Pending routes/slugs/approved content/contacts/media rights/performance/cache and deployment. External hosting requiresB3.
-

@@ -6,28 +6,28 @@ Ownerapproved30tasks; A+B1 granted, B2–B5 withheld. Documentation done != prod
 - [x] T02 Persist DS/Auth/CMS/Contact specs and architecture.
 - [x] T03 Persist remaining3specs and75uniqueAC initially NOT RUN.
 - [x] T04 Restore3sharedrefs with pinnedprovenance/SHA/license.
-- [ ] T05 Dependency/TypeScript/lint/test setup.
-- [ ] T06 Scaffold/layout/safe localmock.
-- [ ] T07 Tokens/components.
+- [x] T05 Dependency/TypeScript/lint/test setup.
+- [x] T06 Scaffold/layout/safe localmock.
+- [x] T07 Tokens/components.
 - [ ] T08 Dialog/menu/table/states/reference research.
-- [ ] T09 Fixture catalog/dynamicservice detail.
-- [ ] T10 Six-field form/validation/prefill.
+- [x] T09 Fixture catalog/dynamicservice detail.
+- [x] T10 Six-field form/validation/prefill.
 - [ ] T11 Snapshot/revision/idempotency/localpersistence/SQLdraft.
-- [ ] T12 Mockauth/session/logout/CSRF.
+- [x] T12 Mockauth/session/logout/CSRF.
 - [ ] T13 Adminrequests/list/detail/filter/status.
-- [ ] T14 Service draft editor/save.
-- [ ] T15 Publication/revision/publicsource.
-- [ ] T16 Media adapter/uploadcheck/preview.
+- [x] T14 Service draft editor/save.
+- [x] T15 Publication/revision/publicsource.
+- [x] T16 Media adapter/uploadcheck/preview.
 - [ ] T17 Works/classification CMS.
-- [ ] T18 Hide/trash/restoreDraft.
-- [ ] T19 Completepublicpages/navigation.
+- [x] T18 Hide/trash/restoreDraft.
+- [x] T19 Completepublicpages/navigation.
 - [ ] T20 Licensedvideohero/poster/controls/reducedmotion.
 - [ ] T21 Chatsource/mock/eval.
-- [ ] T22 Widget/formhandoff.
+- [x] T22 Widget/formhandoff.
 - [ ] T23 DisabledOpenAI/budget/timeout/retry/fallback.
 - [ ] T24 Securityregression.
 - [ ] T25 Responsive/a11y/media polish.
-- [ ] T26 SEO/metadata/URL/status/noindex.
+- [x] T26 SEO/metadata/URL/status/noindex.
 - [ ] T27 Integratedregression.
 - [ ] T28 Report/traceability/results.
 - [ ] T29 Slides/speech/measured10–15minrehearsal.
@@ -35,12 +35,12 @@ Ownerapproved30tasks; A+B1 granted, B2–B5 withheld. Documentation done != prod
 
 ## Checkpoints (verify/report/continue, not permission stops)
 
-- [ ] AfterT03 baselineverification/report.
-- [ ] AfterT06 scaffoldchecks/report.
-- [ ] AfterT09 publicslicechecks/report.
-- [ ] AfterT12 auth/contactchecks/report.
-- [ ] AfterT15 CMSpublicationchecks/report.
-- [ ] AfterT18 lifecyclechecks/report.
+- [x] AfterT03 baselineverification/report.
+- [x] AfterT06 scaffoldchecks/report.
+- [x] AfterT09 publicslicechecks/report.
+- [x] AfterT12 auth/contactchecks/report.
+- [x] AfterT15 CMSpublicationchecks/report.
+- [x] AfterT18 lifecyclechecks/report.
 - [ ] AfterT21 chatcontractchecks/report.
 - [ ] AfterT24 securitychecks/report.
 - [ ] AfterT27 regressionchecks/report.
@@ -48,7 +48,7 @@ Ownerapproved30tasks; A+B1 granted, B2–B5 withheld. Documentation done != prod
 
 ## Integration
 
-- [ ] R01 B1metadata report, do not infer unreadable state.
+- [x] R01 B1metadata report, do not infer unreadable state.
 - [ ] R02 ExactSQL/rights/recovery/V1impact.
 - [ ] R03–R04 B2liveintegration NOTAUTHORIZED.
 - [ ] R05 B4paidAI NOTAUTHORIZED.
@@ -58,3 +58,9 @@ Ownerapproved30tasks; A+B1 granted, B2–B5 withheld. Documentation done != prod
 ## Documentation baseline evidence
 
 T01–T04 persisted and structurally checked.75unique approvedcriteria; references revision/SHA/license. Appcriteria NOT RUN; no liveAuth/DB/AI suitability claim. Later code verification belongs main evidence records, not this documentation result.
+
+## Checkpoint 10/11/2026
+
+Đã kiểm chứng local: lint/typecheck/build; 79 unit tests; 10/10 kịch bản production-loopback. Các mục đã đánh dấu là phần local theo hợp đồng task, không phải live acceptance. Xem ../docs/evidence/checkpoint-local-2026-11-10.md.
+
+T08 còn visual references/keyboard đầy đủ; T11 có snapshot/idempotency và SQL draft nhưng chưa kiểm chứng PostgreSQL; T13/T17 có source và kiểm thử từng phần, chưa đóng toàn bộ UI/error/lifecycle; T20/T21/T23–T25/T27 cần thêm performance/conversation/security cases. T28–T29 đã có bản thảo, chưa tài liệu cuối/diễn tập đo; T30 chưa bàn giao cuối. Không tự coi giai đoạn live hoàn thành. R02 chỉ có draft deny-all, chưa có transactional entry points hoặc grant/runtime đã kiểm chứng.

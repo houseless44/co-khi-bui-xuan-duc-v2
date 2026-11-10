@@ -30,4 +30,3 @@ Website/report/slides/speech đều tính trong kế hoạch; demo10–15min.19/
 
 ## Authority
 A+B1 granted, B2–B5 withheld. All7specs/75AC/architecture/plan approved. Starting parameters approved for design/test, not proven actual environmental fitness. See ADR and AGENTS.
-

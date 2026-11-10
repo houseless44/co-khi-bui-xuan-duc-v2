@@ -9,4 +9,3 @@ Owner approved seven business specs and75AC; local coding now authorizedA. Live 
 - [project-evidence](project-evidence.md): EVID-01–10
 
 Approved architecture and starting parameters: ../decisions/0001-architecture.md. Pending tech details are not permission to weaken approved requirements.
-

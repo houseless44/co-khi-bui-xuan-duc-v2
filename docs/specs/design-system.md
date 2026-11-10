@@ -10,4 +10,3 @@ Public CTA unobscured by widget; CMS action/filter/content groups. Media failure
 ## Acceptance / verification
 DS-01–09 in ../acceptance-matrix.md incorporated. Sizes320/375/768/1024/1440, keyboard/focus/screen-reader/error announcements/reflow; text contrast4.5:1 normal/3:1 large. Partial checks do not prove full WCAG conformance.
 Visual research of2–3 real reference screens pending. Font/colors/breakpoints/media details may be refined underA against AC; browser unavailability must be reported, not called verified.
-

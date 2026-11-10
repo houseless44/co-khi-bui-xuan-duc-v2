@@ -12,4 +12,3 @@ No secrets in source/log/error. Test fake identity, expired sessions, brute forc
 ADR specifies server opaque-cookie session/preferred SupabaseAuth/protected provider tokens/refresh coordination. Approved starting thresholds are not live validation.
 AUTH-01–09 in ../acceptance-matrix.md incorporated. Actual provider/backend/browser evidence needed; mock only contract.
 Open: Auth settings/bootstrap/recovery/refresh/shared-project effects need B1 evidence/B2 writes. No account creation underA/B1. Unsaved editor handling must not leak into shared browser storage.
-

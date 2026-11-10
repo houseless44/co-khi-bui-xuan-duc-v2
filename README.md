@@ -8,12 +8,19 @@ Website dịch vụ tiếng Việt theo Engineering Corporate, CMS và chatbot h
 - [Kế hoạch](tasks/plan.md), [checklist](tasks/todo.md), [bằng chứng](docs/evidence/README.md).
 
 ## Local
-Mock-first; không cần credential live để phát triển local. Sau setup, kiểm tra scripts thực tế rồi chạy:
+Mock-first; không cần credential live để phát triển local. Cài bằng `npm ci --ignore-scripts --cache .cache/npm`, rồi chạy `node scripts/setup-local.mjs` để tạo `.env.local` riêng nếu chưa tồn tại. Script không in mật khẩu và không ghi đè cấu hình có sẵn. Xem thông tin đăng nhập trong file local này, không đưa vào báo cáo hoặc Git.
+
+Các lệnh:
 - `npm run dev`: loopback.
 - `npm run build`, `npm run typecheck`, `npm run lint`, `npm test`.
 - `npm run test:e2e`: trình duyệt.
 
+Sau build, chạy `npm start` để mở bản production tại `http://127.0.0.1:3000`; giữ server chạy khi thực hiện E2E. Playwright dùng Edge đã cài nếu có; nếu không, tải Chromium vào cache V2 với `PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright` theo cú pháp shell rồi `npx playwright install chromium`.
+
+Dữ liệu, phiên quản trị và thay đổi CMS local nằm trong một tiến trình, mất khi restart. Ảnh upload local nằm trong `.artifacts/local-media`; chưa dùng Supabase Storage. Chatbot hiện là phản hồi giả lập, chưa gọi OpenAI.
+
+[Checkpoint thực tế 10/11](docs/evidence/checkpoint-local-2026-11-10.md) ghi kết quả và giới hạn; xem [bản thảo báo cáo](docs/report/report.md), [slide](docs/presentation/slides.md) và [kịch bản demo](docs/presentation/demo-script.md).
+
 Danh sách lệnh không chứng minh đã chạy. Xem evidence/checklist để biết kết quả.
 A (coding local) và B1 (metadata Supabase chỉ đọc) đã cấp. B2 ghi Supabase, B3 hosting, B4 AI có phí, B5 cleanup chưa cấp. Không sửa V1 hoặc đưa secrets vào git/log/tài liệu.
 Mục tiêu19/11/2026 cho website/báo cáo/slide/bài nói; demo10–15phút. Chưa xác nhận hạn nộp chính thức riêng từng sản phẩm hoặc gia hạn.
-

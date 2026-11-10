@@ -20,4 +20,3 @@ Unavailable/out-of-scope/limited→clear short message + independent form.
 ## Acceptance / pending
 AI-AC-01–14 in ../acceptance-matrix.md incorporated. Fixed Vietnamese cases/source/grounding, changing/hidden/trash service, injection/handoff tests; a few good answers do not prove never wrong.
 Pending model/pricing/access/retrieval/cache/history-minimization/quotas/evaluation thresholds/provider-retention. No vectorDB/fine-tune/complexRAG initially; real paid tests onlyB4.
-

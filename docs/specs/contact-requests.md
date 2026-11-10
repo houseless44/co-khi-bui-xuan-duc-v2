@@ -15,4 +15,3 @@ Initial Mới; snapshots immutable after CMS change.
 List/detail/filter/status: Mới/Đã liên hệ/Đang xử lý/Hoàn thành/Đã hủy. Complete means request handled. Transition graph/reopen not yet decided; do not invent one-way rules.
 No customer-payload editing/deleting/bulk export approved. Server permission each admin entry, bounded input/rates, no PII URLs/unnecessary logs, errors/expiry no false success.
 CONTACT-01–12 in ../acceptance-matrix.md incorporated. DB/live replay tests only when B2 granted. API/storage/counters/retention/transitions need detailed decisions; CMS trash is not contact-deletion authorization.
-

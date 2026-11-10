@@ -46,4 +46,3 @@ Revision/session/private media increase complexity but meet approved correctness
 - https://supabase.com/docs/guides/database/connecting-to-postgres
 - https://supabase.com/docs/guides/storage/buckets/fundamentals
 - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-
