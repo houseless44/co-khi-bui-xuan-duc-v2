@@ -1,0 +1,95 @@
+import { Illustration as Image } from '@/components/illustration';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { getPublicServiceBySlug } from '@/lib/content';
+import { ServiceContactButton } from '@/components/service-contact-button';
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const item = await getPublicServiceBySlug(slug);
+  if (!item) notFound();
+  return { title: item.title, description: item.summary };
+}
+export default async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = await getPublicServiceBySlug(slug);
+  if (!item) notFound();
+  return (
+    <>
+      <section className="page-intro">
+        <div className="container">
+          <div className="breadcrumb">
+            <Link href="/">Trang chủ</Link>
+            <span>/</span>
+            <Link href="/services">Dịch vụ</Link>
+            <span>/</span>
+            <span>{item.title}</span>
+          </div>
+          <span className="eyebrow">{item.category}</span>
+          <h1>{item.title}</h1>
+          <p>{item.summary}</p>
+        </div>
+      </section>
+      <section className="page-content">
+        <div className="container detail-grid">
+          <article>
+            <Image
+              width={1200}
+              height={900}
+              unoptimized
+              className="detail-cover"
+              src={item.image}
+              alt={`Hình minh họa ${item.title}`}
+            />
+            <p className="note">Ảnh minh họa hạng mục, không phải hồ sơ thi công thực tế.</p>
+            <div className="detail-text">
+              <h2>
+                Hiểu đúng nhu cầu.
+                <br />
+                Bắt đầu đúng hạng mục.
+              </h2>
+              <p>{item.description}</p>
+              {item.scope.length > 0 && (
+                <>
+                  <h2>Nội dung có thể trao đổi</h2>
+                  <ul className="check-list">
+                    {item.scope.map((s) => (
+                      <li key={s}>
+                        <Check size={16} />
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </article>
+          <aside className="detail-aside">
+            <span className="eyebrow">TRAO ĐỔI VỀ HẠNG MỤC NÀY</span>
+            <h2>
+              Bạn đang cần
+              <br />
+              tư vấn thêm?
+            </h2>
+            <p>
+              Chia sẻ hiện trạng, khu vực và thời gian mong muốn. Bạn có thể kiểm tra lại toàn bộ
+              thông tin trước khi gửi.
+            </p>
+            <ServiceContactButton service={item} />
+            <p className="note">
+              Phương án, chi phí và thời gian cần được trao đổi trực tiếp sau khi làm rõ yêu cầu.
+            </p>
+            <Link className="text-link" href="/services">
+              Khám phá dịch vụ khác <ArrowUpRight size={16} />
+            </Link>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}

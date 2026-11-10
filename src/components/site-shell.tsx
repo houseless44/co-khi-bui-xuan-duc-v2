@@ -1,0 +1,123 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import * as Dialog from '@radix-ui/react-dialog';
+import { ArrowUpRight, Menu, X, MoveUpRight } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ChatWidget } from './chat-widget';
+
+const links = [
+  ['/', 'Trang chủ'],
+  ['/services', 'Dịch vụ'],
+  ['/projects', 'Công trình'],
+  ['/about', 'Giới thiệu'],
+  ['/contact', 'Liên hệ'],
+];
+export function Brand() {
+  return (
+    <Link className="brand" href="/" aria-label="Cơ khí Bùi Xuân Đức — Trang chủ">
+      <span className="brand-mark" aria-hidden="true">
+        Đ<span>·</span>
+      </span>
+      <span>
+        BÙI XUÂN ĐỨC<small>CƠ KHÍ & THI CÔNG</small>
+      </span>
+    </Link>
+  );
+}
+export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const [menu, setMenu] = useState(false);
+  if (pathname.startsWith('/admin')) return <>{children}</>;
+  return (
+    <>
+      <a href="#main-content" className="skip-link">
+        Đến nội dung chính
+      </a>
+      <div className="topline">
+        <div className="container">
+          <span>GIA CÔNG TỈ MỈ. KẾT NỐI BỀN VỮNG.</span>
+          <Link href="/contact">
+            Trao đổi về hạng mục của bạn <ArrowUpRight size={13} />
+          </Link>
+        </div>
+      </div>
+      <header className="site-header">
+        <div className="container header-inner">
+          <Brand />
+          <nav className="desktop-nav" aria-label="Điều hướng chính">
+            {links.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <Link className="button button-navy header-cta" href="/contact">
+            Gửi yêu cầu <ArrowUpRight size={17} />
+          </Link>
+          <Dialog.Root open={menu} onOpenChange={setMenu}>
+            <Dialog.Trigger asChild>
+              <button className="icon-button mobile-menu" aria-label="Mở điều hướng">
+                <Menu />
+              </button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="dialog-overlay" />
+              <Dialog.Content className="mobile-nav-dialog">
+                <Dialog.Title>Điều hướng</Dialog.Title>
+                <Dialog.Description className="sr-only">
+                  Các trang của Cơ khí Bùi Xuân Đức
+                </Dialog.Description>
+                <Dialog.Close className="icon-button dialog-close" aria-label="Đóng điều hướng">
+                  <X />
+                </Dialog.Close>
+                {links.map(([href, label]) => (
+                  <Link key={href} href={href} onClick={() => setMenu(false)}>
+                    {label}
+                    <ArrowUpRight size={22} />
+                  </Link>
+                ))}
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
+      </header>
+      <main id="main-content">{children}</main>
+      <footer className="site-footer">
+        <div className="container footer-top">
+          <div>
+            <Brand />
+            <p>
+              Giải pháp cơ khí cho những
+              <br />
+              không gian bạn trân trọng.
+            </p>
+          </div>
+          <div>
+            <h3>Khám phá</h3>
+            <Link href="/services">Dịch vụ cơ khí</Link>
+            <Link href="/projects">Công trình minh họa</Link>
+            <Link href="/about">Về Bùi Xuân Đức</Link>
+          </div>
+          <div>
+            <h3>Bắt đầu một cuộc trao đổi</h3>
+            <p>
+              Chia sẻ nhu cầu của bạn.
+              <br />
+              Chúng tôi sẽ cùng làm rõ hạng mục.
+            </p>
+            <Link className="footer-contact" href="/contact">
+              Gửi yêu cầu tư vấn <MoveUpRight size={22} />
+            </Link>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <span>© 2026 Cơ khí Bùi Xuân Đức</span>
+          <span>Chỉn chu từ chi tiết.</span>
+          <Link href="/admin/login">Quản trị</Link>
+        </div>
+      </footer>
+      <ChatWidget />
+    </>
+  );
+}
