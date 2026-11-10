@@ -3,6 +3,7 @@
 Website dịch vụ tiếng Việt theo Engineering Corporate, CMS và chatbot hỗ trợ tiếp nhận yêu cầu. Phục vụ trình diễn/kiểm thử/nghiệm thu Đồ án Cơ sở 2 với dữ liệu thử nghiệm; hình minh họa không chứng minh thi công thực tế.
 
 ## Tài liệu
+- [Nâng cấp theo tham khảo Hoàng Nguyên](docs/evidence/reference-refresh-2026-11-10.md), [đề xuất CMS bài viết chưa phê duyệt](docs/proposals/editorial-expansion.md).
 - [Quyền và quy tắc](AGENTS.md), [intent](docs/intent.md), [capability map](docs/capability-map.md).
 - [Kiến trúc đã duyệt](docs/decisions/0001-architecture.md), [specs](docs/specs/README.md), [75 tiêu chí](docs/acceptance-matrix.md).
 - [Kế hoạch](tasks/plan.md), [checklist](tasks/todo.md), [bằng chứng](docs/evidence/README.md).

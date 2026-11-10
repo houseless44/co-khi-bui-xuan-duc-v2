@@ -61,6 +61,8 @@ T01–T04 persisted and structurally checked.75unique approvedcriteria; referenc
 
 ## Checkpoint 10/11/2026
 
+Đợt tham khảo Hoàng Nguyên: [nghiên cứu và bằng chứng](../docs/evidence/reference-refresh-2026-11-10.md). Bổ sung nội dung tĩnh/typography/nhóm nhu cầu/tra cứu địa chỉ trong A; CMS bài viết vẫn chỉ là đề xuất. Phần khảo sát tham chiếu của T08 đã có bằng chứng; keyboard/screen reader và các phần chưa kiểm chứng vẫn giữ mở.
+
 Đợt nội dung/media/motion tiếp theo: [bằng chứng cập nhật](../docs/evidence/content-motion-refresh-2026-11-10.md). Không tự đóng các gate live hoặc toàn bộ T20/T25/T27.
 
 Đã kiểm chứng local: lint/typecheck/build; 79 unit tests; 10/10 kịch bản production-loopback. Các mục đã đánh dấu là phần local theo hợp đồng task, không phải live acceptance. Xem ../docs/evidence/checkpoint-local-2026-11-10.md.
