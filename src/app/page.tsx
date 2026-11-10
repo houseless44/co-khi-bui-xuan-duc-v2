@@ -9,6 +9,8 @@ import { FaqList } from '@/components/faq-list';
 import { generalFaqs, processSteps } from '@/lib/business-profile';
 import { RequestExamples } from '@/components/request-examples';
 import { IllustrativeFeedback } from '@/components/illustrative-feedback';
+import { KnowledgePreview } from '@/components/workshop-guides';
+import { LocationLookup } from '@/components/location-lookup';
 export const dynamic = 'force-dynamic';
 export default async function Home() {
   const services = await getPublicServices();
@@ -65,6 +67,14 @@ export default async function Home() {
         </div>
       </div>
       <section className="section" id="services">
+        <nav className="container home-directory" aria-label="Khám phá nội dung trang chủ">
+          <span>Khám phá nhanh</span>
+          <a href="#about-overview">Giới thiệu</a>
+          <a href="#work-intake">Tiếp nhận công việc</a>
+          <a href="#sample-needs">Nhu cầu mẫu</a>
+          <a href="#knowledge-preview-title">Kiến thức cơ khí</a>
+          <a href="#questions">Câu hỏi thường gặp</a>
+        </nav>
         <div className="container">
           <div className="section-heading">
             <div>
@@ -93,12 +103,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-tint">
-        <div className="container">
-          <RequestExamples services={services} />
-        </div>
-      </section>
-      <section className="about-section">
+      <section className="about-section" id="about-overview">
         <div className="container about-split">
           <div className="about-image">
             <Image
@@ -148,7 +153,51 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section intake-section" id="work-intake">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">KHẢ NĂNG TIẾP NHẬN CÔNG VIỆC</span>
+              <h2>
+                Hiểu đúng yêu cầu.
+                <br />
+                Làm rõ phạm vi.
+              </h2>
+            </div>
+            <p>
+              Danh mục dịch vụ đã công bố là điểm bắt đầu. Với yêu cầu chuyên biệt, hãy trao đổi để
+              xác nhận khả năng tiếp nhận và điều kiện thực hiện.
+            </p>
+          </div>
+          <div className="editorial-grid">
+            <article className="editorial-item">
+              <span className="eyebrow">GIA CÔNG MỚI</span>
+              <h3>Từ công năng đến chi tiết.</h3>
+              <p>
+                Cho biết hạng mục dùng ở đâu, kích thước dự kiến và mong muốn về hình thức. Mẫu tham
+                khảo giúp diễn đạt ý tưởng; vật liệu và cách liên kết cần được làm rõ riêng.
+              </p>
+            </article>
+            <article className="editorial-item">
+              <span className="eyebrow">SỬA CHỮA, CẢI TẠO</span>
+              <h3>Hiện trạng là điểm bắt đầu.</h3>
+              <p>
+                Mô tả dấu hiệu bất thường, phần muốn giữ lại và phần cần thay đổi. Chưa thể chọn
+                phương án chỉ từ một mô tả ngắn; hãy trao đổi bước kiểm tra phù hợp trước.
+              </p>
+            </article>
+            <article className="editorial-item">
+              <span className="eyebrow">NHIỀU HẠNG MỤC</span>
+              <h3>Sắp xếp theo nhu cầu sử dụng.</h3>
+              <p>
+                Nêu thứ tự ưu tiên, khu vực cần duy trì sinh hoạt hoặc kinh doanh và các phần việc
+                liên quan. Phạm vi, cách phối hợp và thời gian sẽ được trao đổi khi đủ thông tin.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className="section" id="inspiration">
         <div className="container">
           <div className="section-heading">
             <div>
@@ -178,7 +227,7 @@ export default async function Home() {
               caption="Video minh họa công việc cơ khí. Không phải tư liệu thi công thực tế của cơ sở."
             />
             <div className="inspiration-copy">
-              <span className="eyebrow">NHÌN CHI TIẾT · HIỂU CÔNG NĂNG</span>
+              <span className="eyebrow">GÓC XƯỞNG · THAO TÁC MINH HỌA</span>
               <h3>Ý tưởng đẹp bắt đầu từ cách bạn sử dụng.</h3>
               <p>
                 Một cánh cổng cần khoảng mở thuận tiện. Một mái che cần quan tâm đến thoát nước và
@@ -201,7 +250,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="process-section">
+      <section className="process-section" id="work-process">
         <div className="container">
           <span className="eyebrow">BẮT ĐẦU THẬT ĐƠN GIẢN</span>
           <div className="process-grid">
@@ -220,7 +269,13 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-tint">
+      <section className="section section-tint" id="sample-needs">
+        <div className="container">
+          <RequestExamples services={services} />
+        </div>
+      </section>
+      <KnowledgePreview services={services} />
+      <section className="section section-tint" id="questions">
         <div className="container">
           <FaqList
             title="Câu hỏi thường gặp"
@@ -234,6 +289,11 @@ export default async function Home() {
           <IllustrativeFeedback services={services} />
         </div>
       </section>
+      <div className="section section-tint">
+        <div className="container">
+          <LocationLookup />
+        </div>
+      </div>
       <ContactBand />
     </>
   );

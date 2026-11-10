@@ -14,10 +14,8 @@ test('published service pages contain editable CMS detail and practical FAQs', a
   }
 });
 
-test('confirmed contact channels and readable typography remain consistent on mobile and desktop', async ({
-  page,
-}) => {
-  for (const width of [320, 1440]) {
+for (const width of [320, 1440]) {
+  test(`confirmed contact channels and readable typography at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 950 });
     for (const route of [
       '/',
@@ -38,7 +36,8 @@ test('confirmed contact channels and readable typography remain consistent on mo
             .filter((node) => node.textContent?.trim())
             .map((node) => Number.parseFloat(getComputedStyle(node).fontSize)),
         );
-      expect(Math.min(...paragraphSizes)).toBeGreaterThanOrEqual(width < 768 ? 16 : 17);
+      // Owner revision 10/11: desktop ~90% of 18px, mobile remains >=16px.
+      expect(Math.min(...paragraphSizes)).toBeGreaterThanOrEqual(16);
       await expect(page.locator('footer')).toContainText('ĐT76, Cồn Tiên, Quảng Trị, Việt Nam');
       await expect(page.locator('footer a[href="tel:+84827896494"]')).toContainText('0827896494');
       await expect(
@@ -54,8 +53,8 @@ test('confirmed contact channels and readable typography remain consistent on mo
         })),
       ).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test('illustrative clips do not request video bytes until explicit play, including reduced motion', async ({
   page,

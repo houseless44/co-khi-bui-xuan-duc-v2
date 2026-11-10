@@ -19,6 +19,10 @@ const targets = [
   '.inspiration-copy',
   '.contact-copy',
   '.service-detail-section',
+  '.guide-card',
+  '.guide-detail',
+  '.location-copy',
+  '.location-search-panel',
 ].join(',');
 
 /** All content is visible in SSR. Animation is a scoped, reversible enhancement. */

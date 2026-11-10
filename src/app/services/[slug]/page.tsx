@@ -9,6 +9,7 @@ import { FaqList } from '@/components/faq-list';
 import { businessProfile } from '@/lib/business-profile';
 import { RequestExamples } from '@/components/request-examples';
 import { IllustrativeFeedback } from '@/components/illustrative-feedback';
+import { guideAnchor, workshopGuides } from '@/lib/workshop-guides';
 export async function generateMetadata({
   params,
 }: {
@@ -107,6 +108,17 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
             <Link className="text-link" href="/services">
               Khám phá dịch vụ khác <ArrowUpRight size={16} />
             </Link>
+            <nav className="guide-related" aria-label="Hướng dẫn tham khảo liên quan">
+              <h3>Gợi ý đọc thêm</h3>
+              {workshopGuides
+                .filter((guide) => !guide.serviceSlug || guide.serviceSlug === item.slug)
+                .slice(0, 2)
+                .map((guide) => (
+                  <Link key={guide.slug} href={`/about#${guideAnchor(guide.slug)}`}>
+                    {guide.title}
+                  </Link>
+                ))}
+            </nav>
           </aside>
         </div>
       </section>

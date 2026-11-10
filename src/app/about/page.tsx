@@ -6,11 +6,14 @@ import { ContactBand } from '@/components/content-cards';
 import { IllustrationVideo } from '@/components/illustration-video';
 import { FaqList } from '@/components/faq-list';
 import { businessProfile, processSteps, generalFaqs } from '@/lib/business-profile';
+import { getPublicServices } from '@/lib/content';
+import { WorkshopGuides } from '@/components/workshop-guides';
 export const metadata: Metadata = {
   title: 'Giới thiệu',
   description: 'Tìm hiểu lĩnh vực gia công và thi công của Cơ khí Bùi Xuân Đức.',
 };
-export default function About() {
+export default async function About() {
+  const services = await getPublicServices();
   return (
     <>
       <PageIntro
@@ -123,6 +126,7 @@ export default function About() {
           <FaqList title="Tìm hiểu trước khi trao đổi" items={generalFaqs.slice(0, 4)} />
         </div>
       </section>
+      <WorkshopGuides services={services} />
       <ContactBand />
     </>
   );

@@ -4,6 +4,7 @@ import { PageIntro } from '@/components/page-intro';
 import { ContactForm } from '@/components/contact-form';
 import { FaqList } from '@/components/faq-list';
 import { businessProfile, generalFaqs } from '@/lib/business-profile';
+import { LocationLookup } from '@/components/location-lookup';
 export const metadata: Metadata = {
   title: 'Liên hệ & yêu cầu tư vấn',
   description: 'Chia sẻ nhu cầu gia công hoặc thi công và gửi yêu cầu tư vấn.',
@@ -55,7 +56,12 @@ export default async function Contact() {
           <ContactForm services={services} />
         </div>
       </section>
-      <section className="section section-tint">
+      <div className="section section-tint">
+        <div className="container">
+          <LocationLookup />
+        </div>
+      </div>
+      <section className="section">
         <div className="container editorial-grid">
           <article className="editorial-item">
             <span className="eyebrow">CHUẨN BỊ THÔNG TIN</span>

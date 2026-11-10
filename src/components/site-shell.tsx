@@ -57,9 +57,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="topline">
         <div className="container">
           <span>GIA CÔNG TỈ MỈ. KẾT NỐI BỀN VỮNG.</span>
-          <Link href="/contact">
-            Trao đổi về hạng mục của bạn <ArrowUpRight size={13} />
-          </Link>
+          <div className="top-contact-links">
+            <a href={businessProfile.phoneHref}>Gọi {businessProfile.phone}</a>
+            <a href={businessProfile.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook ↗
+            </a>
+          </div>
         </div>
       </div>
       <header className="site-header" ref={header}>
@@ -126,6 +129,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link href="/services">Dịch vụ cơ khí</Link>
             <Link href="/projects">Công trình minh họa</Link>
             <Link href="/about">Về Bùi Xuân Đức</Link>
+            <Link href="/about#workshop-guides">Kiến thức cơ khí</Link>
           </div>
           <div>
             <h3>Bắt đầu một cuộc trao đổi</h3>

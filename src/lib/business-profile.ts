@@ -1,7 +1,11 @@
 // Owner-confirmed project information, 10/11/2026. Not evidence of a live business.
+const address = 'ĐT76, Cồn Tiên, Quảng Trị, Việt Nam';
 export const businessProfile = {
   name: 'Cơ khí Bùi Xuân Đức',
-  address: 'ĐT76, Cồn Tiên, Quảng Trị, Việt Nam',
+  address,
+  // Google Maps URLs need no API key; no unverified coordinates or Place ID.
+  // https://developers.google.com/maps/documentation/urls/get-started
+  mapsSearchHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   phone: '0827896494',
   phoneHref: 'tel:+84827896494',
   facebook: 'https://www.facebook.com/groups/1854249662592518',
