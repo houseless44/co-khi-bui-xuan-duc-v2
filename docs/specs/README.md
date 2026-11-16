@@ -9,3 +9,5 @@ Owner approved seven business specs and75AC; local coding now authorizedA. Live 
 - [project-evidence](project-evidence.md): EVID-01–10
 
 Approved architecture and starting parameters: ../decisions/0001-architecture.md. Pending tech details are not permission to weaken approved requirements.
+
+M2 Owner-approved extension: [article library/basic CMS](editorial-m2.md), [separate acceptance](../acceptance-m2.md). Does not replace or renumber original75.

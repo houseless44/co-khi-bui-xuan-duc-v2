@@ -152,6 +152,12 @@ Tiếp theo: hoàn thành browser/regression/a11y/performance; chuẩn bị gói
 
 ## Tài liệu tham khảo
 
+### Bổ sung phạm vi M2 và bằng chứng local ngày 16/11
+
+Owner đã duyệt thư viện bài viết và CMS cơ bản trong phạm vi local/mock. M2 mở rộng content-cms/public-site/project-evidence, giữ nguyên bảy module và 75 tiêu chí ban đầu; bộ 20 tiêu chí bổ sung được tách tại [acceptance M2](../acceptance-m2.md). Bài viết có chủ đề, tìm kiếm, trang chi tiết, bài liên quan và nguồn tham khảo; chỉ bản đã công bố hợp lệ hiển thị công khai. Tin xưởng giả lập không được mô tả như sự kiện thật, bài viết không được đưa vào nguồn tư vấn dịch vụ của chatbot.
+
+Mô hình SQL local đã có kiểm thử thực thi trên PostgreSQL nhúng: rollback, ràng buộc, bản công bố, snapshot và idempotency. Đây chưa phải tích hợp Supabase, kiểm chứng quyền runtime, Auth/Storage hoặc concurrency nhiều connection. Kết quả lệnh và giới hạn hiện hành tại [checkpoint 16/11](../evidence/m2-core-2026-11-16.md); không dùng số liệu checkpoint cũ thay cho revision mới.
+
 Nguồn quyết định dự án: [intent](../intent.md), [specs](../specs/README.md), [ADR](../decisions/0001-architecture.md), [plan](../../tasks/plan.md), [inventory](../infrastructure/supabase-inventory.md). Đây là tài liệu nội bộ, không phải nguồn độc lập về hoạt động kinh doanh.
 
 Nguồn kỹ thuật chính thức đã dùng trong thiết kế; cần gắn ngày truy cập và chi tiết phiên bản khi chốt báo cáo:

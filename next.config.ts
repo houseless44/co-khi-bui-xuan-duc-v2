@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
+  agentRules: false,
   poweredByHeader: false,
   // Resolve service eligibility/metadata before sending a success status or HTML head.
   // https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots

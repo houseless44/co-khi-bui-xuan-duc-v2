@@ -33,3 +33,6 @@ Target19/11/2026 includes website/report/slides/speech planning; extension not g
 Once package setup exists, verify scripts then use npm run dev, npm run build, npm run typecheck, npm run lint, npm test, npm run test:e2e.
 Keep package/browser caches, artifacts and build outputs in ignored V2 directories. Record evidence before declaring success.
 Live compatibility (schema/grants/RLS/Auth/Storage), hosting limits, dependency patches, media rights/performance, session/budget concurrency are pending gates. Design approval does not prove them.
+
+## Approved M2 extension
+Owner approved local/mock article library and basic CMS under A. See docs/specs/editorial-m2.md, docs/acceptance-m2.md and tasks/m2.md. Seven modules and original75 criteria remain unchanged. Core/B2 preparation takes priority; live B2?B5 remain ungranted.

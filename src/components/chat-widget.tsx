@@ -69,10 +69,10 @@ export function ChatWidget() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button className="chat-launcher" aria-label="Mở trợ lý tư vấn dịch vụ">
+        <button className="chat-launcher" aria-label="Tư vấn hạng mục Cùng làm rõ điều bạn cần">
           <MessageSquare size={22} />
           <span>
-            Tư vấn hạng mục<small>Cùng làm rõ điều bạn cần</small>
+            Tư vấn hạng mục{' '}<small>Cùng làm rõ điều bạn cần</small>
           </span>
         </button>
       </Dialog.Trigger>

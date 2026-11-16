@@ -23,14 +23,10 @@ test('location uses address search without an unverified pin or background map r
   await expect(page.getByLabel('Mô tả yêu cầu', { exact: false })).toBeEditable();
 });
 
-test('static knowledge links remain in approved page types and navigate to useful content', async ({
+test('legacy static knowledge anchors remain available alongside the CMS library', async ({
   page,
 }) => {
-  await page.goto('/');
-  const preview = page.locator('.guide-preview-grid');
-  await expect(preview.locator('.guide-card')).toHaveCount(3);
-  const link = preview.getByRole('link').first();
-  await link.click();
+  await page.goto('/about#guide-chuan-bi-thong-tin-han');
   await expect(page).toHaveURL(/\/about#guide-/);
   const target = new URL(page.url()).hash;
   await expect(page.locator(target)).toBeInViewport();

@@ -9,7 +9,7 @@ import { FaqList } from '@/components/faq-list';
 import { generalFaqs, processSteps } from '@/lib/business-profile';
 import { RequestExamples } from '@/components/request-examples';
 import { IllustrativeFeedback } from '@/components/illustrative-feedback';
-import { KnowledgePreview } from '@/components/workshop-guides';
+import { LatestArticles } from '@/components/article-cards';
 import { LocationLookup } from '@/components/location-lookup';
 export const dynamic = 'force-dynamic';
 export default async function Home() {
@@ -72,7 +72,7 @@ export default async function Home() {
           <a href="#about-overview">Giới thiệu</a>
           <a href="#work-intake">Tiếp nhận công việc</a>
           <a href="#sample-needs">Nhu cầu mẫu</a>
-          <a href="#knowledge-preview-title">Kiến thức cơ khí</a>
+          <a href="#latest-articles-heading">Kiến thức cơ khí</a>
           <a href="#questions">Câu hỏi thường gặp</a>
         </nav>
         <div className="container">
@@ -274,7 +274,7 @@ export default async function Home() {
           <RequestExamples services={services} />
         </div>
       </section>
-      <KnowledgePreview services={services} />
+      <LatestArticles />
       <section className="section section-tint" id="questions">
         <div className="container">
           <FaqList

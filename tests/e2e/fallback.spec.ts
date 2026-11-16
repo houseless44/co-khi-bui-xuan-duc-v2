@@ -6,7 +6,7 @@ test('chat and video failure retain the independent contact route', async ({ pag
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Phát video nền' })).toBeHidden();
   await expect(page.getByRole('link', { name: 'Khám phá dịch vụ' }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Mở trợ lý tư vấn dịch vụ' }).click();
+  await page.getByRole('button', { name: /Tư vấn hạng mục/ }).click();
   await page.getByRole('button', { name: 'Nhà tôi bị dột mái tôn, tôi muốn sửa lại.' }).click();
   await page.getByRole('button', { name: 'Mở biểu mẫu liên hệ' }).click();
   await expect(page).toHaveURL('/contact');

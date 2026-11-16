@@ -1,0 +1,8 @@
+.article-editor-fields { border: 0; padding: 0; min-width: 0; }
+.article-editor-fields > legend { font-weight: 700; font-size: 1.2rem; margin-bottom: 1.5rem; }
+.article-editor-fields .field { margin-bottom: 1.25rem; }
+.editorial-fieldset { border: 1px solid var(--line); padding: 1.25rem; margin: 1.5rem 0; min-width: 0; }
+.editorial-fieldset legend { font-weight: 600; padding: 0 .5rem; }
+.editorial-item { padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.editorial-fieldset .checkbox-field { display: flex; gap: .75rem; align-items: baseline; margin: .75rem 0; }
+.editorial-fieldset .checkbox-field input { width: auto; min-height: auto; flex-shrink: 0; }

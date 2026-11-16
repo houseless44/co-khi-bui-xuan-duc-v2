@@ -18,7 +18,8 @@ Thời lượng dự kiến: 0:30. Visual: screenshot Trang chủ thực tế sa
 
 - Khách cần biết dịch vụ phù hợp, mô tả nhu cầu và liên hệ thuận tiện.
 - Quản trị cần nội dung đúng phiên bản và quản lý yêu cầu tập trung.
-- Sáu loại trang công khai; một admin, CMS dịch vụ/công trình.
+- Sáu loại trang công khai ban đầu, bổ sung thư viện bài viết và trang chi tiết M2; một admin quản lý dịch vụ/công trình/bài viết.
+- Bài kiến thức có nguồn tham khảo; không trình bày tin xưởng giả lập thành sự kiện thực tế.
 - Không tự báo giá, đặt lịch thi công hoặc bảo hành.
 
 Thời lượng: 1:00. Không dùng số liệu khảo sát vì chưa khảo sát người dùng.

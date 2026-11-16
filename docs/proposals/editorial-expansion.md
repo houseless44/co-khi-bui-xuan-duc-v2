@@ -1,6 +1,8 @@
 # Đề xuất mở rộng Tin tức & Kiến thức cơ khí
 
-Status: **Đề xuất Nhóm B — chưa phê duyệt, chưa triển khai**. Ngày 10/11/2026. Không sửa baseline kiến trúc V1.0, 7 module hoặc 75 tiêu chí đã duyệt. Owner yêu cầu nghiên cứu nhưng chỉ cho triển khai ngay UI/nội dung tĩnh Nhóm A.
+Current status (Owner): M2 product scope and local/mock implementation APPROVED under A. See docs/specs/editorial-m2.md and docs/acceptance-m2.md. Original75 criteria unchanged; no B2-B5 authority. Historical proposal below is superseded where approval status differs.
+
+Historical status: **Đề xuất Nhóm B — chưa phê duyệt, chưa triển khai**. Ngày 10/11/2026. Không sửa baseline kiến trúc V1.0, 7 module hoặc 75 tiêu chí đã duyệt. Owner yêu cầu nghiên cứu nhưng chỉ cho triển khai ngay UI/nội dung tĩnh Nhóm A.
 
 ## Vấn đề và lợi ích
 

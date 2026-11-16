@@ -1,6 +1,8 @@
 # Evidence register
 
-Latest reference-led UI/content work: [10/11 reference refresh](reference-refresh-2026-11-10.md), [reference survey](../research/hoang-nguyen-reference-2026-11-10.md), [unapproved editorial proposal](../proposals/editorial-expansion.md).
+Latest M2/core preparation: [16/11 checkpoint](m2-core-2026-11-16.md), [B2 readiness](../infrastructure/b2-readiness.md). M2 local/mock is Owner-approved; original75 criteria remain separate.
+
+Earlier reference-led UI/content work: [10/11 reference refresh](reference-refresh-2026-11-10.md), [reference survey](../research/hoang-nguyen-reference-2026-11-10.md), [editorial proposal history](../proposals/editorial-expansion.md).
 
 Current content/media/motion update: [10/11 refresh](content-motion-refresh-2026-11-10.md), [effect inventory](motion-system.md).
 At the documentation baseline, acceptance criteria were **NOT RUN**. Current local results and limitations are recorded in [checkpoint 10/11](checkpoint-local-2026-11-10.md) and the acceptance matrix; approval alone never establishes a pass.

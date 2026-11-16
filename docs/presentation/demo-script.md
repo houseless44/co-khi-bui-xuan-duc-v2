@@ -15,6 +15,8 @@
 
 ## 2. Dữ liệu và trang chuẩn bị
 
+M2 bổ sung `/news`, `/news/[slug]`, `/admin/articles` và thùng rác bài viết. Trong demo ngắn, có thể thay 20–30 giây giới thiệu danh sách nội dung bằng thao tác mở bài đã công bố, chỉ nguồn tham khảo và giải thích draft độc lập. Không cộng thêm nguyên một luồng CRUD vào khung 10–15 phút khi chưa đo. Bằng chứng vòng đời bài viết xem checkpoint 16/11; không tự coi việc chạy E2E là đã diễn tập bài nói.
+
 Theo fixture hiện đọc được: dịch vụ **Mái tôn & sửa mái dột**, slug `mai-ton`, trang `/services/mai-ton`. Admin `/admin/login`, CMS `/admin/services`, yêu cầu `/admin/requests`. Source có thể thay đổi; đối chiếu UI/router trước diễn tập.
 
 Đề xuất thay mô tả ngắn bằng một câu có căn cứ, ví dụ “Tiếp nhận nhu cầu mái tôn và sửa mái dột; làm rõ hiện trạng trước khi trao đổi phương án.” Không thay tên/slug trong demo chính để tránh mất liên kết hoặc thay logic nhận diện mock.

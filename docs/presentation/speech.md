@@ -72,6 +72,8 @@ Công việc tiếp theo là hoàn thiện bằng chứng trình duyệt và tí
 
 ## Phiếu diễn tập — chưa thực hiện
 
+M2 được Owner bổ sung sau baseline: thư viện kiến thức và CMS bài viết dùng cùng quy trình lưu nháp, xuất bản, ẩn và khôi phục. Khi trình bày Slide 2/5, giải thích đây là nội dung tham khảo có nguồn; bài viết không trở thành nguồn kiến thức của chatbot dịch vụ. Phần này thay một ví dụ CMS tương tự, không tự kéo dài bài nói quá 15 phút; thời lượng vẫn cần diễn tập đo.
+
 - Ngày / revision / người trình bày: [CHỜ].
 - Tổng thời gian, thời gian demo: [CHƯA ĐO].
 - Lỗi hoặc thao tác chậm: [CHỜ KẾT QUẢ].

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { Inbox, Layers3, Images, Trash2, ArrowUpRight, LogOut } from 'lucide-react';
+import { Inbox, Layers3, Images, Trash2, ArrowUpRight, LogOut, Newspaper } from 'lucide-react';
 import { Brand } from './site-shell';
 type AdminSession = { csrfToken: string; reload: () => Promise<void> };
 const AdminContext = createContext<AdminSession>({ csrfToken: '', reload: async () => {} });
@@ -73,6 +73,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     ['/admin/requests', 'Yêu cầu liên hệ', Inbox],
     ['/admin/services', 'Dịch vụ', Layers3],
     ['/admin/projects', 'Công trình', Images],
+    ['/admin/articles', 'Bài viết', Newspaper],
     ['/admin/trash', 'Thùng rác', Trash2],
   ] as const;
   return (

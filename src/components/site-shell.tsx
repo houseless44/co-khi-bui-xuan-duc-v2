@@ -12,18 +12,20 @@ const links = [
   ['/', 'Trang chủ'],
   ['/services', 'Dịch vụ'],
   ['/projects', 'Công trình'],
+  ['/news', 'Tin tức'],
   ['/about', 'Giới thiệu'],
   ['/contact', 'Liên hệ'],
 ];
 export function Brand() {
   return (
-    <Link className="brand" href="/" aria-label="Cơ khí Bùi Xuân Đức — Trang chủ">
+    <Link className="brand" href="/">
       <span className="brand-mark" aria-hidden="true">
         Đ<span>·</span>
       </span>
       <span>
         BÙI XUÂN ĐỨC<small>CƠ KHÍ & THI CÔNG</small>
       </span>
+      <span className="sr-only">— Trang chủ</span>
     </Link>
   );
 }
@@ -54,7 +56,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         Đến nội dung chính
       </a>
-      <div className="topline">
+      <div className="topline" role="region" aria-label="Thông tin liên hệ nhanh">
         <div className="container">
           <span>GIA CÔNG TỈ MỈ. KẾT NỐI BỀN VỮNG.</span>
           <div className="top-contact-links">
@@ -129,7 +131,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link href="/services">Dịch vụ cơ khí</Link>
             <Link href="/projects">Công trình minh họa</Link>
             <Link href="/about">Về Bùi Xuân Đức</Link>
-            <Link href="/about#workshop-guides">Kiến thức cơ khí</Link>
+            <Link href="/news">Tin tức & Kiến thức</Link>
+            <Link href="/about#workshop-guides">Hướng dẫn tham khảo</Link>
           </div>
           <div>
             <h3>Bắt đầu một cuộc trao đổi</h3>

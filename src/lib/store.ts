@@ -1,5 +1,6 @@
 import 'server-only';
 import { DomainStore } from './domain';
+import { ArticleStore } from './article-store';
 import { SessionManager } from './session';
 import { assertLocalMode } from './runtime';
 import { AppError } from './errors';
@@ -7,11 +8,17 @@ import { AppError } from './errors';
 const state = globalThis as typeof globalThis & {
   v2Domain?: DomainStore;
   v2Sessions?: SessionManager;
+  v2Articles?: ArticleStore;
 };
 
 export function getStore() {
   assertLocalMode();
   return (state.v2Domain ??= new DomainStore());
+}
+
+export function getArticleStore() {
+  assertLocalMode();
+  return (state.v2Articles ??= new ArticleStore());
 }
 
 export function getSessions() {

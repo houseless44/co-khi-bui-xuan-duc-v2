@@ -68,3 +68,6 @@ T01–T04 persisted and structurally checked.75unique approvedcriteria; referenc
 Đã kiểm chứng local: lint/typecheck/build; 79 unit tests; 10/10 kịch bản production-loopback. Các mục đã đánh dấu là phần local theo hợp đồng task, không phải live acceptance. Xem ../docs/evidence/checkpoint-local-2026-11-10.md.
 
 T08 còn visual references/keyboard đầy đủ; T11 có snapshot/idempotency và SQL draft nhưng chưa kiểm chứng PostgreSQL; T13/T17 có source và kiểm thử từng phần, chưa đóng toàn bộ UI/error/lifecycle; T20/T21/T23–T25/T27 cần thêm performance/conversation/security cases. T28–T29 đã có bản thảo, chưa tài liệu cuối/diễn tập đo; T30 chưa bàn giao cuối. Không tự coi giai đoạn live hoàn thành. R02 chỉ có draft deny-all, chưa có transactional entry points hoặc grant/runtime đã kiểm chứng.
+
+## M2 continuation ? 16/11/2026
+Owner approved local/mock article library and basic CMS after6ce4534. [Separate plan](m2.md); [contract](../docs/specs/editorial-m2.md); [additional criteria](../docs/acceptance-m2.md). Historical statement above that CMS articles were unapproved is superseded. Core/B2 readiness remains priority; no live authority added.

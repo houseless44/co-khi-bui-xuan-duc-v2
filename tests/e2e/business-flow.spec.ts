@@ -121,7 +121,7 @@ test('public page, chatbot handoff and explicit contact submission', async ({ pa
   expect(response?.headers()['x-robots-tag']).toContain('noindex');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
-  await page.getByRole('button', { name: 'Mở trợ lý tư vấn dịch vụ' }).click();
+  await page.getByRole('button', { name: /Tư vấn hạng mục/ }).click();
   await page.getByRole('button', { name: 'Nhà tôi bị dột mái tôn, tôi muốn sửa lại.' }).click();
   await expect(page.getByRole('log')).toContainText('Mái tôn');
   await page.getByRole('button', { name: 'Kiểm tra thông tin tại biểu mẫu' }).click();

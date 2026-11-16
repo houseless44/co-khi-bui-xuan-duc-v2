@@ -30,3 +30,6 @@ Website/report/slides/speech đều tính trong kế hoạch; demo10–15min.19/
 
 ## Authority
 A+B1 granted, B2–B5 withheld. All7specs/75AC/architecture/plan approved. Starting parameters approved for design/test, not proven actual environmental fitness. See ADR and AGENTS.
+
+## M2 ? Owner-approved extension
+Article library and basic CMS extend public-site/content-cms/project-evidence under A, not an eighth module. Published-only articles, topics/search/related/latest, independent drafts/publications, sourced educational content and truthful media. Separate contract/20 additional criteria: [spec](specs/editorial-m2.md), [M2 acceptance](acceptance-m2.md). Original75 unchanged; no live authority added.

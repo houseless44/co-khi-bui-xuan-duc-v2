@@ -46,3 +46,6 @@ Revision/session/private media increase complexity but meet approved correctness
 - https://supabase.com/docs/guides/database/connecting-to-postgres
 - https://supabase.com/docs/guides/storage/buckets/fundamentals
 - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+
+## M2 addendum ? local implementation
+Owner-approved article product expansion uses a separate ArticleStore/DTO/schema in local mock; original ContentKind/service chatbot contracts are unchanged. No database schema or live resource decision for articles is implied. Publication eligibility gates public pages/API/media. Additional acceptance IDs M2-01?M2-20 are independent of original75.
