@@ -1,8 +1,9 @@
 -- R02 / T11 DESIGN DRAFT, 2026-11-10. NOT AN APPROVED MIGRATION.
--- Not executed or PostgreSQL syntax-tested. Never run against V1 under A/B1.
+-- Executed only in disposable PGlite tests; not verified on live Supabase.
+-- Never run against V1 under A/B1.
 -- Read docs/infrastructure/v2-data-draft.md before reviewing this file.
 -- Deliberately outside supabase/migrations; deliberately ends in ROLLBACK.
--- No roles, policies, grants, functions, triggers, seed rows, or Storage/Auth changes.
+-- No roles, policies, runtime grants, operation functions, triggers, seed rows, or Storage/Auth changes.
 -- CREATE SCHEMA must fail if v2 already exists; never merge into unknown objects.
 BEGIN;
 SET LOCAL search_path = pg_catalog;
@@ -105,6 +106,27 @@ CREATE TABLE v2.content_items (
   CHECK (visibility <> 'published' OR current_revision IS NOT NULL)
 );
 
+-- Pure shape validation only: no data access or elevated authority.
+CREATE FUNCTION v2.valid_editorial(value jsonb, first_key text, first_limit integer,
+  second_key text, second_limit integer)
+RETURNS boolean LANGUAGE sql IMMUTABLE STRICT SECURITY INVOKER
+SET search_path = pg_catalog
+AS $validator$
+  SELECT CASE WHEN jsonb_typeof(value) <> 'array' THEN false ELSE
+    jsonb_array_length(value) <= 6 AND NOT EXISTS (
+      SELECT 1 FROM jsonb_array_elements(value) AS element(entry)
+      WHERE jsonb_typeof(entry) <> 'object'
+        OR (SELECT count(*) FROM jsonb_object_keys(
+          CASE WHEN jsonb_typeof(entry) = 'object' THEN entry ELSE '{}'::jsonb END)) <> 2
+        OR jsonb_typeof(entry -> first_key) IS DISTINCT FROM 'string'
+        OR jsonb_typeof(entry -> second_key) IS DISTINCT FROM 'string'
+        OR char_length(btrim(entry ->> first_key)) NOT BETWEEN 1 AND first_limit
+        OR char_length(btrim(entry ->> second_key)) NOT BETWEEN 1 AND second_limit
+    ) END;
+$validator$;
+REVOKE ALL ON FUNCTION v2.valid_editorial(jsonb,text,integer,text,integer)
+  FROM PUBLIC, anon, authenticated, service_role;
+
 -- One owner per slug across drafts/current publications, including hidden/trash items.
 -- Historical revisions do not FK to claims; operations may release inactive old slugs.
 CREATE TABLE v2.content_slug_claims (
@@ -123,10 +145,15 @@ CREATE TABLE v2.content_drafts (
   image_asset_id uuid REFERENCES v2.media_assets (id) ON DELETE RESTRICT,
   image_static_path text CHECK (image_static_path ~ '^/images/[A-Za-z0-9_-]+[.](jpe?g|png|webp)$'),
   scope text[] NOT NULL DEFAULT '{}',
+  sections jsonb NOT NULL DEFAULT '[]',
+  faqs jsonb NOT NULL DEFAULT '[]',
   FOREIGN KEY (slug, content_id) REFERENCES v2.content_slug_claims (slug, content_id),
   CHECK (num_nonnulls(image_asset_id, image_static_path) = 1),
   CHECK (cardinality(scope) <= 12 AND (cardinality(scope) = 0 OR array_ndims(scope) = 1)),
-  CHECK (array_position(scope, NULL) IS NULL)
+  CHECK (array_position(scope, NULL) IS NULL),
+  -- The trusted boundary still canonicalizes Unicode whitespace with Zod.
+  CHECK (v2.valid_editorial(sections, 'heading', 120, 'body', 1200)),
+  CHECK (v2.valid_editorial(faqs, 'question', 200, 'answer', 900))
   -- Per-scope-item 1..280 trimmed characters still require the reviewed write operation.
 );
 
@@ -142,13 +169,17 @@ CREATE TABLE v2.publication_revisions (
   image_asset_id uuid REFERENCES v2.media_assets (id) ON DELETE RESTRICT,
   image_static_path text CHECK (image_static_path ~ '^/images/[A-Za-z0-9_-]+[.](jpe?g|png|webp)$'),
   scope text[] NOT NULL DEFAULT '{}',
+  sections jsonb NOT NULL DEFAULT '[]',
+  faqs jsonb NOT NULL DEFAULT '[]',
   published_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (content_id, revision),
   UNIQUE (content_id, revision, kind),
   FOREIGN KEY (content_id, kind) REFERENCES v2.content_items (id, kind) ON DELETE RESTRICT,
   CHECK (num_nonnulls(image_asset_id, image_static_path) = 1),
   CHECK (cardinality(scope) <= 12 AND (cardinality(scope) = 0 OR array_ndims(scope) = 1)),
-  CHECK (array_position(scope, NULL) IS NULL)
+  CHECK (array_position(scope, NULL) IS NULL),
+  CHECK (v2.valid_editorial(sections, 'heading', 120, 'body', 1200)),
+  CHECK (v2.valid_editorial(faqs, 'question', 200, 'answer', 900))
 );
 ALTER TABLE v2.content_items ADD CONSTRAINT content_current_revision_fk
   FOREIGN KEY (id, current_revision) REFERENCES v2.publication_revisions (content_id, revision)
