@@ -5,6 +5,8 @@ import { ContactForm } from '@/components/contact-form';
 import { FaqList } from '@/components/faq-list';
 import { businessProfile, generalFaqs } from '@/lib/business-profile';
 import { LocationLookup } from '@/components/location-lookup';
+import { workshopScenes } from '@/lib/workshop-scenes';
+import { ContextScene } from '@/components/workshop-context';
 export const metadata: Metadata = {
   title: 'Liên hệ & yêu cầu tư vấn',
   description: 'Chia sẻ nhu cầu gia công hoặc thi công và gửi yêu cầu tư vấn.',
@@ -17,6 +19,8 @@ export default async function Contact() {
         eyebrow="KẾT NỐI VỚI CHÚNG TÔI"
         title="Bắt đầu từ nhu cầu của bạn."
         description="Mô tả điều bạn đang cần. Những thông tin ban đầu giúp cuộc trao đổi tiếp theo rõ ràng và phù hợp hơn."
+        media={workshopScenes.consultation}
+        action={{ href: '#consultation-form', label: 'Đến biểu mẫu tư vấn' }}
       />
       <section className="page-content">
         <div className="container contact-grid">
@@ -52,8 +56,11 @@ export default async function Contact() {
                 Trao đổi qua Facebook · Mở tab mới ↗
               </a>
             </div>
+            <ContextScene scene="workshop" compact />
           </aside>
-          <ContactForm services={services} />
+          <div id="consultation-form" tabIndex={-1}>
+            <ContactForm services={services} />
+          </div>
         </div>
       </section>
       <div className="section section-tint">

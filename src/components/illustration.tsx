@@ -10,7 +10,11 @@ export function Illustration({ src, alt, ...props }: ImageProps) {
   return (
     <Image
       {...props}
-      alt={alt}
+      alt={
+        failedSource === source && alt
+          ? 'Ảnh minh họa nghề cơ khí thay thế khi ảnh gốc không tải được'
+          : alt
+      }
       src={failedSource === source ? '/images/workshop.jpg' : src}
       unoptimized
       onError={() => setFailedSource(source)}

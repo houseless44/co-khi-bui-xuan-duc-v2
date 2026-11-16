@@ -8,6 +8,8 @@ import { FaqList } from '@/components/faq-list';
 import { businessProfile, processSteps, generalFaqs } from '@/lib/business-profile';
 import { getPublicServices } from '@/lib/content';
 import { WorkshopGuides } from '@/components/workshop-guides';
+import { workshopScenes } from '@/lib/workshop-scenes';
+import { WorkshopContext } from '@/components/workshop-context';
 export const metadata: Metadata = {
   title: 'Giới thiệu',
   description: 'Tìm hiểu lĩnh vực gia công và thi công của Cơ khí Bùi Xuân Đức.',
@@ -20,6 +22,7 @@ export default async function About() {
         eyebrow="VỀ BÙI XUÂN ĐỨC"
         title="Làm từ chi tiết. Giữ sự chỉn chu."
         description="Cơ khí không chỉ là vật liệu và kết cấu. Đó còn là cách một hạng mục phù hợp với nhu cầu và không gian sử dụng."
+        media={workshopScenes.workers}
       />
       <section className="section">
         <div className="container about-split">
@@ -127,6 +130,7 @@ export default async function About() {
         </div>
       </section>
       <WorkshopGuides services={services} />
+      <WorkshopContext />
       <ContactBand />
     </>
   );

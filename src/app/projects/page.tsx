@@ -4,6 +4,7 @@ import { PageIntro } from '@/components/page-intro';
 import { ProjectGallery } from '@/components/project-gallery';
 import { ContactBand } from '@/components/content-cards';
 import { IllustrationVideo } from '@/components/illustration-video';
+import { workshopScenes } from '@/lib/workshop-scenes';
 export const metadata: Metadata = {
   title: 'Công trình minh họa',
   description: 'Tham khảo hình ảnh minh họa hạng mục mái tôn, cửa cổng và gia công kim loại.',
@@ -16,6 +17,7 @@ export default async function Projects() {
         eyebrow="GÓC THAM KHẢO"
         title="Ý tưởng cho không gian của bạn."
         description="Các hình ảnh giúp bạn hình dung hạng mục và chia sẻ mong muốn rõ hơn. Đây là nội dung minh họa, không phải hồ sơ công trình thực tế đã thi công."
+        media={workshopScenes.materials}
       />
       <section className="page-content">
         <div className="container">

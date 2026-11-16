@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/page-intro';
 import { ArticleCards } from '@/components/article-cards';
+import { workshopScenes } from '@/lib/workshop-scenes';
 import { getArticleStore } from '@/lib/store';
 import { ARTICLE_TOPICS, type ArticleQuery } from '@/lib/article-types';
 import { parseArticleQuery } from '@/lib/article-query';
@@ -44,6 +45,7 @@ export default async function News({
   return (
     <>
       <PageIntro
+        media={workshopScenes.workshop}
         eyebrow="THƯ VIỆN THAM KHẢO"
         title="Tin tức & Kiến thức cơ khí"
         description="Hiểu thêm về hạng mục bạn đang quan tâm, nhận biết những thông tin cần chuẩn bị và trao đổi công việc rõ ràng hơn."

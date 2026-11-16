@@ -1,5 +1,7 @@
 # Evidence register
 
+Latest illustrated introductions/workshop context: [16/11 media refresh](workshop-context-2026-11-16.md). Stock scenes are labelled illustrations; no verified premises/team/customer claim.
+
 Latest M2/core preparation: [16/11 checkpoint](m2-core-2026-11-16.md), [B2 readiness](../infrastructure/b2-readiness.md). M2 local/mock is Owner-approved; original75 criteria remain separate.
 
 Earlier reference-led UI/content work: [10/11 reference refresh](reference-refresh-2026-11-10.md), [reference survey](../research/hoang-nguyen-reference-2026-11-10.md), [editorial proposal history](../proposals/editorial-expansion.md).

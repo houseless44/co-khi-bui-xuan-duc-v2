@@ -1,0 +1,81 @@
+.page-intro.page-intro--media {
+  background: var(--navy-deep);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+  overflow: hidden;
+}
+.page-intro-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.page-intro-copy {
+  min-width: 0;
+}
+.page-intro--media .eyebrow {
+  color: var(--gold);
+}
+.page-intro--media p,
+.page-intro--media .breadcrumb {
+  color: #e1e7ee;
+}
+.page-intro--media .breadcrumb {
+  flex-wrap: wrap;
+}
+.page-intro--media .breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.page-intro-media {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid #64768b;
+  background: var(--navy);
+}
+.page-intro-visual {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.page-intro-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-intro-action {
+  margin-top: 1.5rem;
+}
+#consultation-form {
+  scroll-margin-top: 8rem;
+}
+.page-intro-media figcaption {
+  border-top: 3px solid var(--gold);
+  padding: 0.85rem 1.1rem;
+  line-height: 1.55;
+  font-size: 0.875rem;
+  color: #e1e7ee;
+}
+.page-intro-media figcaption strong {
+  display: block;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+@media (max-width: 1000px) {
+  .page-intro-layout {
+    gap: 2rem;
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .page-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .page-intro--media .breadcrumb {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro-visual {
+    aspect-ratio: 16 / 9;
+  }
+}

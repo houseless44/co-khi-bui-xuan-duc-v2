@@ -112,7 +112,7 @@ export function IllustrationVideo({
               intent.current = true;
               setActive(true);
             }}
-            aria-label={`Phát video: ${title}`}
+            aria-label={`Xem video minh họa: ${title}`}
           >
             <Play aria-hidden="true" size={24} />
             <span>Xem video minh họa</span>

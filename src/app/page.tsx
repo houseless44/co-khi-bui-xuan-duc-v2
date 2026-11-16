@@ -11,6 +11,7 @@ import { RequestExamples } from '@/components/request-examples';
 import { IllustrativeFeedback } from '@/components/illustrative-feedback';
 import { LatestArticles } from '@/components/article-cards';
 import { LocationLookup } from '@/components/location-lookup';
+import { WorkshopContext } from '@/components/workshop-context';
 export const dynamic = 'force-dynamic';
 export default async function Home() {
   const services = await getPublicServices();
@@ -275,6 +276,7 @@ export default async function Home() {
         </div>
       </section>
       <LatestArticles />
+      <WorkshopContext />
       <section className="section section-tint" id="questions">
         <div className="container">
           <FaqList

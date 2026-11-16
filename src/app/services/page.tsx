@@ -4,6 +4,7 @@ import { PageIntro } from '@/components/page-intro';
 import { ContactBand, ServiceCard } from '@/components/content-cards';
 import { FaqList } from '@/components/faq-list';
 import { generalFaqs, processSteps } from '@/lib/business-profile';
+import { workshopScenes } from '@/lib/workshop-scenes';
 export const metadata: Metadata = {
   title: 'Dịch vụ cơ khí & thi công',
   description: 'Khám phá dịch vụ hàn nhôm, hàn sắt, mái tôn, trần la phông, cửa, cổng và hàng rào.',
@@ -16,6 +17,7 @@ export default async function Services() {
         eyebrow="LĨNH VỰC HOẠT ĐỘNG"
         title="Giải pháp cho từng hạng mục."
         description="Khám phá các dịch vụ gia công và thi công. Mỗi yêu cầu được bắt đầu bằng việc làm rõ nhu cầu, công năng và hiện trạng."
+        media={workshopScenes.workers}
       />
       <section className="page-content">
         <div className="container">

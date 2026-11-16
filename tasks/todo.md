@@ -71,3 +71,9 @@ T08 còn visual references/keyboard đầy đủ; T11 có snapshot/idempotency v
 
 ## M2 continuation ? 16/11/2026
 Owner approved local/mock article library and basic CMS after6ce4534. [Separate plan](m2.md); [contract](../docs/specs/editorial-m2.md); [additional criteria](../docs/acceptance-m2.md). Historical statement above that CMS articles were unapproved is superseded. Core/B2 readiness remains priority; no live authority added.
+
+## Illustrated workshop context — 16/11/2026
+
+Owner-authorized visual refinement under A: four optimized licensed stock scenes, shared illustrated PageIntro, Contact form shortcut, contextual galleries and fallback/accessibility fixes. [Evidence](../docs/evidence/workshop-context-2026-11-16.md). No new module or live authority; original75 criteria unchanged.
+
+Checkpoint: build/lint/typecheck, 126 unit và 39 E2E đạt; kiểm tra trực quan desktop/mobile và 320–1440px không tràn ngang. Không coi kết quả local là nghiệm thu WCAG toàn diện hoặc hosting/live.
