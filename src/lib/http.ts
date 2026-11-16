@@ -1,5 +1,4 @@
-import { AppError } from './errors';
-import { DomainError } from './domain';
+import { AppError, isPublicError } from './errors';
 
 export function json(value: unknown, status = 200) {
   return Response.json(value, {
@@ -9,7 +8,7 @@ export function json(value: unknown, status = 200) {
 }
 
 export function errorResponse(error: unknown) {
-  if (error instanceof AppError || error instanceof DomainError) {
+  if (isPublicError(error)) {
     const fields = 'fields' in error ? error.fields : undefined;
     const service = 'service' in error ? error.service : undefined;
     return json(

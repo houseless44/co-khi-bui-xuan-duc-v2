@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { initialContent } from './fixtures';
+import { registerPublicError } from './errors';
 import type {
   ContentDraft,
   ContentKind,
@@ -32,6 +33,7 @@ export class DomainError extends Error {
   ) {
     super(message);
     this.name = 'DomainError';
+    registerPublicError(this);
   }
 }
 
