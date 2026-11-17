@@ -1,0 +1,46 @@
+# B2 manifest candidate — chưa phải lệnh apply được phê duyệt
+
+Trạng thái **BLOCKED**, cập nhật 18/11/2026. A/B1 vẫn là quyền hiện hành; không có B2 write. Hồ sơ này ghi artifact cụ thể và kết quả local, không thay thế target preflight hoặc approval cuối.
+
+## Artifact có thể tái tạo
+
+Chạy offline `node scripts/build-b2-candidate.mjs`. Không đọc env, tạo kết nối, provision hoặc apply. Kết quả ở `.artifacts/b2-candidate/`: `apply.sql`, `containment.sql`, `manifest.json`.
+
+| Binding | Giá trị |
+|---|---|
+| Target fingerprint dự kiến | `bcfd609e681801d3`, chưa được fresh B1 xác minh |
+| Database / schema | `postgres` / `v2` |
+| Version / predecessor | `0001` / `null`, chỉ initial installation, không phải engine upgrade tổng quát |
+| Provisioner | `v2_provisioner_pending`; phải bind authority thật rồi sinh lại hash và review |
+| Contract SHA-256 | `f9ea301c9a9ddaaaf2dcc3637bb760e693083d7d4f4c2f00a38a7fe56c197176` |
+| Apply SHA-256 | `d7204ed944b966e11d227c7cc4e9175a50783816c6205c089be8c4bbe9984751` |
+| Containment SHA-256 | `412ea93398f92d6b856a85715474ded7e61dbaef97411c15900ff6586bb886ad` |
+
+Nguồn theo thứ tự: `v2-isolated-schema.sql` → `v2-authority-contract.sql` → `v2-content-operations.sql` → `v2-session-operations.sql` → `v2-media-operations.sql` trong `supabase/drafts/`. Manifest máy ghi SHA từng nguồn. Đổi byte nguồn/binding phải sinh lại toàn bộ; không sử dụng checksum trong tài liệu này cho bản khác.
+
+## Transaction và quyền
+
+Apply kiểm current/session role, database và receipt fingerprint do operator đã kiểm chứng cung cấp; receipt GUC **không tự chứng minh project identity**. Dùng transaction/advisory lock; collision schema/role/ledger không rõ nguồn, checksum drift, predecessor khác hoặc default ACL ngoài allowlist đều dừng. Exact replay không chạy lại DDL hoặc tự bật tài nguyên đã containment.
+
+Tạo năm role mới NOLOGIN, không superuser/BYPASSRLS/CREATEROLE/CREATEDB/REPLICATION. Hai owner role tách khỏi ba runtime. Provisioner được membership đúng hai owner role **trước** ownership transfer. Operation owner chỉ có CREATE trên schema tạm thời trong transaction để chuyển ownership function, bị revoke trước khi kết thúc mỗi draft; runtime không có CREATE hay membership owner. Không thay default privileges toàn project hoặc tự sửa quyền V1.
+
+Local non-superuser rehearsal thực sự phát hiện và sửa lỗi `must be able to SET ROLE v2_schema_owner`: kiểm thử superuser trước đó không chứng minh bước chuyển ownership. Bộ `vitest.candidate.config.mts` trên cluster loopback riêng 15433 dùng provisioner CREATEROLE + CREATE database schema, **không superuser/BYPASSRLS/CREATEDB**; apply/replay/containment đạt, V1 sentinel tổng hợp giữ nguyên và operation owner không còn CREATE. Điều này chưa chứng minh quyền hạn của Supabase provisioner thật.
+
+Business runtime chỉ EXECUTE operation đã liệt kê; session broker có quyền cột session/encrypted envelope/counter được chỉ định. Không dùng owner/migration/service_role làm public runtime. Apply chưa seed admin, mở bucket, tạo Auth account hoặc cấp mật khẩu LOGIN runtime; những bước đó phải là journal provisioning riêng có binding và approval.
+
+## Recovery
+
+- Trước COMMIT: lỗi bất kỳ rollback cả schema/role/grant/ledger của bundle. PGlite có ca fault ở nguồn cuối và giữ nguyên sentinel V1.
+- Sau COMMIT: đóng entry point, quiesce/drain runtime trước, xác minh target+ledger/checksum rồi chạy containment tương ứng. Revoke không tự hủy query đã chạy, vì vậy receipt quiescence là điều kiện vận hành phải kiểm chứng.
+- Containment vô hiệu admin/session/media/AI V2 và revoke entry-point/schema grants V2. Giữ mọi rows, revisions, contact snapshot/idempotency, ledger và media metadata. Không DROP/DELETE/TRUNCATE/purge, không sửa V1; không tự fallback mock.
+- Auth/Storage HTTP không nằm trong transaction PostgreSQL này. Chưa có artifact đầy đủ cho binding account/bucket/policy/provider recovery; không gọi bundle SQL là toàn bộ B2 cuối.
+
+## Gate còn thiếu để trình gói cuối
+
+1. Khắc phục kết nối configured B1 bằng kênh quản trị hợp lệ: [lần thử mới nhất](b2-readonly-2026-11-17T07-56-27-367Z.json) lỗi `XX000` trước metadata. Không suy đoán nguyên nhân, đổi credential hoặc nâng quyền. Cần đối chiếu quyền, role collision/default ACL/event trigger, lịch sử migration và V1 baseline mới.
+2. Ghép runtime website với các adapter đã có, không fallback; các adapter local riêng và kiểm thử hợp đồng chưa phải route end-to-end persistence trên target thật. Auth orchestration đã kiểm chứng HTTP ngoài connection lease và recheck quyền sau HTTP.
+3. [Storage operation-aware policy template](storage-policy-contract.md) đã có kiểm thử predicate/ACL mô phỏng và source review, nhưng tách khỏi bundle năm nguồn. Private bucket, helper/provider semantics, reader identity/mint-renewal và negative tests existing V1 policies còn cần xác minh target; chưa seed account/bucket/policy.
+4. Bind một admin chỉ định, authority provisioning thực tế và runtime credentials tối thiểu qua kênh riêng; khóa AEAD/HMAC không vào manifest/chat/Git.
+5. Target-specific Auth/Storage provisioning journal, synthetic canary, quyền recovery và so sánh V1 trước/sau. Chỉ chạy sau Owner phê duyệt đúng manifest/hash/binding; B3–B5 vẫn tách riêng.
+
+Owner không cần quyết định lại kiến trúc, lifecycle, snapshot hoặc từng timeout local. Quyết định thực sự cần cho B2 cuối là authority/target hợp lệ, account link/create, identity hạ tầng media nếu qua gate, và cấp quyền đúng artifact đã review. Chưa yêu cầu thực thi bundle chưa đủ điều kiện này.
