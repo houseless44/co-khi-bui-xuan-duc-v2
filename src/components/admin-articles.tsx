@@ -365,7 +365,7 @@ export function AdminArticles({ trash = false }: { trash?: boolean }) {
       ) : (
         <div className="admin-panel">
           <p>
-            <Link href={trash ? '/admin/articles' : '/admin/articles/trash'}>
+            <Link href={trash ? '/admin/articles' : '/admin/trash?kind=article'}>
               {trash ? 'Về danh sách bài viết' : 'Thùng rác bài viết'}
             </Link>
           </p>
