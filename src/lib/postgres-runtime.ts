@@ -14,7 +14,7 @@ export interface RuntimePool {
  */
 export async function withRuntimeConnection<T>(
   pool: RuntimePool,
-  authority: { role: string; ownerRole: string },
+  authority: { role: string; ownerRole: string; additionalForbiddenRoles?: readonly string[] },
   operation: (connection: TransactionClient) => Promise<T>,
 ): Promise<T> {
   let client: RuntimeConnection | undefined;
@@ -23,7 +23,10 @@ export async function withRuntimeConnection<T>(
     if (
       !/^[a-z][a-z0-9_]{0,62}$/.test(authority.role) ||
       !/^[a-z][a-z0-9_]{0,62}$/.test(authority.ownerRole) ||
-      authority.role === authority.ownerRole
+      authority.role === authority.ownerRole ||
+      (authority.additionalForbiddenRoles ?? []).some(
+        (role) => !/^[a-z][a-z0-9_]{0,62}$/.test(role) || role === authority.role,
+      )
     ) {
       throw new Error('Invalid runtime authority configuration');
     }
@@ -32,9 +35,12 @@ export async function withRuntimeConnection<T>(
       `SELECT current_user::text AS current_role,
       session_user::text AS session_role,
       (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication) AS privileged,
-      pg_catalog.pg_has_role(current_user, $1, 'MEMBER') AS member_of_owner
+      (pg_catalog.pg_has_role(current_user, $1, 'MEMBER') OR EXISTS(
+        SELECT 1 FROM unnest($2::text[]) forbidden(role_name)
+        WHERE pg_catalog.pg_has_role(current_user,forbidden.role_name,'MEMBER')
+      )) AS member_of_owner
       FROM pg_catalog.pg_roles r WHERE r.rolname=current_user`,
-      [authority.ownerRole],
+      [authority.ownerRole, authority.additionalForbiddenRoles ?? []],
     );
     const row = rows[0];
     if (
