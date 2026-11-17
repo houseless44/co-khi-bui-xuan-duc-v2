@@ -2,6 +2,8 @@
 
 Cập nhật17/11/2026: còn hai ngày tới mục tiêu19/11; tên file giữ ngày snapshot bằng chứng gốc. Không tự coi checkpoint trước là kết quả hồi quy cho thay đổi sau `a4e07c7`.
 
+Cập nhật18/11/2026: còn một ngày tới mục tiêu19/11, không có gia hạn. [Bằng chứng B2 local mới](b2-operations-session-media-2026-11-17.md) bổ sung SQL operation, durable Auth/media, native concurrency và migration/recovery; không tự thay trạng thái 75 tiêu chí hoặc xác nhận live. Fresh B1 thất bại ở kết nối; B2/B3/B4/B5 vẫn chưa cấp. Runtime/provider/target integration và diễn tập thực tế tiếp tục là gate còn thiếu.
+
 Owner chấp thuận M2 local/mock, **chưa nghiệm thu live**. A/B1 vẫn có hiệu lực; B2/B3/B4/B5 chưa cấp. Tài liệu này không đổi nội dung hoặc trạng thái [75 tiêu chí gốc](../acceptance-matrix.md), không gộp thêm [20 tiêu chí M2](../acceptance-m2.md).
 
 ## Bằng chứng được dùng

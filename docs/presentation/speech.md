@@ -2,7 +2,7 @@
 
 **Chưa diễn tập đo thời gian; chưa phải lời khẳng định nghiệm thu cuối.** Điền danh tính/giảng viên khi Owner cung cấp. Phần trong ngoặc vuông là nhắc người nói, không đọc như kết quả đã có. Khi main có bằng chứng mới, cập nhật cùng report/slides; giữ trung thực các phần còn mock.
 
-[Ghi chú bằng chứng17/11, không đọc toàn bộ:157unit và5ca concurrency PostgreSQL native local đạt; có lỗi publication/submit được phát hiện rồi sửa. Không nói “Supabase live đã hoàn tất” hoặc “mọi race đều đạt”. Chi tiết ở evidence/b2-adapters-native-2026-11-17.md.]
+[Bằng chứng cập nhật17/11: đã chạy lại 7 ca operation, 5 ca session và 4 ca media trên PostgreSQL native local sau sửa SQL. Không nói “Supabase live đã hoàn tất” hoặc “mọi race đều đạt”. Xem evidence/b2-operations-session-media-2026-11-17.md; số test không phải số tiêu chí nghiệm thu.]
 
 Cập nhật17/11/2026. Bài nói theo10 slide, dự kiến11phút nội dung +1phút dự phòng =12phút; demo chiếm5phút. Đây là ngân sách thời gian, chưa phải kết quả diễn tập. Snapshot126unit/39E2E là bằng chứng checkpoint `a4e07c7`, không chứng nhận mã thay đổi sau đó.
 
@@ -34,7 +34,7 @@ Cần phân biệt thiết kế đích và source hiện tại. Bản local đan
 
 Khi một dịch vụ đang công khai, chỉnh sửa của quản trị viên không nên lộ ra trước khi hoàn tất. Vì thế, lưu bản làm việc và xuất bản là hai thao tác khác nhau. Nội dung đưa vào thùng rác không được xuất hiện công khai; khi khôi phục phải về Nháp.
 
-Đối với yêu cầu liên hệ, hệ thống giữ thông tin dịch vụ tại thời điểm khách gửi. Nếu dịch vụ thay đổi trong lúc điền form, khách phải kiểm tra bản mới thay vì hệ thống tự thay nội dung. Cùng một lần gửi có định danh chống trùng để xử lý trường hợp mất phản hồi. Kiểm thử local chỉ chứng minh mô hình một tiến trình; cơ chế transaction và đồng thời database sẽ cần bằng chứng tích hợp riêng.
+Đối với yêu cầu liên hệ, hệ thống giữ thông tin dịch vụ tại thời điểm khách gửi. Nếu dịch vụ thay đổi trong lúc điền form, khách phải kiểm tra bản mới thay vì hệ thống tự thay nội dung. Cùng một lần gửi có định danh chống trùng để xử lý trường hợp mất phản hồi. Website demo vẫn dùng mock một tiến trình. Bộ kiểm thử database riêng đã kiểm chứng transaction và một số tình huống đồng thời qua nhiều kết nối PostgreSQL local; chưa chứng minh website tích hợp Supabase thật.
 
 ## Slide 6 — Giao diện
 
@@ -60,9 +60,9 @@ Thư viện bài viết và CMS cơ bản là phần mở rộng M2 đã đượ
 
 ## Slide 8 — Kết quả kiểm thử
 
-Bảy module có tổng cộng75 tiêu chí nghiệm thu gốc và bộ20 tiêu chí M2 tách riêng. Con số này khác với số test. Checkpoint local `a4e07c7` ghi126unit test và39E2E đạt, cùng build, lint và typecheck. Các thay đổi sau checkpoint cần kết quả mới trước khi dùng số này để chứng minh.
+Bảy module có tổng cộng75 tiêu chí nghiệm thu gốc và bộ20 tiêu chí M2 tách riêng. Con số này khác với số test. Lượt kiểm tra18/11 ghi262unit test và40E2E đạt, cùng lint, typecheck và build cô lập. PostgreSQL native riêng có16ca operation, session, media và1ca migration bằng tài khoản không có superuser. Những bằng chứng này không có nghĩa là toàn bộ75tiêu chí hoặc hệ thống live đã đạt; thay đổi mã tiếp theo cần kết quả kiểm chứng tương ứng.
 
-Browser local đã kiểm tra responsive, bàn phím, reduced motion, một số điều kiện accessibility và hồi quy nghiệp vụ. Em chưa có số đo Core Web Vitals trên hosting, kiểm thử AI thật hoặc audit WCAG toàn diện để tuyên bố đạt các phần này. PostgreSQL nhúng đã kiểm tra mô hình SQL/transaction, chưa chứng minh concurrency giữa nhiều connection. Inventory Supabase chỉ cho biết cấu trúc và quyền nhìn thấy bằng role hiện có; Auth, Storage và dữ liệu live cần bằng chứng riêng.
+Browser local đã kiểm tra responsive, bàn phím, reduced motion, một số điều kiện accessibility và hồi quy nghiệp vụ. Em chưa có số đo Core Web Vitals trên hosting, kiểm thử AI thật hoặc audit WCAG toàn diện để tuyên bố đạt các phần này. Ngoài PostgreSQL nhúng, đã có kiểm thử nhiều kết nối trên PostgreSQL native local cho operation, session và media. Đây là adapter riêng, chưa phải runtime website live. Inventory Supabase ban đầu có metadata, nhưng lần kiểm tra mới nhất dừng ở kết nối với mã XX000; quyền hiện tại và Auth/Storage live vẫn chưa được xác minh.
 
 [Trước bảo vệ thay đoạn snapshot bằng kết quả hiện hành có revision và log, không giữ số cũ nếu không còn đúng.]
 

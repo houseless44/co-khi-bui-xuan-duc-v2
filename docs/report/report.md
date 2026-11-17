@@ -174,3 +174,9 @@ Tài liệu tham khảo VKU trên mạng không chứng minh đây là mẫu h�
 ### Bằng chứng kỹ thuật bổ sung 17/11
 
 Hồi quy local157unit/22files đạt cùng lint/typecheck; năm ca concurrency trên PostgreSQL17.12 portable với ba backend độc lập đạt. Đã phát hiện và sửa lỗi snapshot READ COMMITTED khi submit chờ publication mới: khóa identity trước, đọc revision ở statement sau để yêu cầu khách kiểm tra lại đúng phiên bản. Có model migration ledger/containment và provider Auth/Storage adapter được kiểm thử giả lập; chưa ghép thành hệ thống Supabase live. Xem [evidence](../evidence/b2-adapters-native-2026-11-17.md). Chưa có bằng chứng mới về hosting, API trả phí, runtime ACL/Auth/Storage thật hoặc toàn bộ ma trận concurrency; không thay số liệu E2E baseline bằng tổng unit hiện tại.
+
+## Cập nhật local tiếp theo — 17/11/2026
+
+Sau sửa quyền khi hết phiên và refresh lease mơ hồ, đã chạy lại 7 operation, 5 session và 4 media case trên PostgreSQL17.12 với các kết nối/role runtime local. DAL, session AEAD và streaming/finalize hiện là adapter riêng, routes vẫn mock. Fresh B1 thất bại XX000 tại kết nối nên chưa có attestation quyền target mới. Xem [evidence và giới hạn](../evidence/b2-operations-session-media-2026-11-17.md); không dùng tổng test để tuyên bố đủ75AC hoặc live hoàn tất.
+
+Lượt18/11: lint/typecheck và **262/262 unit,40files** đạt; runner E2E build cô lập và **40/40 ca** đạt qua hai server fixture độc lập. Có thêm integration real DAL/Auth service với SQL trên PGlite và native migration/recovery bằng provisioner không superuser. Không suy bằng chứng này thành Supabase Auth/Storage hoặc route persistence live. Còn một ngày tới19/11, chưa có gia hạn; khả năng hoàn tất live phụ thuộc khôi phục B1, quyền B2, target compatibility và các canary tương ứng.

@@ -37,7 +37,7 @@ Thông tin bổ sung: “Công trình thử nghiệm ở quận Cẩm Lệ, Đà
 |3:10–3:35|Nhập dữ liệu tổng hợp, kiểm tra, bấm **Gửi yêu cầu tư vấn**|Chỉ sau gửi hợp lệ có receipt; không lộ fullchat|Receipt + admin record; không khẳng định Supabase|
 |3:35–4:15|Admin mở **Yêu cầu liên hệ**, xem mới, mở chi tiết, chọn **Đã liên hệ**, bấm cập nhật|Trạng thái đổi sau xác nhận server|List/filter/detail thực tế|
 |4:15–4:35|Mở `/news` và một bài đã công bố, chỉ nguồn tham khảo|Bài cùng nguồn CMS, ảnh và kiến thức là nội dung minh họa có nguồn|Không gọi bài là nguồn chatbot hoặc tin xưởng thật|
-|4:35–5:00|Nêu giới hạn và đường dự phòng|Có thể vào Liên hệ độc lập; mockstore mất khi restart|Nói rõ chưa liveDB/OpenAI/hosting; chưa chứng minh concurrency đa connection|
+|4:35–5:00|Nêu giới hạn và đường dự phòng|Có thể vào Liên hệ độc lập; mockstore mất khi restart|Nói rõ chưa liveDB/OpenAI/hosting; có native concurrency local riêng, chưa website E2E Supabase|
 
 ## 4. Kịch bản bổ sung — dùng trong kiểm thử/diễn tập, không nhồi vào5:00
 

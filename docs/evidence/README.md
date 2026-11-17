@@ -1,5 +1,7 @@
 # Evidence register
 
+Latest: [17/11 operations/session/media + fail-closed fixes](b2-operations-session-media-2026-11-17.md). Native rerun7+5+4 PASS; routes remain mock, fresh B1 connection XX000, live gates pending.
+
 Latest B2 progress: [17/11 adapters, rehearsal and5native concurrency cases](b2-adapters-native-2026-11-17.md). These are local evidence, not live readiness/permission proof.
 
 Latest B2 local preparation: [17/11 transaction lifecycle and permission gates](b2-preparation-2026-11-17.md). No live writes or multi-session proof.

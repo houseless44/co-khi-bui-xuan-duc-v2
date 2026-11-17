@@ -59,7 +59,7 @@ Thời lượng: 0:45. Sơ đồ phải ghi rõ hiện tại/đề xuất; khôn
 - Snapshot giữ thông tin dịch vụ tại lúc gửi.
 - Revision đổi: khách kiểm tra lại; replay cùng lần gửi không tạo trùng.
 
-Thời lượng: 0:45. Mô hình transaction local đã kiểm thử; nhiều connection và Supabase thật vẫn cần B2.
+Thời lượng: 0:45. Có kiểm thử transaction và nhiều connection PostgreSQL native local; tích hợp Supabase thật vẫn cần B2 và bằng chứng riêng.
 
 ---
 
@@ -89,12 +89,12 @@ Thời lượng: 5:00. Chạy theo [demo-script](demo-script.md). Các luồng �
 ## Slide 8 — Kiểm thử: bằng chứng và giới hạn
 
 - Baseline: 75 tiêu chí nghiệm thu, không phải 75 test đã đạt.
-- Snapshot đã ghi: 126 unit test và 39 E2E đạt; build/lint/typecheck đạt ở checkpoint `a4e07c7`.
+- Cập nhật18/11: 262 unit test,40 E2E đạt; lint/typecheck và build cô lập đạt. Checkpoint126unit/39E2E là bằng chứng lịch sử `a4e07c7`.
 - 20 tiêu chí M2 riêng, không thay số hoặc nội dung 75 tiêu chí gốc; Owner chấp thuận kết quả M2 local/mock.
-- Browser local/axe/responsive đã kiểm tra; chưa audit WCAG toàn diện, đo hosting hoặc concurrency nhiều connection.
-- B1 inventory chỉ đọc hoàn thành; không chứng minh V2 live Auth/DB/Storage.
+- Browser local/axe/responsive đã kiểm tra; chưa audit WCAG toàn diện hoặc đo hosting. PostgreSQL native riêng đã chạy lại 7 operation + 5 session + 4 media test, không phải E2E website live.
+- B1 inventory ban đầu có metadata; preflight mới nhất lỗi kết nối XX000, chưa xác minh lại quyền hiện tại. Không chứng minh V2 live Auth/DB/Storage.
 
-Thời lượng: 1:00. Dẫn [checkpoint](../evidence/workshop-context-2026-11-16.md); thay snapshot nếu source thay đổi và có kết quả mới. Số test không phải số AC đạt.
+Thời lượng: 1:00. Dẫn [checkpoint hiện hành](../evidence/b2-operations-session-media-2026-11-17.md); thay snapshot nếu source thay đổi và có kết quả mới. Số test không phải số AC đạt. Native có16ca operation/session/media và1ca migration non-superuser riêng, chưa phải hệ thống live.
 
 ---
 
