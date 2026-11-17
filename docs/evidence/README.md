@@ -1,6 +1,8 @@
 # Evidence register
 
-Latest: [17/11 operations/session/media + fail-closed fixes](b2-operations-session-media-2026-11-17.md). Native rerun7+5+4 PASS; routes remain mock, fresh B1 connection XX000, live gates pending.
+Latest: [18/11 B1 after Resume](b1-resume-2026-11-18.md). Read-only connection/catalog inventory succeeded; provisioning and provider gates remain pending. No live writes.
+
+Local implementation baseline: [17/11 operations/session/media + fail-closed fixes](b2-operations-session-media-2026-11-17.md). Native rerun7+5+4 PASS; routes remain mock.
 
 Latest B2 progress: [17/11 adapters, rehearsal and5native concurrency cases](b2-adapters-native-2026-11-17.md). These are local evidence, not live readiness/permission proof.
 

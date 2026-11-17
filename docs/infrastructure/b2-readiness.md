@@ -1,5 +1,7 @@
 # Chuẩn bị tích hợp Supabase B2 — cập nhật 17/11/2026
 
+**Trạng thái mới nhất 18/11:** [B1 sau Resume](../evidence/b1-resume-2026-11-18.md) đã kết nối và kiểm kê metadata/quyền thành công. Các mô tả lỗi XX000 bên dưới là lịch sử, đã được thay thế. Role `contact_writer` không đủ provisioning; candidate vẫn BLOCKED, chưa có quyền B2 hoặc bằng chứng provider Auth/Storage.
+
 Cập nhật 18/11: phần kiểm kê bên dưới là lịch sử, đã được bổ sung bằng [operation/session/media evidence](../evidence/b2-operations-session-media-2026-11-17.md), [Auth orchestration](auth-runtime-local.md), [Storage policy template](storage-policy-contract.md) và [migration candidate có checksum](b2-manifest-candidate.md). Native runtime-role và non-superuser provisioning local đã có kết quả; fresh B1 lỗi XX000 trước metadata. Candidate còn BLOCKED, routes chưa nối live; không apply hoặc tự fallback.
 
 Gói chi tiết hiện hành: [migration/quyền/concurrency/V1/rollback](b2-execution-proposal.md), [Auth/Storage và capability còn mở](b2-auth-storage.md). [Checkpoint 17/11](../evidence/b2-preparation-2026-11-17.md) phân biệt kết quả local mới với gate live còn thiếu. Những mô tả lịch sử chưa có lifecycle bên dưới đã được cập nhật một phần bằng model hide/trash/restore local; chưa có đủ runtime hoặc operation được phân quyền.

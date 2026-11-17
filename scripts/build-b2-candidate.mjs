@@ -146,7 +146,7 @@ export function buildCandidate(sources, bindings = {}) {
     SELECT * INTO entry FROM v2.migration_ledger WHERE version='0001';
     IF NOT FOUND OR entry.predecessor IS NOT NULL OR entry.checksum<>${literal(checksum)} OR entry.target_fingerprint<>${literal(targetFingerprint)} OR entry.source_sha256<>${sourceJson}::jsonb THEN
       RAISE EXCEPTION 'Candidate checksum drift/predecessor mismatch'; END IF;`;
-  const header = `-- BLOCKED REVIEW CANDIDATE ONLY. B1 preflight failed XX000; B2 not granted.
+  const header = `-- BLOCKED REVIEW CANDIDATE ONLY. B1 catalog inventory completed after Resume; B2 not granted.
 -- No account/Storage binding, credentials, deployment or AI payment is provisioned.
 -- Contract SHA256 ${checksum}; source/output hashes are in manifest.json.
 BEGIN;
@@ -245,7 +245,7 @@ COMMIT;
       contractSha256: checksum,
       status: 'BLOCKED',
       blockers: [
-        'B1 XX000 before metadata; no retry or alternative credential authorized by this candidate',
+        'B1 catalog inventory completed after Resume; provider behavior and provisioning authority remain unverified',
         'B2 not granted; provisioning role/target capabilities require Owner binding and fresh evidence',
         'Designated-admin Auth account, encryption/HMAC keys and private Storage/reader bindings pending',
         'Runtime quiescence/drain and V1 metadata invariants require verified operator receipts',

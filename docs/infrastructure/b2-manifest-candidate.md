@@ -8,13 +8,13 @@ Chạy offline `node scripts/build-b2-candidate.mjs`. Không đọc env, tạo k
 
 | Binding | Giá trị |
 |---|---|
-| Target fingerprint dự kiến | `bcfd609e681801d3`, chưa được fresh B1 xác minh |
+| Target fingerprint cấu hình | `bcfd609e681801d3`, B1 sau Resume xác minh ngày 18/11; chưa đối chiếu độc lập Dashboard ID |
 | Database / schema | `postgres` / `v2` |
 | Version / predecessor | `0001` / `null`, chỉ initial installation, không phải engine upgrade tổng quát |
 | Provisioner | `v2_provisioner_pending`; phải bind authority thật rồi sinh lại hash và review |
 | Contract SHA-256 | `f9ea301c9a9ddaaaf2dcc3637bb760e693083d7d4f4c2f00a38a7fe56c197176` |
-| Apply SHA-256 | `d7204ed944b966e11d227c7cc4e9175a50783816c6205c089be8c4bbe9984751` |
-| Containment SHA-256 | `412ea93398f92d6b856a85715474ded7e61dbaef97411c15900ff6586bb886ad` |
+| Apply SHA-256 | `6f2b1c63b864f3db053056746b9217739823d016a830ac000397fb5a46f001bb` |
+| Containment SHA-256 | `062628a93687988cfe7c4a67106a13bfd50eec5330e3421ff9e170fb06d34cd7` |
 
 Nguồn theo thứ tự: `v2-isolated-schema.sql` → `v2-authority-contract.sql` → `v2-content-operations.sql` → `v2-session-operations.sql` → `v2-media-operations.sql` trong `supabase/drafts/`. Manifest máy ghi SHA từng nguồn. Đổi byte nguồn/binding phải sinh lại toàn bộ; không sử dụng checksum trong tài liệu này cho bản khác.
 
@@ -37,7 +37,7 @@ Business runtime chỉ EXECUTE operation đã liệt kê; session broker có quy
 
 ## Gate còn thiếu để trình gói cuối
 
-1. Khắc phục kết nối configured B1 bằng kênh quản trị hợp lệ: [lần thử mới nhất](b2-readonly-2026-11-17T07-56-27-367Z.json) lỗi `XX000` trước metadata. Không suy đoán nguyên nhân, đổi credential hoặc nâng quyền. Cần đối chiếu quyền, role collision/default ACL/event trigger, lịch sử migration và V1 baseline mới.
+1. B1 sau Resume đã thành công: [kết quả và giới hạn](../evidence/b1-resume-2026-11-18.md). Không có namespace/role V2 dự kiến; role hiện tại không đủ provisioning. Còn đánh giá default ACL/event trigger và quyền authority thực tế; chưa đọc lịch sử migration theo hàng. Không đổi credential hoặc nâng quyền.
 2. Ghép runtime website với các adapter đã có, không fallback; các adapter local riêng và kiểm thử hợp đồng chưa phải route end-to-end persistence trên target thật. Auth orchestration đã kiểm chứng HTTP ngoài connection lease và recheck quyền sau HTTP.
 3. [Storage operation-aware policy template](storage-policy-contract.md) đã có kiểm thử predicate/ACL mô phỏng và source review, nhưng tách khỏi bundle năm nguồn. Private bucket, helper/provider semantics, reader identity/mint-renewal và negative tests existing V1 policies còn cần xác minh target; chưa seed account/bucket/policy.
 4. Bind một admin chỉ định, authority provisioning thực tế và runtime credentials tối thiểu qua kênh riêng; khóa AEAD/HMAC không vào manifest/chat/Git.

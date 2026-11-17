@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { summarizeCatalog } from './b1-catalog-summary.mjs';
 
 const v1 = new URL('../../co-khi-bui-xuan-duc-v1/', import.meta.url);
 const requireV1 = createRequire(new URL('package.json', v1));
@@ -16,6 +17,7 @@ const report = {
   target: {},
   checks: {},
   catalogs: {},
+  metadata: {},
   unknowns: [
     'No customer/Auth-user/Storage-object/migration-ledger rows read.',
     'Catalog visibility is not live end-to-end authorization or provider ownership.',
@@ -101,7 +103,7 @@ try {
   };
   const queries = {
     schemas: `SELECT nspname,pg_get_userbyid(nspowner) AS owner,nspacl::text AS acl FROM pg_namespace WHERE nspname IN('v2','public','auth','storage','supabase_migrations') ORDER BY nspname`,
-    roles: `SELECT rolname,rolsuper,rolcreaterole,rolcreatedb,rolcanlogin,rolbypassrls FROM pg_roles WHERE rolname=current_user OR rolname IN('postgres','anon','authenticated','service_role','v2_schema_owner','v2_operation_owner','v2_public_runtime','v2_admin_runtime','v2_session_runtime') ORDER BY rolname`,
+    roles: `SELECT rolname,rolsuper,rolcreaterole,rolcreatedb,rolcanlogin,rolbypassrls,rolreplication FROM pg_roles WHERE rolname=current_user OR rolname IN('postgres','anon','authenticated','service_role','v2_schema_owner','v2_operation_owner','v2_public_runtime','v2_admin_runtime','v2_session_runtime') ORDER BY rolname`,
     memberships: `SELECT p.rolname AS parent,m.rolname AS member,a.admin_option,to_jsonb(a)->'inherit_option' AS inherit_option,to_jsonb(a)->'set_option' AS set_option FROM pg_auth_members a JOIN pg_roles p ON p.oid=a.roleid JOIN pg_roles m ON m.oid=a.member WHERE p.rolname=current_user OR m.rolname=current_user OR p.rolname LIKE 'v2_%' OR m.rolname LIKE 'v2_%' ORDER BY 1,2 LIMIT 2001`,
     relations: `SELECT n.nspname,c.relname,c.relkind,pg_get_userbyid(c.relowner) AS owner,c.relrowsecurity,c.relforcerowsecurity,c.relacl::text AS acl FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname IN('public','v2','auth','storage','supabase_migrations') AND c.relkind IN('r','p','v','m','S') ORDER BY 1,2 LIMIT 2001`,
     columns: `SELECT n.nspname,c.relname,a.attnum,a.attname,format_type(a.atttypid,a.atttypmod) AS type,a.attnotnull,a.attacl::text AS acl,pg_get_expr(d.adbin,d.adrelid) AS default_expression FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace LEFT JOIN pg_attrdef d ON d.adrelid=c.oid AND d.adnum=a.attnum WHERE a.attnum>0 AND NOT a.attisdropped AND ((n.nspname='public' AND c.relname IN('contact_requests','admin_profiles')) OR n.nspname='v2') ORDER BY 1,2,3 LIMIT 2001`,
@@ -111,6 +113,19 @@ try {
     defaults: `SELECT pg_get_userbyid(d.defaclrole) AS creator,n.nspname,d.defaclobjtype,d.defaclacl::text AS acl FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace ORDER BY 1,2,3 LIMIT 2001`,
     functions: `SELECT n.nspname,p.proname,pg_get_function_identity_arguments(p.oid) AS args,pg_get_userbyid(p.proowner) AS owner,p.prosecdef,p.proconfig,p.proacl::text AS acl FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname IN('v2','public') ORDER BY 1,2,3 LIMIT 2001`,
     eventTriggers: `SELECT evtname,evtevent,pg_get_userbyid(evtowner) AS owner,evtenabled FROM pg_event_trigger ORDER BY 1 LIMIT 2001`,
+    effectivePrivileges: `SELECT 'database' AS resource,
+      has_database_privilege(current_user,current_database(),'CREATE') AS can_create,
+      NULL::boolean AS can_use,NULL::boolean AS can_select,NULL::boolean AS can_insert,NULL::boolean AS can_update,NULL::boolean AS can_delete,NULL::boolean AS any_column_insert
+      UNION ALL SELECT 'schema:'||nspname,has_schema_privilege(current_user,oid,'CREATE'),has_schema_privilege(current_user,oid,'USAGE'),NULL,NULL,NULL,NULL,NULL
+      FROM pg_namespace WHERE nspname IN('public','auth','storage','v2','supabase_migrations')
+      UNION ALL SELECT 'table:public.contact_requests',NULL,NULL,has_table_privilege(current_user,c.oid,'SELECT'),
+      has_table_privilege(current_user,c.oid,'INSERT'),has_table_privilege(current_user,c.oid,'UPDATE'),has_table_privilege(current_user,c.oid,'DELETE'),has_any_column_privilege(current_user,c.oid,'INSERT')
+      FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='contact_requests'
+      ORDER BY 1`,
+    providerHelpers: `SELECT n.nspname AS schema,p.proname AS name,pg_get_function_identity_arguments(p.oid) AS args,
+      pg_get_userbyid(p.proowner) AS owner,p.prosecdef AS security_definer,has_function_privilege(current_user,p.oid,'EXECUTE') AS executable
+      FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+      WHERE (n.nspname='auth' AND p.proname='uid') OR (n.nspname='storage' AND p.proname IN('allow_any_operation','allow_only_operation','get_operation')) ORDER BY 1,2,3 LIMIT 2001`,
   };
   for (const [name, sql] of Object.entries(queries)) {
     phase = name;
@@ -118,15 +133,18 @@ try {
     if (rows.length >= 2001) throw new Error('Catalog truncated');
     // Store counts/hashes, not policy/default text that may embed private identifiers.
     report.catalogs[name] = { rows: rows.length, sha256: digest(rows) };
+    const summary = summarizeCatalog(name, rows);
+    if (summary !== undefined) report.metadata[name] = summary;
     if (name === 'schemas') report.checks.v2SchemaExists = rows.some((r) => r.nspname === 'v2');
     if (name === 'schemas')
-      report.checks.migrationGateBlocked = rows.some((r) => r.nspname === 'v2');
+      report.checks.v2NamespaceCollision = rows.some((r) => r.nspname === 'v2');
     if (name === 'roles')
       report.checks.provisioningRoleVisible = rows.some((r) => r.rolname === 'postgres');
     if (name === 'roles')
       report.checks.configuredRoleHasBroadFlags = rows.some(
         (r) =>
-          r.rolname === role && (r.rolsuper || r.rolcreaterole || r.rolcreatedb || r.rolbypassrls),
+          r.rolname === role &&
+          (r.rolsuper || r.rolcreaterole || r.rolcreatedb || r.rolbypassrls || r.rolreplication),
       );
     if (name === 'roles' && report.checks.configuredRoleHasBroadFlags)
       throw new Error('Configured role has excessive authority');
@@ -134,6 +152,7 @@ try {
   phase = 'rollback';
   await client.query('ROLLBACK');
   report.outcome = 'completed';
+  report.checks.migrationGateBlocked = true; // B1 success never grants B2 or proves its gates.
 } catch (error) {
   report.failure = {
     phase,

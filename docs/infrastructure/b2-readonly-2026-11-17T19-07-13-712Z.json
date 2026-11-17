@@ -1,0 +1,73 @@
+{
+  "executedAt": "2026-11-17T19:07:13.712Z",
+  "authority": "B1",
+  "outcome": "completed",
+  "target": {
+    "fingerprint": "bcfd609e681801d3",
+    "referencesAgree": true
+  },
+  "checks": {
+    "tlsCertificateVerification": true,
+    "configuredRoleAndDatabaseMatch": true,
+    "readOnly": true,
+    "statementTimeout": "5s",
+    "lockTimeout": "2s",
+    "idleTimeout": "5s",
+    "serverVersion": "17.11",
+    "v2SchemaExists": false,
+    "migrationGateBlocked": false,
+    "provisioningRoleVisible": true,
+    "configuredRoleHasBroadFlags": false
+  },
+  "catalogs": {
+    "schemas": {
+      "rows": 3,
+      "sha256": "d2d52a68b57bff2fe92be1cc9feb7832fe42414b781228b22d3d189929b2ce7f"
+    },
+    "roles": {
+      "rows": 5,
+      "sha256": "ee31d17efffdb73d6615e819d5076b7321bb38db191b93ff8640074ba9aee4b7"
+    },
+    "memberships": {
+      "rows": 1,
+      "sha256": "852f5ce523692f681d5b3ef6dda989bfadc5ecc44736ad4f30eee79013b15ce9"
+    },
+    "relations": {
+      "rows": 39,
+      "sha256": "dd17b00e16f4ffb247f2c14573fa288ce1e39d6aec9ab068978f445264120a30"
+    },
+    "columns": {
+      "rows": 7,
+      "sha256": "380e6c7e657563b09e7834761ebf75b4a26c83e33176b516e5ded2763d881a8c"
+    },
+    "constraints": {
+      "rows": 6,
+      "sha256": "6c774dadf6ff99de0f96d436388dfa3626ef2aa5a407a6f5b449d9727a9eca74"
+    },
+    "policies": {
+      "rows": 1,
+      "sha256": "c36aef66e8283c260f1958717c58e4b565b8c4b121f75d0faac267585b2810f1"
+    },
+    "indexes": {
+      "rows": 1,
+      "sha256": "f15cb3ddeac9d66cc178cd728991f5b2463f353a2f35b8901a447ee07969276c"
+    },
+    "defaults": {
+      "rows": 24,
+      "sha256": "2f00b674903367a3af74cce3fa76d552aab043d8bdad8cfd9959b8ebefbdf4f8"
+    },
+    "functions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "eventTriggers": {
+      "rows": 6,
+      "sha256": "31700fbce3a0a677cdefd4ebadbc8f8c50ed332ec431aaa880eab87763916bd3"
+    }
+  },
+  "unknowns": [
+    "No customer/Auth-user/Storage-object/migration-ledger rows read.",
+    "Catalog visibility is not live end-to-end authorization or provider ownership.",
+    "No DDL, business function, role elevation or provider Auth/Storage request."
+  ]
+}

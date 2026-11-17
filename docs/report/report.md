@@ -1,4 +1,4 @@
-﻿# Báo cáo đồ án — Website Cơ khí Bùi Xuân Đức V2
+# Báo cáo đồ án — Website Cơ khí Bùi Xuân Đức V2
 
 **Bản thảo có thể chỉnh sửa — chưa phải bản nộp chính thức.** Cập nhật ngày17/11/2026 theo checkpoint local `a4e07c7` và quyết định Owner chấp thuận M2 local/mock, chưa nghiệm thu live. Mẫu báo cáo, quy định trích dẫn và tiêu chí chấm chính thức của VKU chưa được giảng viên xác nhận. Không coi cấu trúc này là biểu mẫu của trường.
 
@@ -180,3 +180,6 @@ Hồi quy local157unit/22files đạt cùng lint/typecheck; năm ca concurrency 
 Sau sửa quyền khi hết phiên và refresh lease mơ hồ, đã chạy lại 7 operation, 5 session và 4 media case trên PostgreSQL17.12 với các kết nối/role runtime local. DAL, session AEAD và streaming/finalize hiện là adapter riêng, routes vẫn mock. Fresh B1 thất bại XX000 tại kết nối nên chưa có attestation quyền target mới. Xem [evidence và giới hạn](../evidence/b2-operations-session-media-2026-11-17.md); không dùng tổng test để tuyên bố đủ75AC hoặc live hoàn tất.
 
 Lượt18/11: lint/typecheck và **262/262 unit,40files** đạt; runner E2E build cô lập và **40/40 ca** đạt qua hai server fixture độc lập. Có thêm integration real DAL/Auth service với SQL trên PGlite và native migration/recovery bằng provisioner không superuser. Không suy bằng chứng này thành Supabase Auth/Storage hoặc route persistence live. Còn một ngày tới19/11, chưa có gia hạn; khả năng hoàn tất live phụ thuộc khôi phục B1, quyền B2, target compatibility và các canary tương ứng.
+# Cập nhật bằng chứng B1 — 18/11/2026
+
+Sau khi Owner Resume database, kiểm kê B1 bằng cấu hình hiện có đã thành công, thay thế blocker kết nối XX000 trong checkpoint trước. Đã xác minh transaction chỉ đọc, target cấu hình, metadata V1/V2 và quyền cấp bảng/cột; chưa ghi Supabase hoặc kiểm thử provider Auth/Storage. [Receipt, phạm vi và giới hạn](../evidence/b1-resume-2026-11-18.md). Candidate B2 vẫn BLOCKED; không coi metadata inventory là nghiệm thu tích hợp live.

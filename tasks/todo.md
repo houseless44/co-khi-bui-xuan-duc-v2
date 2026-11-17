@@ -86,13 +86,19 @@ Tiếp tục: [adapters/native checkpoint](../docs/evidence/b2-adapters-native-2
 
 ## B2 local operations/session/media — 17/11 tiếp theo
 
-- [x] DAL create/save/slug/publication/contact-admin v? operation-only permissions local.
-- [x] Session AEAD, durable lease/fencing/shared limiter; s?a stale-lease fail-closed v? expiry cu?i mutation.
-- [x] Bounded media stream/finalize v? native concurrency local7+5+4.
+- [x] DAL create/save/slug/publication/contact-admin và operation-only permissions local.
+- [x] Session AEAD, durable lease/fencing/shared limiter; sửa stale-lease fail-closed và expiry cuối mutation.
+- [x] Bounded media stream/finalize và native concurrency local7+5+4.
 - [x] Offline composed migration candidate/ledger/replay/drift/containment; non-superuser provisioning test1/1PASS.
 - [x] Integration DAL/Auth service/actual SQL bằng các role riêng trong PGlite;3ca đạt. Full18/11:262unit,40E2E đạt, lint/typecheck/build cô lập đạt.
 - [x] Fresh B1 attempted đúng configured target; kết nối XX000 trước metadata, không đổi authority.
-- [ ] Runtime routes end-to-end v?i DAL/Auth/Storage; Storage provider policy/reader contract v? target compatibility.
+- [ ] Runtime routes end-to-end với DAL/Auth/Storage; Storage provider policy/reader contract và target compatibility.
 - [ ] Final target-specific B2 manifest: candidate còn BLOCKED, không apply.
 
 Chi tiết [evidence](../docs/evidence/b2-operations-session-media-2026-11-17.md). Không đóng live AC, không thay75tiêu chí hoặc M2. Server3000 giữ dữ liệu Owner; E2E dùng port3002 riêng.
+
+## B1 sau Resume — 18/11/2026
+
+- [x] Kết nối lại cùng configured target thành công; kiểm kê metadata, quyền cấp bảng/cột và helper qua transaction chỉ đọc. Lỗi XX000 ở checkpoint trước không còn là blocker hiện tại.
+- [x] Safe metadata projection, focused8tests/typecheck/lint đạt; cập nhật candidate offline và tài liệu demo. [Bằng chứng và gate còn mở](../docs/evidence/b1-resume-2026-11-18.md).
+- [ ] Authority provisioning, Auth/Storage provider, runtime wiring và manifest B2 cuối vẫn cần hoàn thiện; chưa cấp quyền ghi live.

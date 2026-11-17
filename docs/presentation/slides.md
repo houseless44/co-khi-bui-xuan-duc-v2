@@ -92,7 +92,7 @@ Thời lượng: 5:00. Chạy theo [demo-script](demo-script.md). Các luồng �
 - Cập nhật18/11: 262 unit test,40 E2E đạt; lint/typecheck và build cô lập đạt. Checkpoint126unit/39E2E là bằng chứng lịch sử `a4e07c7`.
 - 20 tiêu chí M2 riêng, không thay số hoặc nội dung 75 tiêu chí gốc; Owner chấp thuận kết quả M2 local/mock.
 - Browser local/axe/responsive đã kiểm tra; chưa audit WCAG toàn diện hoặc đo hosting. PostgreSQL native riêng đã chạy lại 7 operation + 5 session + 4 media test, không phải E2E website live.
-- B1 inventory ban đầu có metadata; preflight mới nhất lỗi kết nối XX000, chưa xác minh lại quyền hiện tại. Không chứng minh V2 live Auth/DB/Storage.
+- B1 sau Resume ngày18/11 đã kết nối và kiểm kê metadata/quyền hiện tại thành công; chưa có tài nguyên V2 dự kiến. Không chứng minh V2 live Auth/DB/Storage. Xem [receipt và giới hạn](../evidence/b1-resume-2026-11-18.md).
 
 Thời lượng: 1:00. Dẫn [checkpoint hiện hành](../evidence/b2-operations-session-media-2026-11-17.md); thay snapshot nếu source thay đổi và có kết quả mới. Số test không phải số AC đạt. Native có16ca operation/session/media và1ca migration non-superuser riêng, chưa phải hệ thống live.
 

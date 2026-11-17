@@ -1,5 +1,7 @@
 # B2 — Auth, phiên server và Storage
 
+**Bổ sung 18/11:** [B1 sau Resume](../evidence/b1-resume-2026-11-18.md) xác minh được metadata helper Auth/Storage và quyền role hiện tại; không thực thi helper hoặc API, không đọc tài khoản/bucket/object. Vì vậy provider behavior và runtime live vẫn là gate mở. Những mô tả chỉ đọc mã bên dưới thuộc đợt rà soát trước.
+
 Ngày rà soát: **16–17/11/2026**. Đây là hợp đồng đề xuất và kiểm kê mã nguồn, **không phải bằng chứng tích hợp live**. Chỉ đọc mã/tài liệu và tạo tài liệu local; không đọc giá trị môi trường, gọi Supabase, tạo tài khoản, bucket hoặc policy.
 
 Cập nhật 18/11: đã có [Auth orchestration](auth-runtime-local.md), [durable SQL session/AEAD](durable-session-local.md), DAL, bounded media và [Storage policy template](storage-policy-contract.md). Các adapter riêng có unit/native evidence; routes website vẫn mock. Bảng dưới giữ phần kiểm kê runtime trước tích hợp, không phải khẳng định repository chưa có adapter. **Runtime live, provider Auth/Storage và quyền target vẫn chưa được chứng minh.** Xem [checkpoint hiện hành](../evidence/b2-operations-session-media-2026-11-17.md).
