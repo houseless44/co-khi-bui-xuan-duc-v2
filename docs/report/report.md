@@ -1,6 +1,6 @@
 ﻿# Báo cáo đồ án — Website Cơ khí Bùi Xuân Đức V2
 
-**Bản thảo có thể chỉnh sửa — chưa phải bản nộp chính thức.** Cập nhật theo trạng thái source được đọc ngày 10/11/2026. Mẫu báo cáo, quy định trích dẫn và tiêu chí chấm chính thức của VKU chưa được giảng viên xác nhận. Không coi cấu trúc này là biểu mẫu của trường.
+**Bản thảo có thể chỉnh sửa — chưa phải bản nộp chính thức.** Cập nhật ngày17/11/2026 theo checkpoint local `a4e07c7` và quyết định Owner chấp thuận M2 local/mock, chưa nghiệm thu live. Mẫu báo cáo, quy định trích dẫn và tiêu chí chấm chính thức của VKU chưa được giảng viên xác nhận. Không coi cấu trúc này là biểu mẫu của trường.
 
 - Sinh viên / mã sinh viên / lớp: **[CHỜ OWNER CUNG CẤP]**.
 - Giảng viên hướng dẫn: **[CHỜ OWNER CUNG CẤP]**.
@@ -119,21 +119,21 @@ Kết quả inventory không chứng nhận triển khai hay quyền V2. Kế ho
 
 ## 6. Kiểm thử và bằng chứng hiện có
 
-Đây là snapshot tiến độ **do main agent thông báo**, chưa được người viết tài liệu chạy lại độc lập và không thay log kiểm thử:
+Snapshot dưới đây trích từ [bằng chứng media và hồi quy 16/11](../evidence/workshop-context-2026-11-16.md), sau [checkpoint M2](../evidence/m2-core-2026-11-16.md). Đây là kết quả đã ghi của revision tương ứng, không phải lần chạy lại trong đợt cập nhật tài liệu này:
 
 | Kiểm tra | Trạng thái snapshot | Giới hạn |
 |---|---|---|
-| Unit tests | Main báo 75 tests PASS ở lần chạy ban đầu | Không đồng nghĩa 75 AC đạt; code tiếp tục thay đổi |
-| Typecheck | Main báo PASS | Không chứng minh runtime/an toàn dữ liệu |
-| Build ban đầu | Main báo PASS | Runtime đang chỉnh và kiểm tra lại; không khẳng định build cuối đã đạt |
-| Lint phần frontend sở hữu | Main báo PASS | Không khẳng định lint toàn repo hiện tại đạt |
-| Browser | Đang chạy/kiểm tra | Chưa có kết quả xác minh để công bố |
+| Unit tests | 126/126 đạt, 18 file | Không đồng nghĩa 75 AC đạt; PostgreSQL nhúng không chứng minh nhiều connection |
+| Typecheck | Đạt | Không chứng minh runtime/an toàn dữ liệu |
+| Production build | Đạt | Chưa chứng minh chạy trên hosting thật |
+| Lint | Đạt | Không tự chứng minh bảo mật hoặc toàn bộ chất lượng sản phẩm |
+| Browser E2E | 39/39 đạt, Edge/Chromium loopback, một worker | Có kiểm tra local/axe/responsive; chưa toàn diện WCAG, Core Web Vitals hoặc live |
 | Supabase | B1 catalog read-only hoàn thành | Chưa có live persistence/Auth/RLS/media E2E V2 |
 | OpenAI thật / hosting | Chưa thực hiện | Chưa được cấp B4/B3 |
 
-Khi có kết quả mới phải ghi revision/môi trường/command/artifact tại [evidence](../evidence/README.md) và cập nhật [ma trận](../acceptance-matrix.md) bởi main agent. Không biến kết quả cũ thành chứng nhận source mới.
+Owner chấp thuận kết quả M2 local/mock, không chấp thuận thay cho nghiệm thu hệ thống live. [Danh sách tiêu chí còn thiếu](../evidence/unverified-criteria-2026-11-16.md) ghi đủ 75 ID gốc và tách 20 tiêu chí M2. Ma trận gốc vẫn có 20 LOCAL VERIFIED, 51 PARTIAL, 3 DRAFT và 1 NOT RUN; đó là trạng thái ghi nhận, không phải tỷ lệ hoàn thành live.
 
-Chưa có khảo sát người dùng, phép đo hiệu năng, điểm Lighthouse, tỷ lệ chính xác AI hoặc diễn tập đo thời gian để báo cáo. Bộ ca kiểm thử dự kiến gồm publish/draft isolation, hide/trash/restore, phiên hết hạn, trực tiếp API không quyền, revision thay đổi, replay idempotency, form độc lập khi chat lỗi, responsive/keyboard/reduced motion và noindex.
+Chưa có khảo sát người dùng, phép đo Core Web Vitals trên hosting, tỷ lệ chính xác AI thật hoặc diễn tập đo thời gian để báo cáo. Các checkpoint local ghi kiểm tra publish/draft isolation, hide/trash/restore, phiên hết hạn, API không quyền, revision, idempotency, form độc lập, responsive/keyboard/reduced motion và noindex. Phạm vi đã chạy không thay cho kiểm thử provider và database thực tế.
 
 ## 7. Bảo mật, chi phí và giới hạn
 
@@ -146,9 +146,9 @@ Chưa có khảo sát người dùng, phép đo hiệu năng, điểm Lighthouse
 
 ## 8. Kết luận và công việc còn lại
 
-Đồ án đã có baseline yêu cầu, kiến trúc, kế hoạch và source local. Kết quả mới nhất nằm trong [checkpoint 10/11](../evidence/checkpoint-local-2026-11-10.md); các con số ở snapshot trước đó không thay cho bản ghi này. Chưa có căn cứ tuyên bố đạt toàn bộ tiêu chí nghiệm thu hoặc sẵn sàng public deployment.
+Đồ án đã có baseline yêu cầu, kiến trúc, kế hoạch và source local, bao gồm M2 được Owner chấp thuận trong môi trường local/mock. Kết quả local mới nhất nằm trong [checkpoint media 16/11](../evidence/workshop-context-2026-11-16.md). Chưa có căn cứ tuyên bố đạt toàn bộ tiêu chí nghiệm thu hoặc sẵn sàng public deployment.
 
-Tiếp theo: hoàn thành browser/regression/a11y/performance; chuẩn bị gói B2 chính xác với V1 impact/rollback; tích hợp live khi được cấp; đánh giá AI thật sau B4; triển khai sau B3; cập nhật báo cáo/slide/bài nói và diễn tập 10–15 phút. Không tự bỏ yêu cầu để kịp hạn.
+Ưu tiên từ17–19/11: hoàn thiện gói B2 với migration, quyền, Auth/Storage, transaction/concurrency, bảo toàn V1 và rollback; tiếp tục hồi quy local, hoàn thiện báo cáo/slide/bài nói và diễn tập10–15phút. Còn hai ngày tới mục tiêu19/11, tích hợp live phụ thuộc quyền B2, tài khoản/khả năng hạ tầng và kết quả kiểm chứng; hosting phụ thuộc B3, OpenAI thật phụ thuộc B4. Chưa đủ căn cứ cam kết hoàn thành toàn bộ live trước19/11. Tài liệu và demo local có thể tiếp tục không chờ các quyền đó, nhưng chưa là sản phẩm nộp cuối khi thiếu thông tin hành chính và quy định giảng viên. Không tự gia hạn hoặc bỏ tiêu chí.
 
 ## Tài liệu tham khảo
 
@@ -170,3 +170,7 @@ Nguồn kỹ thuật chính thức đã dùng trong thiết kế; cần gắn ng
 6. OWASP Session Management — https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 
 Tài liệu tham khảo VKU trên mạng không chứng minh đây là mẫu học phần chính thức. Thông tin hành chính và yêu cầu giảng viên vẫn chờ xác nhận.
+
+### Bằng chứng kỹ thuật bổ sung 17/11
+
+Hồi quy local157unit/22files đạt cùng lint/typecheck; năm ca concurrency trên PostgreSQL17.12 portable với ba backend độc lập đạt. Đã phát hiện và sửa lỗi snapshot READ COMMITTED khi submit chờ publication mới: khóa identity trước, đọc revision ở statement sau để yêu cầu khách kiểm tra lại đúng phiên bản. Có model migration ledger/containment và provider Auth/Storage adapter được kiểm thử giả lập; chưa ghép thành hệ thống Supabase live. Xem [evidence](../evidence/b2-adapters-native-2026-11-17.md). Chưa có bằng chứng mới về hosting, API trả phí, runtime ACL/Auth/Storage thật hoặc toàn bộ ma trận concurrency; không thay số liệu E2E baseline bằng tổng unit hiện tại.

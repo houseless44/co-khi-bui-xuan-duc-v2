@@ -1,0 +1,88 @@
+# B2 — Auth, phiên server và Storage
+
+Ngày rà soát: **16–17/11/2026**. Đây là hợp đồng đề xuất và kiểm kê mã nguồn, **không phải bằng chứng tích hợp live**. Chỉ đọc mã/tài liệu và tạo tài liệu local; không đọc giá trị môi trường, gọi Supabase, tạo tài khoản, bucket hoặc policy.
+
+## 1. Đã có và còn thiếu
+
+| Boundary | Mã hiện có | Khoảng trống trước khi bật live |
+|---|---|---|
+| Runtime | `src/lib/runtime.ts` chặn ngoài mock/loopback; `src/lib/store.ts` cấp singleton memory | Chưa có provider/DAL live được tích hợp; giữ guard, không thay bằng chế độ tự động fallback sang memory khi database lỗi |
+| Xác thực | `src/lib/session.ts`: scrypt, opaque token 32 byte, SHA-256 token digest, idle 30 phút/absolute 8 giờ, CSRF, giới hạn thử đăng nhập đặt trước tác vụ async | Chưa có Supabase Auth adapter, xác minh subject được chỉ định, phiên bền vững, refresh, mã hóa token và shared limiter; map mất khi restart |
+| Route quản trị | `src/lib/api-auth.ts`, login/logout routes kiểm tra origin, phiên và CSRF ở server; cookie HttpOnly/SameSite Strict | Chưa có live-origin allowlist/trusted-proxy contract, cookie HTTPS live và recheck quyền trong transaction DB |
+| Schema | `supabase/drafts/v2-isolated-schema.sql`: designated admin singleton/epoch, server session envelope/key version/generation, rate counters, media metadata | Đây là DDL deny-all kết thúc ROLLBACK; chưa có quyền/operation/lease refresh hoàn chỉnh. Có cột không chứng minh cơ chế đã hoạt động |
+| Upload | `src/lib/media.ts`, admin media route: giới hạn stream, MIME/decoder/pixels, chuyển WebP, bỏ metadata, xác thực lại trước finalize, key mới không overwrite | Filesystem `.artifacts/local-media`, không phải Supabase Storage; chưa có phối hợp object/DB khi lỗi hoặc commit mơ hồ |
+| Phát ảnh | `/api/media/[id]` kiểm tra publication hiện hành của dịch vụ/công trình/bài viết hoặc phiên admin; `private, no-store`, 404 khi không đủ quyền | Chưa có Storage reader credential có phạm vi phù hợp, kiểm chứng CDN/cache/revocation và ảnh private trên target |
+
+Các unit/E2E mock đã ghi trong evidence trước đó chỉ chứng minh các boundary local tương ứng. Không chạy lại test hoặc nâng trạng thái live trong tài liệu này.
+
+## 2. Trust boundaries và quyền tối thiểu đề nghị
+
+Tách authority migration khỏi runtime; không dùng owner, credential migration, `BYPASSRLS` hoặc `service_role` làm runtime biểu mẫu công khai. Secret API key mới của Supabase cũng ánh xạ `service_role`, không phải một cách tránh giới hạn này. Xác minh grants trước RLS: policy không bù được grant thiếu, và BYPASSRLS không bị policy chặn. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys).
+
+| Authority đề nghị | Chỉ được phép | Phải bị từ chối |
+|---|---|---|
+| Provisioner tạm thời do Owner cung cấp | Áp dụng đúng manifest V2 đã review, tạo/bind đúng một admin và bucket/policy V2 theo phạm vi duyệt | Không runtime; không sửa bảng/grant/policy/Auth settings/tài khoản/bucket V1 |
+| Public application DB role | Operation đọc projection đã công bố; submit/replay contact bằng transaction, chỉ receipt tối thiểu | Không SELECT contact/session/draft; không CRUD bảng; không tự nhận admin, SET ROLE sang authority khác hoặc sửa auth claims |
+| Auth/session broker DB role | Session/limiter operations V2 được allowlist; bind provider subject đã xác minh với allowlist active/epoch | Không raw unrestricted session-table access từ route; không business mutation khi thiếu phiên; không tự chỉ định subject/epoch từ client |
+| Admin business operation role | CMS/contact-status operations sau xác thực session + epoch + version tại boundary server/DB | Không quyền Auth provisioning, bucket management, xóa vật lý hoặc đọc V1 |
+| Storage upload/read authority | Đúng bucket/key V2 và operation cần thiết đã kiểm chứng | Không list/read/write bucket V1; không overwrite/delete; không key toàn project trong public path |
+
+Các tên role thực tế và danh sách function/signature/grant phải có trong manifest riêng trước apply. Đây là phân chia quyền kỹ thuật, không bổ sung phân quyền nhiều cấp cho sản phẩm. DB credential không chứng minh người đang dùng là admin: operation quản trị cần session được kiểm chứng; không tin `admin_id`, provider subject hay JWT claims do request gửi lên. Nếu sử dụng SECURITY DEFINER, owner/privilege/search_path phải được review; không mặc định FORCE RLS chặn được superuser hoặc role BYPASSRLS.
+
+## 3. Supabase Auth và phiên V2 đề nghị
+
+1. **Bootstrap:** Owner chọn liên kết account được chỉ định có sẵn hoặc tạo riêng đúng một account cho V2. Subject/email/password đi qua cấu hình riêng hoặc thao tác Dashboard của Owner; tài liệu/evidence chỉ ghi kết quả và fingerprint thích hợp, không giá trị. Không lấy account V1 để thử mật khẩu. Không mở signup UI/API V2, không đổi global signup/SMTP/JWT/session/hook settings của shared project.
+2. **Login server:** validate input, reserve shared limiter trước HTTP Auth, gọi provider bằng publishable key và credential khách nhập qua HTTPS; không browser Supabase session/localStorage. Xác minh identity/provider response và subject trong active allowlist. Không coi JWT decode hoặc `getSession()` lấy từ storage là xác minh identity. SDK chính thức cho phép custom token storage; server-only broker ở đây là thiết kế riêng cần test, không phải giả định mẫu SSR browser-cookie đã đáp ứng ADR. [Advanced Auth guide](https://supabase.com/docs/guides/auth/server-side/advanced-guide).
+3. **Cookie:** browser chỉ giữ opaque random ID; server lưu digest. HTTPS live dùng HttpOnly, Secure, SameSite rõ ràng, Path `/`, không Domain rộng; rotate session ID khi login. Cookie age không thay thế kiểm tra idle/absolute/revoked/epoch. Mutation luôn origin allowlist + CSRF; không tin forwarded host/IP nếu chưa khóa proxy boundary.
+4. **Persistence và khóa:** token provider/refresh token và recoverable CSRF nằm trong AEAD envelope; đề nghị AES-256-GCM qua Node crypto, nonce mới 96 bit, AAD bind digest/admin/key-version/provider. Key 32 byte ngoài DB/Git/log, do Owner đưa vào secret config riêng. DB lưu key version; authenticate ciphertext trước dùng; sai tag/key version hoặc thiếu key thì fail closed. Không tái sử dụng key mã hóa làm HMAC idempotency/limiter key.
+5. **Refresh không giữ transaction qua HTTP:** transaction ngắn claim lease + generation/fence; gọi provider ngoài transaction; transaction CAS envelope mới chỉ nếu session vẫn active, admin epoch khớp và fence chưa bị thay. Logout/revoke tăng fence hoặc chặn CAS; kết quả refresh đến trễ không được làm sống lại phiên. DDL hiện tại mới có generation, chưa đủ chứng minh lease/expiry/recovery. Mất response sau provider refresh là kết quả mơ hồ; không retry mù cùng token, không gia hạn app session quá 8 giờ; reconcile được kiểm chứng hoặc buộc đăng nhập lại. Refresh token có quy tắc reuse; không sửa cấu hình global để né race. [Supabase sessions](https://supabase.com/docs/guides/auth/sessions).
+6. **Quyền mỗi operation:** kiểm tra row session và allowlist active/epoch trong cùng transaction mutation hoặc cơ chế đồng bộ có semantics được kiểm chứng; không lấy cached frontend session làm authority. Check lại sau tác vụ upload/validation dài. Auth outage chặn admin, public content/form độc lập không cần dừng theo.
+7. **Logout/recovery:** revoke phiên V2 bền vững trước khi trả thành công, xóa cookie/private UI. Provider signout chỉ scope local của phiên V2; mặc định global có thể ảnh hưởng V1 nên không dùng. Khôi phục quyền qua Owner, tăng app auth epoch/revoke phiên V2; không reset account/password/global keys V1. [Signout scope và cache](https://supabase.com/docs/guides/auth/server-side/advanced-guide).
+8. **Shared limiter:** durable atomic reservation cho trusted-client và account key có HMAC; mốc 10 lần/15 phút và bounded backoff theo baseline, không permanent lockout. Key rotation không được tạo cửa sổ trắng để bypass; store/counter unavailable thì login fail closed. Chưa có trusted proxy thì không dùng X-Forwarded-For tùy ý; loopback hiện chỉ có identity `loopback`. Không đổi Auth global rate limit.
+
+Khi đổi encryption key: giữ key cũ cho phiên còn hạn, đọc theo version, re-encrypt khi cập nhật thành công bằng CAS; chỉ retire sau khi không còn envelope phụ thuộc hoặc các phiên đó đã revoke. Không in key hoặc plaintext envelope; test tag tamper, wrong AAD, missing/old key, rolling instances và refresh đang chạy. Cấu hình idle/absolute ở app không đòi plan trả phí hoặc đổi global Supabase session settings.
+
+## 4. Storage và phát media
+
+**Đề nghị bucket private riêng V2**, tên chính xác sau kiểm tra collision. Không đặt bucket public, không mutate `storage.objects` trực tiếp để upload bytes. Mỗi ảnh normalized có key bất biến `v2/<uuid>.webp`; bucket/prefix/UUID do server chọn. Chỉ ảnh JPEG/PNG/WebP theo giới hạn hiện có, không thêm video CMS. Decode/normalize trước upload; xác thực lại, upload không upsert; finalize DB chỉ sau kiểm chứng object tồn tại, kích thước/digest khớp và session còn hợp lệ. HTTP Storage ngoài transaction DB. Upload thành công nhưng finalize thất bại giữ trạng thái không public, ghi receipt an toàn để reconcile; không tự xóa object vì B5 chưa cấp.
+
+**Phát ảnh qua server proxy:** request chỉ nhận media ID, server chọn bucket/key từ metadata; không proxy URL client. Kiểm tra `ready` và tham chiếu publication đang hợp lệ mỗi request. Ảnh không còn được bất cứ nội dung hợp lệ nào tham chiếu trả 404 cho anon; nếu vẫn được một publication khác dùng thì vẫn public. Preview riêng chỉ admin active. Không redirect sang signed URL, không shared-cache response/ETag 304 vượt qua eligibility; `private, no-store`, nosniff và content type cố định. Kiểm tra route optimizer/CDN không tạo bản cache bất chấp gate. Bytes đã tải về hoặc request đã bắt đầu trước hide không thể thu hồi; gate bảo đảm các lần đọc mới sau thay đổi đã commit, không hứa thu hồi ảnh khỏi thiết bị khách.
+
+Signed URL có quyền bearer trong thời gian tồn tại; hide/trash/logout không tự thu hồi URL đã cấp. Supabase không hỗ trợ revoke riêng từng signed URL; rotate global signing key hay xóa/đổi object có thể ảnh hưởng V1 hoặc vượt quyền B5, không phải rollback phù hợp ở đây. [Private downloads và revoke](https://supabase.com/docs/guides/storage/serving/downloads).
+
+### Gate chưa giải quyết: credential để proxy đọc Storage
+
+Bucket private không tự cấp quyền cho server proxy. Custom SQL connection role **không tự biến thành Storage API JWT**. Supabase có custom-role JWT nhưng ví dụ yêu cầu signing authority cấp project; mang shared JWT signing secret vào public-serving runtime mở rộng ảnh hưởng tới V1. Không thực hiện theo ví dụ đó một cách máy móc. [Custom Storage roles](https://supabase.com/docs/guides/storage/schema/custom-roles).
+
+Admin JWT có thể phục vụ upload/preview với policy bucket-scoped, nhưng không thể là dependency cho public media sau khi admin logout/token hết hạn. Service key bỏ qua Storage RLS, vì vậy không giải quyết least privilege bằng cách giấu key đó phía server public. Owner cấm service_role cho runtime biểu mẫu công khai; việc tránh credential toàn project trong đường phát ảnh là khuyến nghị least privilege bổ sung, không phải trích lại một lệnh cấm rộng hơn của Owner. [Storage access control](https://supabase.com/docs/guides/storage/security/access-control).
+
+**Phương án ưu tiên có điều kiện: identity hạ tầng `media-reader` riêng qua Supabase Auth.** Đây không phải tài khoản quản trị thứ hai của sản phẩm, không có UI đăng nhập/đăng ký, không được bind vào designated-admin và không có quyền CMS/contact/session. Owner cần phê duyệt riêng việc tạo hoặc liên kết identity này trong B2. Server Auth client dùng publishable key và credential riêng của identity để lấy access token; lưu token/refresh token mã hóa và refresh độc lập với phiên quản trị. Không gửi credential/JWT này ra browser. Cơ chế sign-in/password và authenticated Storage download có trong SDK chính thức; đây là cơ sở khả thi API, chưa chứng minh cấu hình target. [Password sign-in](https://supabase.com/docs/reference/javascript/auth-signinwithpassword), [Storage download](https://supabase.com/docs/reference/javascript/storage-from-download).
+
+Policy đề nghị ràng buộc đồng thời UID bất biến của reader, đúng bucket private V2, key/prefix hợp lệ, trạng thái asset ready và operation download cần thiết. Dùng helper Storage phân biệt download với list theo phiên bản target; không mặc định SELECT đồng nghĩa chỉ download. Không cấp INSERT/UPDATE/DELETE, signed URL mint, list hoặc quyền quản lý bucket nếu không cần. Upload dùng JWT của designated admin qua policy riêng, không dùng reader. Các policy đang tồn tại là điều kiện OR có thể mở rộng quyền: preflight phải kiểm tra reader có bị policy/grant `authenticated` cũ cho phép đọc V1/public/auth/storage ngoài dự kiến hay không. Nếu không thể chứng minh hạn chế mà không sửa tài nguyên/quyền V1, **phương án này chưa đạt gate**; không tự sửa policy V1 hoặc khẳng định UID-scoped policy mới đã triệt tiêu quyền cũ. [Storage operation và UID policies](https://supabase.com/docs/guides/storage/security/access-control).
+
+Đổi lại, identity máy tạo thêm lifecycle credential/encrypted refresh, rate limit và recovery cần kiểm thử. Reader token bị lỗi/hết hạn thì ảnh fallback an toàn, không chuyển qua key quyền cao; admin logout không được làm reader ngừng hoạt động. Khả năng mint signed URL bằng credential reader phải bị từ chối ở provider boundary hoặc được xác định là giới hạn chưa đạt; proxy không thể ngăn người giữ credential đặc quyền gọi provider trực tiếp. Chính sách reader chỉ cho ready assets, còn proxy tiếp tục kiểm tra publication mỗi request; nếu muốn defense in depth mạnh hơn, policy reader cũng kiểm tra public-reference để không đọc nháp.
+
+**Khuyến nghị:** trước apply, chứng minh được capability/identity đọc máy có phạm vi bucket/key/operation V2, không có quyền admin nghiệp vụ, không mang signing key toàn project vào app, có lifetime/renewal an toàn và phủ negative tests V1. Nếu target không cung cấp phương án phù hợp, trình Owner lựa chọn authority hoặc cô lập hạ tầng riêng; chưa bật media live. Chưa có bằng chứng để tự chốt cách mint/renew capability đó. Không âm thầm dùng service_role, không cấp anon blanket SELECT để rồi khẳng định signed URL ngoài app cũng bị gate.
+
+## 5. Kiểm thử bắt buộc trước live canary
+
+| Nhóm | Ca kiểm chứng | Trạng thái lần rà soát này |
+|---|---|---|
+| Auth/provider | Subject khác dù login thành công bị từ chối; allowlist inactive/epoch đổi; provider lỗi/timeout; không signup V2 | Chưa có adapter/provider evidence |
+| Session | Restart/hai process; idle/absolute; replay revoked; csrf/origin; encryption tamper/key rollover; admin không lộ qua Back/cache | Mock một process có kiểm thử; persistent/live pending |
+| Concurrency | Hai refresh một lease; lease timeout; logout/epoch bump giữa HTTP và CAS; stale refresh không revive; 11 login đồng thời không vượt 10 | Cần hai DB sessions độc lập và fake provider có barrier; không coi Promise.all trên một PGlite connection là proof |
+| Storage permission | Nonadmin/anon không upload/list/private-read; sai bucket/key/V1 bị từ chối bằng credential runtime thật; policy hiện hữu không OR-bypass | Chưa có bucket/policy/credential live |
+| Media lifecycle | Decode failure không ready; upload/finalize lỗi; expiry giữa decode và finalize; publish/hide/trash/restore; shared reference; direct provider URL/cache không vượt contract | Local filesystem có kiểm thử; Storage integration pending |
+| Recovery | Revoke riêng session/capability V2; fail-closed runtime; dữ liệu/object giữ lại; V1 metadata không đổi | Cần manifest authority/apply thực tế; không thực hiện trong lần rà soát |
+
+Lưu output tổng hợp, hash artifact và kết quả PASS/FAIL; không request/response body Auth, cookie, token, email, IP, object khách hàng hay credential vào evidence. Khi cần fingerprint target/account, dùng hash kèm loại và mục đích; không coi hash email entropy thấp là ẩn danh để công bố tùy ý. Tốt nhất chỉ ghi `designated admin binding verified`.
+
+## 6. Những gì Owner thực sự cần cấp cho B2
+
+1. Duyệt target và exact manifest migration/operation/grant/policy cùng hash sau review; quyền provisioning tạm thời qua kênh riêng hoặc Owner tự apply. Thiếu quyền thì dừng phần phụ thuộc, không nâng quyền/đổi role thử.
+2. Chọn **link account có sẵn** hay **tạo account V2 riêng** và cung cấp định danh riêng tư; cho phép đúng thao tác bootstrap/bind một admin. Không cần duyệt lại yêu cầu một admin hoặc hỏi mật khẩu qua chat.
+3. Cho phép tạo bucket private V2, policy V2 và upload canary ảnh mẫu có quyền sử dụng; duyệt tạo/link identity hạ tầng media-reader riêng (không thêm admin sản phẩm) nếu phương án này qua gate quyền V1. Nếu không qua, trình capability khác; không yêu cầu shared signing key hoặc tự dùng service_role. Capability chưa xác minh là blocker, không chi tiết có thể bỏ qua.
+4. Cung cấp runtime DB credential giới hạn và secret material AEAD/HMAC ở cấu hình riêng; không đưa migration/owner credentials vào runtime. Cho phép canary Auth/login/refresh/session/media và synthetic contact trên tài nguyên V2 đã duyệt, có giới hạn/timestamp/receipt.
+5. B2 có thể bao gồm revoke quyền/session V2 để containment theo manifest đã duyệt; không gồm purge/drop/cleanup object/account, không B3 hosting, không B4 gọi AI có phí. Mọi tác động global V1 hoặc lựa chọn hạ tầng khác phải trình riêng.
+
+Tính đến **17/11, còn hai ngày theo lịch tới mốc 19/11**; Auth persistence/refresh/Storage authority là đường găng chưa chứng minh, không thể coi việc đã có giao diện và schema nháp là hệ thống live hoàn tất. Báo cáo/slide/demo local có thể hoàn thiện độc lập; phần live chỉ được ghi đạt sau permission và bằng chứng tương ứng.

@@ -1,6 +1,6 @@
 ﻿# Kịch bản demo — dự kiến 10–15 phút cả phần trình bày
 
-**Chưa diễn tập đo thời lượng.** Các luồng browser local đã kiểm tra được ghi tại [checkpoint 10/11](../evidence/checkpoint-local-2026-11-10.md), chưa thay cho một lần diễn tập trọn bài. Phần demo dự kiến 4 phút 30 giây, nằm trong kế hoạch 11 phút 30 giây nội dung + 1 phút 30 giây dự phòng. Đồng bộ [slides](slides.md), [speech](speech.md), [report](../report/report.md).
+**Cập nhật17/11/2026; chưa diễn tập đo thời lượng.** Các luồng browser local có bằng chứng ở [checkpoint M2](../evidence/m2-core-2026-11-16.md) và [checkpoint media](../evidence/workshop-context-2026-11-16.md): snapshot126unit/39E2E đạt tại `a4e07c7`, không thay cho một lần diễn tập trọn bài hoặc kiểm chứng source sau đó. Demo dự kiến5phút, nằm trong11phút nội dung +1phút dự phòng = **12phút toàn bài**. Đồng bộ [slides](slides.md), [speech](speech.md), [report](../report/report.md).
 
 ## 1. Điều kiện trước khi chạy
 
@@ -15,7 +15,7 @@
 
 ## 2. Dữ liệu và trang chuẩn bị
 
-M2 bổ sung `/news`, `/news/[slug]`, `/admin/articles` và thùng rác bài viết. Trong demo ngắn, có thể thay 20–30 giây giới thiệu danh sách nội dung bằng thao tác mở bài đã công bố, chỉ nguồn tham khảo và giải thích draft độc lập. Không cộng thêm nguyên một luồng CRUD vào khung 10–15 phút khi chưa đo. Bằng chứng vòng đời bài viết xem checkpoint 16/11; không tự coi việc chạy E2E là đã diễn tập bài nói.
+M2 bổ sung `/news`, `/news/[slug]`, `/admin/articles` và thùng rác bài viết. Owner đã chấp thuận kết quả M2 local/mock, chưa nghiệm thu live. Demo dành20giây mở bài công bố và chỉ nguồn tham khảo, không thêm cả luồng CRUD vào thời gian5phút. Bằng chứng vòng đời bài viết xem checkpoint16/11; E2E không thay diễn tập. Trước buổi trình bày đối chiếu đường vào thùng rác bài viết với UI hiện hành; lỗi hoặc thay đổi sau checkpoint phải có bằng chứng mới, không suy từ ảnh cũ.
 
 Theo fixture hiện đọc được: dịch vụ **Mái tôn & sửa mái dột**, slug `mai-ton`, trang `/services/mai-ton`. Admin `/admin/login`, CMS `/admin/services`, yêu cầu `/admin/requests`. Source có thể thay đổi; đối chiếu UI/router trước diễn tập.
 
@@ -24,7 +24,7 @@ Theo fixture hiện đọc được: dịch vụ **Mái tôn & sửa mái dột*
 Câu chat: “Nhà tôi bị dột mái tôn, tôi muốn sửa lại.”
 Thông tin bổ sung: “Công trình thử nghiệm ở quận Cẩm Lệ, Đà Nẵng; mong muốn vào tuần tới.” Đây là dữ liệu kịch bản, không phải lịch hẹn được xác nhận hoặc địa chỉ khách thật.
 
-## 3. Luồng chính — khoảng 4:30, CHƯA ĐO
+## 3. Luồng chính — khoảng5:00, CHƯA ĐO
 
 | Thời gian dự kiến | Thao tác | Kết quả mong đợi | Bằng chứng cần ghi |
 |---|---|---|---|
@@ -36,9 +36,10 @@ Thông tin bổ sung: “Công trình thử nghiệm ở quận Cẩm Lệ, Đà
 |2:20–3:10|Bấm **Kiểm tra thông tin tại biểu mẫu**|Sang `/contact`, dữ liệu được điền và sửa được; tên/phone tự nhập|Kiểm tra6fields, không autosubmit|
 |3:10–3:35|Nhập dữ liệu tổng hợp, kiểm tra, bấm **Gửi yêu cầu tư vấn**|Chỉ sau gửi hợp lệ có receipt; không lộ fullchat|Receipt + admin record; không khẳng định Supabase|
 |3:35–4:15|Admin mở **Yêu cầu liên hệ**, xem mới, mở chi tiết, chọn **Đã liên hệ**, bấm cập nhật|Trạng thái đổi sau xác nhận server|List/filter/detail thực tế|
-|4:15–4:30|Nêu giới hạn và đường dự phòng|Có thể vào Liên hệ độc lập; mockstore mất khi restart|Nói rõ chưa liveDB/OpenAI/hosting|
+|4:15–4:35|Mở `/news` và một bài đã công bố, chỉ nguồn tham khảo|Bài cùng nguồn CMS, ảnh và kiến thức là nội dung minh họa có nguồn|Không gọi bài là nguồn chatbot hoặc tin xưởng thật|
+|4:35–5:00|Nêu giới hạn và đường dự phòng|Có thể vào Liên hệ độc lập; mockstore mất khi restart|Nói rõ chưa liveDB/OpenAI/hosting; chưa chứng minh concurrency đa connection|
 
-## 4. Kịch bản bổ sung — dùng trong kiểm thử/diễn tập, không bắt nhồi vào4:30
+## 4. Kịch bản bổ sung — dùng trong kiểm thử/diễn tập, không nhồi vào5:00
 
 ### Revision thay đổi khi khách đang điền
 

@@ -2,6 +2,10 @@
 
 **Chưa diễn tập đo thời gian; chưa phải lời khẳng định nghiệm thu cuối.** Điền danh tính/giảng viên khi Owner cung cấp. Phần trong ngoặc vuông là nhắc người nói, không đọc như kết quả đã có. Khi main có bằng chứng mới, cập nhật cùng report/slides; giữ trung thực các phần còn mock.
 
+[Ghi chú bằng chứng17/11, không đọc toàn bộ:157unit và5ca concurrency PostgreSQL native local đạt; có lỗi publication/submit được phát hiện rồi sửa. Không nói “Supabase live đã hoàn tất” hoặc “mọi race đều đạt”. Chi tiết ở evidence/b2-adapters-native-2026-11-17.md.]
+
+Cập nhật17/11/2026. Bài nói theo10 slide, dự kiến11phút nội dung +1phút dự phòng =12phút; demo chiếm5phút. Đây là ngân sách thời gian, chưa phải kết quả diễn tập. Snapshot126unit/39E2E là bằng chứng checkpoint `a4e07c7`, không chứng nhận mã thay đổi sau đó.
+
 ## Slide 1 — Mở đầu
 
 Kính thưa thầy cô, em xin trình bày Đồ án Cơ sở 2: Website Cơ khí Bùi Xuân Đức V2. Mục tiêu của đề tài là xây dựng một website dịch vụ có trải nghiệm chuyên nghiệp, kết nối nội dung được quản trị với tư vấn ban đầu và tiếp nhận yêu cầu liên hệ.
@@ -42,19 +46,23 @@ SEO trong đồ án được đánh giá bằng HTML, metadata, heading và URL;
 
 Sau đây em minh họa luồng từ nội dung quản trị đến yêu cầu khách gửi. Bản trình diễn hiện tại dùng dữ liệu tổng hợp trong local mock, chưa gọi OpenAI thật.
 
-[Thực hiện theo demo-script.md đã chạy thử. Nếu browser chưa verified, không coi tài liệu này là xác nhận demo sẵn sàng.]
+[Thực hiện theo demo-script.md. Luồng local có E2E, nhưng chưa diễn tập đo toàn bài; không gọi kịch bản là bản ghi nghiệm thu.]
 
 Trước hết em lưu một bản sửa dịch vụ. Trang công khai cần giữ bản cũ cho đến khi em xuất bản. Sau đó em mở trợ lý và dùng tình huống: “Nhà tôi bị dột mái tôn, tôi muốn sửa lại”. Trợ lý có thể gợi ý dịch vụ, hỏi thông tin thiếu nhưng không tự chốt phương án, giá hoặc bảo hành.
 
 Khi chuyển sang biểu mẫu, em kiểm tra thông tin, điền dữ liệu thử nghiệm rồi bấm gửi. Ở khu vực quản trị, em mở yêu cầu vừa tiếp nhận và cập nhật trạng thái. Trong trường hợp trợ lý lỗi, khách vẫn đi trực tiếp vào trang Liên hệ.
 
+[Trong20giây cuối demo, mở mục Tin tức & Kiến thức, chỉ bài có nguồn tham khảo.]
+
+Thư viện bài viết và CMS cơ bản là phần mở rộng M2 đã được Owner chấp thuận ở local/mock. Bài viết được lưu nháp và công bố riêng; nội dung kiến thức không tự trở thành nguồn chatbot dịch vụ. Hình ảnh xưởng là minh họa có nguồn, chưa phải ảnh xác minh của cơ sở.
+
 [Không nói “đã lưu Supabase” khi chỉ có in-memory store. Nếu gặp lỗi, trình bày đúng hiện trạng hoặc dùng bản ghi được ghi nhãn; không giả thao tác thành công.]
 
 ## Slide 8 — Kết quả kiểm thử
 
-Bảy module có tổng cộng 75 tiêu chí nghiệm thu được duyệt. Con số này khác với số lượng test. Snapshot ban đầu do main agent báo có 75 unit test đạt, typecheck và build ban đầu đạt, cùng lint phần frontend; các thay đổi tiếp theo cần kiểm tra lại.
+Bảy module có tổng cộng75 tiêu chí nghiệm thu gốc và bộ20 tiêu chí M2 tách riêng. Con số này khác với số test. Checkpoint local `a4e07c7` ghi126unit test và39E2E đạt, cùng build, lint và typecheck. Các thay đổi sau checkpoint cần kết quả mới trước khi dùng số này để chứng minh.
 
-Ở bản thảo này em chưa có kết quả browser hoàn tất, số đo hiệu năng hoặc kiểm thử AI thật để đưa ra tỷ lệ thành công. Inventory Supabase chỉ cho biết một phần cấu trúc và quyền nhìn thấy bằng role hiện có. Các tiêu chí cần live database và Auth vẫn phải có bằng chứng riêng.
+Browser local đã kiểm tra responsive, bàn phím, reduced motion, một số điều kiện accessibility và hồi quy nghiệp vụ. Em chưa có số đo Core Web Vitals trên hosting, kiểm thử AI thật hoặc audit WCAG toàn diện để tuyên bố đạt các phần này. PostgreSQL nhúng đã kiểm tra mô hình SQL/transaction, chưa chứng minh concurrency giữa nhiều connection. Inventory Supabase chỉ cho biết cấu trúc và quyền nhìn thấy bằng role hiện có; Auth, Storage và dữ liệu live cần bằng chứng riêng.
 
 [Trước bảo vệ thay đoạn snapshot bằng kết quả hiện hành có revision và log, không giữ số cũ nếu không còn đúng.]
 
@@ -68,7 +76,7 @@ Ngân sách OpenAI tương lai tối đa năm đô la. Hiện tại chatbot gi�
 
 Điểm tập trung của đồ án là luồng nghiệp vụ rõ, bản công bố tách bản làm việc, thông tin yêu cầu được giữ đúng thời điểm và trợ lý có giới hạn. Các phần chưa kiểm chứng được ghi lại thay vì coi là đã hoàn tất.
 
-Công việc tiếp theo là hoàn thiện bằng chứng trình duyệt và tích hợp thật theo từng quyền được cấp, đồng thời cập nhật báo cáo và diễn tập. Em xin kết thúc phần trình bày và nhận câu hỏi của thầy cô.
+Ưu tiên còn lại là gói tích hợp Supabase B2, bảo toàn dữ liệu V1 và kiểm chứng quyền, phiên, lưu trữ và transaction đồng thời. Song song là hoàn thiện tài liệu và diễn tập trước mục tiêu19/11. Chưa có quyền ghi live, hosting hoặc AI tính phí nên em trình bày rõ phần phụ thuộc, không coi kết quả mock là nghiệm thu hệ thống thật. Em xin kết thúc phần trình bày và nhận câu hỏi của thầy cô.
 
 ## Phiếu diễn tập — chưa thực hiện
 

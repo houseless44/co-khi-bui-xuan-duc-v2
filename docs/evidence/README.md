@@ -1,5 +1,13 @@
 # Evidence register
 
+Latest B2 progress: [17/11 adapters, rehearsal and5native concurrency cases](b2-adapters-native-2026-11-17.md). These are local evidence, not live readiness/permission proof.
+
+Latest B2 local preparation: [17/11 transaction lifecycle and permission gates](b2-preparation-2026-11-17.md). No live writes or multi-session proof.
+
+Latest local fix: [17/11 unified article trash](unified-trash-2026-11-17.md). Existing mock server retained to preserve Owner data; article recovery remains available.
+
+B2 proposal: [execution gates](../infrastructure/b2-execution-proposal.md), [Auth/Storage](../infrastructure/b2-auth-storage.md), [unverified criteria](unverified-criteria-2026-11-16.md). These are plans, not live execution evidence.
+
 Latest illustrated introductions/workshop context: [16/11 media refresh](workshop-context-2026-11-16.md). Stock scenes are labelled illustrations; no verified premises/team/customer claim.
 
 Latest M2/core preparation: [16/11 checkpoint](m2-core-2026-11-16.md), [B2 readiness](../infrastructure/b2-readiness.md). M2 local/mock is Owner-approved; original75 criteria remain separate.

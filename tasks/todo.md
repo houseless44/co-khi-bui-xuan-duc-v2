@@ -77,3 +77,9 @@ Owner approved local/mock article library and basic CMS after6ce4534. [Separate 
 Owner-authorized visual refinement under A: four optimized licensed stock scenes, shared illustrated PageIntro, Contact form shortcut, contextual galleries and fallback/accessibility fixes. [Evidence](../docs/evidence/workshop-context-2026-11-16.md). No new module or live authority; original75 criteria unchanged.
 
 Checkpoint: build/lint/typecheck, 126 unit và 39 E2E đạt; kiểm tra trực quan desktop/mobile và 320–1440px không tràn ngang. Không coi kết quả local là nghiệm thu WCAG toàn diện hoặc hosting/live.
+
+## B2 preparation — 17/11/2026
+
+Tiếp tục: [adapters/native checkpoint](../docs/evidence/b2-adapters-native-2026-11-17.md). Lease/role guard7tests, migration rehearsal6tests, Auth/Storage boundary14tests; tổng157unit. NativePG17.12 ba backend/lock observer:5ca PASS; sửa C04 snapshot race. C02/C03/C08–C13 và durable sessions/app migration/runtimeACL vẫn mở. Không đóng gate live.
+
+[Checkpoint](../docs/evidence/b2-preparation-2026-11-17.md): local SQL hide/trash/restore, expected version/rollback/revision/slug retention; full unit130 PASS. Hồ sơ execution/Auth/Storage/concurrency/V1/rollback và tài liệu demo đã cập nhật. T11/T13 chưa đóng: create/save/slug reconciliation, quyền/session/runtime adapter, native multi-session và live gates còn thiếu. Không có B2 writes hoặc thay đổi 75 tiêu chí.

@@ -1,4 +1,6 @@
-# Chuẩn bị tích hợp Supabase B2 — cập nhật 16/11/2026
+# Chuẩn bị tích hợp Supabase B2 — cập nhật 17/11/2026
+
+Gói chi tiết hiện hành: [migration/quyền/concurrency/V1/rollback](b2-execution-proposal.md), [Auth/Storage và capability còn mở](b2-auth-storage.md). [Checkpoint 17/11](../evidence/b2-preparation-2026-11-17.md) phân biệt kết quả local mới với gate live còn thiếu. Những mô tả lịch sử chưa có lifecycle bên dưới đã được cập nhật một phần bằng model hide/trash/restore local; chưa có đủ runtime hoặc operation được phân quyền.
 
 **Trạng thái: đang chuẩn bị local, chưa sẵn sàng chạy B2.** Owner cho phép Gói A và B1; chưa cấp B2. Tài liệu này không phải migration, không cho phép tạo tài nguyên hay thay đổi Supabase. M2 được phép local/mock nhưng không được chặn đường găng nghiệp vụ cốt lõi. Không thay đổi 75 tiêu chí nghiệm thu gốc.
 
