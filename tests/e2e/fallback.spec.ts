@@ -1,3 +1,4 @@
+import { testOrigin } from './support/origin';
 import { test, expect } from '@playwright/test';
 
 test('chat and video failure retain the independent contact route', async ({ page }) => {
@@ -19,7 +20,7 @@ test('lost authentication while editing does not publish or report success', asy
   context,
 }) => {
   const response = await page.request.post('/api/admin/login', {
-    headers: { origin: 'http://127.0.0.1:3000' },
+    headers: { origin: testOrigin },
     data: { email: process.env.LOCAL_ADMIN_EMAIL, password: process.env.LOCAL_ADMIN_PASSWORD },
   });
   expect(response.status()).toBe(200);

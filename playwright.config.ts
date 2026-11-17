@@ -1,3 +1,4 @@
+import { testOrigin } from './tests/e2e/support/origin';
 import { defineConfig, devices } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
@@ -19,7 +20,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: [['list'], ['json', { outputFile: '.artifacts/browser-results.json' }]],
   use: {
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: testOrigin,
     trace: 'off',
     screenshot: 'only-on-failure',
     video: 'off',

@@ -1,10 +1,11 @@
+import { testOrigin } from './support/origin';
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { initialArticles } from '../../src/lib/article-fixtures';
 
-const origin = 'http://127.0.0.1:3000';
+const origin = testOrigin;
 async function verifyPagination(
   page: Page,
   request: APIRequestContext,

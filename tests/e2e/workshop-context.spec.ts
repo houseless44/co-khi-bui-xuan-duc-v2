@@ -1,3 +1,4 @@
+import { testOrigin } from './support/origin';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -57,7 +58,7 @@ test('illustration fallback, reduced motion and no-JavaScript preserve content',
   expect(video).toEqual([]);
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
-  await staticPage.goto('http://127.0.0.1:3000/about');
+  await staticPage.goto(`${testOrigin}/about`);
   await expect(staticPage.locator('.page-intro-media figcaption')).toBeVisible();
   await expect(staticPage.locator('.context-scene')).toHaveCount(3);
   await expect(staticPage.locator('.page-intro h1')).toBeVisible();

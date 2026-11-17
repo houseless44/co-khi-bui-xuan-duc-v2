@@ -1,9 +1,10 @@
+import { testOrigin } from './support/origin';
 import { test, expect, type APIRequestContext } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 
-const origin = 'http://127.0.0.1:3000';
+const origin = testOrigin;
 async function login(request: APIRequestContext) {
   const response = await request.post('/api/admin/login', {
     headers: { origin },

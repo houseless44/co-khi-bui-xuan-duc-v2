@@ -1,3 +1,4 @@
+import { testOrigin } from './support/origin';
 import { expect, test } from '@playwright/test';
 
 test('motion enhances visible content and header without blocking navigation', async ({ page }) => {
@@ -51,7 +52,7 @@ test('hover loads a muted clip and stops the previous video', async ({ page }) =
 test('public content and native FAQ remain readable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:3000/services/mai-ton');
+  await page.goto(`${testOrigin}/services/mai-ton`);
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('main')).not.toHaveCSS('opacity', '0');
   const summary = page.locator('details summary').first();
@@ -67,7 +68,7 @@ test('touch video has explicit controls and FAQ supports keyboard', async ({ bro
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:3000/');
+  await page.goto(`${testOrigin}/`);
   const clip = page.locator('.illustration-video').first();
   await clip.scrollIntoViewIfNeeded();
   await expect(clip.locator('video')).toHaveCount(0);
@@ -77,7 +78,7 @@ test('touch video has explicit controls and FAQ supports keyboard', async ({ bro
   await expect
     .poll(() => clip.locator('video').evaluate((element: HTMLVideoElement) => !element.paused))
     .toBe(true);
-  await page.goto('http://127.0.0.1:3000/services/mai-ton');
+  await page.goto(`${testOrigin}/services/mai-ton`);
   const summary = page.locator('details summary').first();
   await summary.focus();
   await page.keyboard.press('Enter');
