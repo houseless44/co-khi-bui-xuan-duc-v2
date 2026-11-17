@@ -25,6 +25,7 @@ it('uses explicit TLS settings and bounded pool without URI option overrides', (
     query_timeout: 7000,
   });
   expect(result).not.toHaveProperty('connectionString');
+  expect(result.options).toBe('-c search_path=pg_catalog');
 });
 it('pins pooler tenant and exact role while retaining verified TLS', () => {
   const pooler = 'aws-0-ap-southeast-1.pooler.supabase.com';

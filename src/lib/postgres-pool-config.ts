@@ -69,6 +69,7 @@ export function prepareRuntimePoolConfig(input: {
       lock_timeout: 2000,
       idle_in_transaction_session_timeout: 5000,
       application_name: 'bxd-v2-runtime',
+      options: '-c search_path=pg_catalog',
       allowExitOnIdle: true,
     };
   } catch {
