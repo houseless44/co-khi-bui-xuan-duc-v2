@@ -50,7 +50,7 @@ Ownerapproved30tasks. Current authority: A+B1 granted; Owner conditionally autho
 
 - [x] R01 B1metadata report, do not infer unreadable state.
 - [ ] R02 ExactSQL/rights/recovery/V1impact.
-- [ ] R03–R04 B2liveintegration conditionally authorized18/11; exact final manifest approval and live gates pending.
+- [ ] R03–R04 B2 live work is partially applied under approved manifest; core/Storage/bootstrap committed. Runtime role passwords were denied (SQLSTATE 42501), so website remains mock and live canaries are blocked. [Live evidence](../docs/evidence/b2-live-progress-2026-11-18.md). Resume only with a provider-supported scoped credential path; do not elevate roles.
 - [ ] R05 B4paidAI NOTAUTHORIZED.
 - [ ] R06 B3hosting NOTAUTHORIZED.
 - [ ] R07 B5purge NOTAUTHORIZED.

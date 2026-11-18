@@ -1,0 +1,9 @@
+{
+  "executedAt": "2026-11-18T14:02:04.948Z",
+  "writesPerformed": false,
+  "outcome": "failed",
+  "failure": {
+    "code": "REVIEW_REQUIRED",
+    "detailsOmitted": true
+  }
+}
