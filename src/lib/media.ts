@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { AppError } from './errors';
 import type { DomainStore } from './domain';
+import { runtimeMode } from './runtime';
 
 export const maxImageBytes = 2 * 1024 * 1024;
 const directory = () => resolve('.artifacts/local-media');
@@ -80,6 +81,12 @@ export function publicMediaReference(store: DomainStore, url: string) {
 
 export async function assertMediaReference(url: string) {
   if (url.startsWith('/api/media/')) {
+    // Live references are checked by FK and ready/publication gates in SQL.
+    // Never consult local files as evidence that a live asset exists.
+    if (runtimeMode() === 'supabase') {
+      if (!mediaId.test(url.slice('/api/media/'.length))) throw invalid();
+      return;
+    }
     await readLocalImage(url.slice('/api/media/'.length));
     return;
   }

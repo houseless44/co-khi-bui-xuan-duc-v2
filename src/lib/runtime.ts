@@ -1,5 +1,30 @@
 import { AppError } from './errors';
 
+/** Activation is operator-controlled after manifest approval, never inferred from a URL.
+ * B3 hosting remains disabled; B2 can run against Supabase from loopback only. */
+export function runtimeMode(
+  env: Record<string, string | undefined> = process.env,
+): 'mock' | 'supabase' {
+  if (env.APP_MODE === 'mock') {
+    assertLocalMode(env);
+    return 'mock';
+  }
+  if (
+    env.APP_MODE === 'supabase' &&
+    env.V2_LIVE_APPROVED === '1' &&
+    !env.VERCEL &&
+    !env.NETLIFY &&
+    !env.RENDER
+  )
+    return 'supabase';
+  throw new AppError('RUNTIME_UNAVAILABLE', 503, 'Môi trường dữ liệu chưa được cấu hình.');
+}
+
+export function assertRequestOrigin(request: Request) {
+  runtimeMode();
+  assertLocalOrigin(request);
+}
+
 /** A mock server is deliberately unusable as a hosted production backend. */
 export function assertLocalMode(env: Record<string, string | undefined> = process.env) {
   if (

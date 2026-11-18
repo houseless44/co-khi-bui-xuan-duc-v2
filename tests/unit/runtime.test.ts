@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { assertLocalMode, assertLocalOrigin } from '../../src/lib/runtime';
+import { assertLocalMode, assertLocalOrigin, runtimeMode } from '../../src/lib/runtime';
 
 describe('local-only safety boundary', () => {
+  it('requires explicit live activation without treating unknown or failed modes as mock', () => {
+    expect(runtimeMode({ APP_MODE: 'mock', ALLOW_LOCAL_MOCK: '1' })).toBe('mock');
+    expect(() => runtimeMode({ APP_MODE: 'supabase' })).toThrow();
+    expect(runtimeMode({ APP_MODE: 'supabase', V2_LIVE_APPROVED: '1' })).toBe('supabase');
+    expect(() => runtimeMode({ APP_MODE: 'live', ALLOW_LOCAL_MOCK: '1' })).toThrow();
+    expect(() =>
+      runtimeMode({ APP_MODE: 'supabase', V2_LIVE_APPROVED: '1', VERCEL: '1' }),
+    ).toThrow();
+  });
   it('fails closed without explicit local mode and on hosted environments', () => {
     expect(() => assertLocalMode({})).toThrow();
     expect(() => assertLocalMode({ APP_MODE: 'mock', ALLOW_LOCAL_MOCK: '1' })).not.toThrow();

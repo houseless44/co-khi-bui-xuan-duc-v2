@@ -3,6 +3,19 @@ import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
+const routeState = vi.hoisted(() => ({ token: '', verify: vi.fn() }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({ get: () => ({ value: routeState.token }) }),
+}));
+vi.mock('../../src/lib/auth-runtime', () => ({
+  verifyAdmin: (token: string, csrf?: string) => routeState.verify(token, csrf),
+}));
+vi.mock('../../src/lib/database-runtime', () => ({ getDatabaseRuntime: () => ({ dal }) }));
+vi.mock('../../src/lib/media', () => ({ assertMediaReference: async () => {} }));
+import { POST as createContentRoute } from '../../src/app/api/admin/content/route';
+import { PATCH as mutateContentRoute } from '../../src/app/api/admin/content/[id]/route';
+import { POST as submitContactRoute } from '../../src/app/api/contact-requests/route';
+import { GET as listRequestsRoute } from '../../src/app/api/admin/requests/route';
 import { PostgresDal } from '../../src/lib/postgres-dal';
 import { createDurableAuthService } from '../../src/lib/durable-auth-service';
 import { withRuntimeConnection, type RuntimePool } from '../../src/lib/postgres-runtime';
@@ -271,4 +284,70 @@ it('fails closed before operations when a pool supplies an owner identity instea
     unsafe.listContent(randomBytes(32).toString('base64url'), 'service'),
   ).rejects.toMatchObject({ code: 'DATABASE_UNAVAILABLE', status: 503 });
   expect(await dal.publicContent('service')).toEqual([]);
+});
+
+it('runs real Next route handlers through durable Auth and DAL SQL without fixture fallback', async () => {
+  vi.stubEnv('APP_MODE', 'supabase');
+  vi.stubEnv('V2_LIVE_APPROVED', '1');
+  const { service } = auth();
+  const context = await service.login(loginInput);
+  routeState.token = context.token;
+  routeState.verify.mockImplementation((token: string, csrf?: string) =>
+    service.verify(token, csrf),
+  );
+  const request = (path: string, method: string, payload?: unknown, csrf = context.csrfToken) =>
+    new Request(`http://127.0.0.1:3008${path}`, {
+      method,
+      headers: {
+        origin: 'http://127.0.0.1:3008',
+        'Content-Type': 'application/json',
+        'x-csrf-token': csrf,
+        'Idempotency-Key': 'route-integration-key-0001',
+      },
+      ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
+    });
+  try {
+    const denied = await createContentRoute(
+      request(
+        '/api/admin/content',
+        'POST',
+        { kind: 'service', draft: draft('route-rejected') },
+        'invalid',
+      ),
+    );
+    expect(denied.status).toBe(403);
+    const created = await createContentRoute(
+      request('/api/admin/content', 'POST', { kind: 'service', draft: draft('route-welding') }),
+    );
+    expect(created.status).toBe(200);
+    const row = (await created.json()).data;
+    const published = await mutateContentRoute(
+      request(`/api/admin/content/${row.id}`, 'PATCH', { action: 'publish', version: row.version }),
+      { params: Promise.resolve({ id: row.id }) },
+    );
+    expect(published.status).toBe(200);
+    const publication = (await published.json()).data.published;
+    const payload = {
+      name: 'Route fixture',
+      phone: '0901234567',
+      serviceId: row.id,
+      serviceRevision: publication.revision,
+      description: 'Synthetic route integration',
+      location: '',
+      timeframe: '',
+    };
+    const first = await submitContactRoute(request('/api/contact-requests', 'POST', payload));
+    const replay = await submitContactRoute(request('/api/contact-requests', 'POST', payload));
+    expect(first.status).toBe(200);
+    expect(await replay.json()).toEqual(await first.json());
+    const listed = await listRequestsRoute(request('/api/admin/requests', 'GET'));
+    expect(listed.status).toBe(200);
+    expect(
+      (await listed.json()).data.some(
+        (item: { serviceSnapshot: { id: string } }) => item.serviceSnapshot.id === row.id,
+      ),
+    ).toBe(true);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

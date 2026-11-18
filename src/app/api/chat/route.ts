@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { advise } from '@/lib/chat';
 import { DomainError } from '@/lib/domain';
-import { getStore } from '@/lib/store';
+import { applicationData } from '@/lib/application-data';
 import { handle, readJson } from '@/lib/http';
-import { assertLocalOrigin } from '@/lib/runtime';
+import { assertRequestOrigin } from '@/lib/runtime';
 const input = z
   .object({
     messages: z
@@ -21,10 +21,10 @@ const input = z
   .strict();
 export async function POST(request: Request) {
   return handle(async () => {
-    assertLocalOrigin(request);
+    assertRequestOrigin(request);
     const parsed = input.safeParse(await readJson(request));
     if (!parsed.success || parsed.data.messages.at(-1)?.role !== 'user')
       throw new DomainError('VALIDATION_ERROR', 422, 'Nội dung hội thoại không hợp lệ.');
-    return { data: advise(parsed.data.messages, getStore().getPublic('service')) };
+    return { data: advise(parsed.data.messages, await applicationData.publicContent('service')) };
   });
 }

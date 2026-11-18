@@ -1,17 +1,19 @@
 import { cookies } from 'next/headers';
 import { requireAdmin, sessionCookie } from '@/lib/api-auth';
-import { getSessions } from '@/lib/store';
+import { logoutAdmin } from '@/lib/auth-runtime';
+import { runtimeMode } from '@/lib/runtime';
 import { handle } from '@/lib/http';
 export async function POST(request: Request) {
   return handle(async () => {
     const { token } = await requireAdmin(request, true);
-    getSessions().revoke(token);
+    await logoutAdmin(token, request.headers.get('x-csrf-token')!);
     (await cookies()).set(sessionCookie, '', {
       httpOnly: true,
       sameSite: 'strict',
+      secure: new URL(request.url).protocol === 'https:',
       path: '/',
       maxAge: 0,
     });
-    return { authenticated: false, mode: 'mock' };
+    return { authenticated: false, mode: runtimeMode() };
   });
 }
