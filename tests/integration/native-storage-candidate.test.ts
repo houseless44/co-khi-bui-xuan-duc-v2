@@ -1,8 +1,10 @@
 import { Client } from 'pg';
 import { readFile } from 'node:fs/promises';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { buildCandidate, SOURCE_PATHS } from '../../scripts/build-b2-candidate.mjs';
+import { buildBootstrapArtifact } from '../../scripts/build-b2-bootstrap.mjs';
+import { buildStorageArtifact } from '../../scripts/build-b2-storage.mjs';
 
 // Owned disposable PostgreSQL only. Auth/Storage helpers below simulate the provider;
 // no Supabase endpoint, environment-selected target or live compatibility claim.
@@ -48,21 +50,21 @@ beforeAll(async () => {
   const password = randomBytes(32).toString('base64url');
   const ddl = (
     await owner.query(
-      "SELECT format('CREATE ROLE v2_local_provisioner LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB CREATEROLE NOREPLICATION PASSWORD %L',$1::text)",
+      "SELECT format('CREATE ROLE local_storage_provisioner LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB CREATEROLE NOREPLICATION PASSWORD %L',$1::text)",
       [password],
     )
   ).rows[0].format;
   await owner.query(ddl);
   await owner.query(`
     CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
-    GRANT CREATE ON DATABASE postgres TO v2_local_provisioner;
-    CREATE SCHEMA auth AUTHORIZATION v2_local_provisioner;
-    CREATE SCHEMA storage AUTHORIZATION v2_local_provisioner;
+    GRANT CREATE ON DATABASE postgres TO local_storage_provisioner;
+    CREATE SCHEMA auth AUTHORIZATION local_storage_provisioner;
+    CREATE SCHEMA storage AUTHORIZATION local_storage_provisioner;
     CREATE TABLE public.v1_storage_sentinel(value text);
     INSERT INTO public.v1_storage_sentinel VALUES('kept');
-    GRANT SELECT ON public.v1_storage_sentinel TO v2_local_provisioner;
+    GRANT SELECT ON public.v1_storage_sentinel TO local_storage_provisioner;
   `);
-  provisioner = await connect('v2_local_provisioner', password);
+  provisioner = await connect('local_storage_provisioner', password);
 }, 30000);
 
 afterAll(async () => {
@@ -99,14 +101,34 @@ it('bootstraps a forced-RLS reader and replays ordered Storage/core containment 
   const sources = Object.fromEntries(
     await Promise.all(SOURCE_PATHS.map(async (path) => [path, await readFile(path, 'utf8')])),
   );
-  const candidate = buildCandidate(sources, { provisionerRole: 'v2_local_provisioner' });
+  const candidate = buildCandidate(sources, { provisionerRole: 'local_storage_provisioner' });
   await provisioner.query(
     "SELECT set_config('v2.verified_project_fingerprint','bcfd609e681801d3',false)",
   );
   await provisioner.query(candidate.applySql);
   const storage = await readFile('supabase/drafts/v2-storage-policy-template.sql', 'utf8');
-  expect(storage.trimEnd().endsWith('ROLLBACK;')).toBe(true);
-  await provisioner.query(storage.replace(/ROLLBACK;\s*$/, 'COMMIT;'));
+  const recovery = await readFile('supabase/drafts/v2-storage-containment.sql', 'utf8');
+  const storageArtifact = buildStorageArtifact(storage, recovery, {
+    provisionerRole: 'local_storage_provisioner',
+    database: 'postgres',
+    targetFingerprint: 'bcfd609e681801d3',
+    coreContractSha256: candidate.manifest.contractSha256,
+    baselinePolicies: (
+      await provisioner.query<{ policies: Record<string, string> }>(
+        `SELECT coalesce(jsonb_object_agg(polname,md5(jsonb_build_array(
+          polcmd,polpermissive,polroles::text,pg_get_expr(polqual,polrelid),pg_get_expr(polwithcheck,polrelid))::text)),'{}'::jsonb) AS policies
+          FROM pg_policy WHERE polrelid='storage.objects'::regclass`,
+      )
+    ).rows[0].policies,
+  });
+  await provisioner.query(storageArtifact.applySql);
+  await provisioner.query(storageArtifact.applySql);
+  const storageOwner = (
+    await provisioner.query(
+      "SELECT relowner::regrole::text AS owner FROM pg_class WHERE oid='storage.objects'::regclass",
+    )
+  ).rows;
+  expect(storageOwner).toEqual([{ owner: 'local_storage_provisioner' }]);
   expect(
     (
       await provisioner.query(
@@ -163,6 +185,9 @@ it('bootstraps a forced-RLS reader and replays ordered Storage/core containment 
     await expect(runtime.query('SELECT * FROM v2.storage_reader_binding')).rejects.toMatchObject({
       code: '42501',
     });
+    await expect(runtime.query('SELECT * FROM v2.storage_migration_ledger')).rejects.toMatchObject({
+      code: '42501',
+    });
     await expect(
       runtime.query('UPDATE v2.storage_reader_binding SET enabled=false'),
     ).rejects.toMatchObject({ code: '42501' });
@@ -181,16 +206,62 @@ it('bootstraps a forced-RLS reader and replays ordered Storage/core containment 
   expect((await browser.query('SELECT bucket_id,name FROM storage.objects')).rows).toEqual([
     { bucket_id: 'v1-fixture', name: 'kept' },
   ]);
-  const recovery = await readFile('supabase/drafts/v2-storage-containment.sql', 'utf8');
+  // Full binding artifact against the actual six-source schema and forced RLS,
+  // while provider account/bucket records remain local synthetic fixtures.
+  const adminSubject = randomUUID();
+  const adminEmail = 'native-admin@example.invalid';
+  const readerEmail = 'native-reader@example.invalid';
+  await provisioner.query(`CREATE TABLE auth.users(id uuid PRIMARY KEY,email text,email_confirmed_at timestamptz,deleted_at timestamptz,banned_until timestamptz);
+    CREATE TABLE storage.buckets(id text PRIMARY KEY,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+    INSERT INTO storage.buckets VALUES('v2-media','v2-media',false,2097152,ARRAY['image/jpeg','image/png','image/webp']);`);
+  await provisioner.query(
+    'INSERT INTO auth.users(id,email,email_confirmed_at) VALUES($1,$2,clock_timestamp()),($3,$4,clock_timestamp())',
+    [adminSubject, adminEmail, reader, readerEmail],
+  );
+  const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+  const bootstrap = buildBootstrapArtifact({
+    provisionerRole: 'local_storage_provisioner',
+    targetFingerprint: 'bcfd609e681801d3',
+    coreContractSha256: candidate.manifest.contractSha256,
+    adminSubjectSha256: hash(JSON.stringify(adminSubject)),
+    adminEmailSha256: hash(adminEmail),
+    readerSubject: reader,
+    readerEmailSha256: hash(readerEmail),
+  });
+  await provisioner.query("SELECT set_config('v2.provider_resources_verified','on',false)");
+  await provisioner.query(bootstrap.applySql);
+  await provisioner.query(bootstrap.applySql);
+  expect(
+    (await provisioner.query('SELECT active,provider_subject FROM v2.designated_admin')).rows,
+  ).toEqual([{ active: true, provider_subject: adminSubject }]);
   await provisioner.query(
     "SELECT set_config('v2.approved_contract_sha256',$1,false),set_config('v2.runtime_quiesced','on',false)",
     [candidate.manifest.contractSha256],
   );
   // Storage policy removal must precede helper/schema revocation by core recovery.
-  await provisioner.query(recovery);
+  await provisioner.query(storageArtifact.containmentSql);
+  const containedStorageLedger = (
+    await provisioner.query('SELECT * FROM v2.storage_migration_ledger')
+  ).rows;
   await provisioner.query(candidate.containmentSql);
-  await provisioner.query(recovery);
+  await provisioner.query(storageArtifact.containmentSql);
+  await expect(provisioner.query(bootstrap.applySql)).rejects.toThrow(
+    /Bootstrap verification failed/,
+  );
+  await provisioner.query('ROLLBACK');
   await provisioner.query(candidate.containmentSql);
+  await provisioner.query(storageArtifact.containmentSql);
+  expect((await provisioner.query('SELECT * FROM v2.storage_migration_ledger')).rows).toEqual(
+    containedStorageLedger,
+  );
+  expect(containedStorageLedger[0].contained).toBe(true);
+  expect(
+    (
+      await provisioner.query(
+        "SELECT relowner::regrole::text AS owner FROM pg_class WHERE oid='storage.objects'::regclass",
+      )
+    ).rows,
+  ).toEqual(storageOwner);
   expect((await provisioner.query('SELECT contained FROM v2.migration_ledger')).rows).toEqual([
     { contained: true },
   ]);

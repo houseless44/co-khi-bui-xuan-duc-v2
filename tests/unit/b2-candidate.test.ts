@@ -105,6 +105,90 @@ it('rejects unexpected creator default grants instead of modifying shared defaul
   }
 });
 
+it('rejects a rogue ledger default grant introduced after the last business object', async () => {
+  const isolated = new PGlite();
+  try {
+    await isolated.exec(
+      'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role; CREATE ROLE ledger_rogue',
+    );
+    await isolated.query("SELECT set_config('v2.verified_project_fingerprint',$1,false)", [
+      bindings.targetFingerprint,
+    ]);
+    const defaultsBefore = (await isolated.query('SELECT * FROM pg_default_acl')).rows;
+    const poisoned = {
+      ...sources,
+      [SOURCE_PATHS[5]]: sources[SOURCE_PATHS[5]].replace(
+        /ROLLBACK;\s*$/,
+        'ALTER DEFAULT PRIVILEGES GRANT SELECT ON TABLES TO ledger_rogue; ROLLBACK;',
+      ),
+    };
+    await expect(isolated.exec(buildCandidate(poisoned, bindings).applySql)).rejects.toThrow(
+      /Unexpected V2 ledger ACL/,
+    );
+    await isolated.exec('ROLLBACK');
+    expect((await isolated.query("SELECT 1 FROM pg_namespace WHERE nspname='v2'")).rows).toEqual(
+      [],
+    );
+    expect((await isolated.query("SELECT 1 FROM pg_roles WHERE rolname LIKE 'v2_%'")).rows).toEqual(
+      [],
+    );
+    expect((await isolated.query('SELECT * FROM pg_default_acl')).rows).toEqual(defaultsBefore);
+  } finally {
+    await isolated.close();
+  }
+}, 30000);
+
+it.each(['SELECT WITH GRANT OPTION', 'SELECT,UPDATE'])(
+  'rejects excess ledger provisioner privileges: %s',
+  async (privileges) => {
+    const isolated = new PGlite();
+    try {
+      await isolated.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role');
+      await isolated.query("SELECT set_config('v2.verified_project_fingerprint',$1,false)", [
+        bindings.targetFingerprint,
+      ]);
+      const sql = buildCandidate(sources, bindings).applySql.replace(
+        'GRANT SELECT ON v2.migration_ledger TO "postgres";',
+        privileges === 'SELECT WITH GRANT OPTION'
+          ? 'GRANT SELECT ON v2.migration_ledger TO "postgres" WITH GRANT OPTION;'
+          : `GRANT ${privileges} ON v2.migration_ledger TO "postgres";`,
+      );
+      await expect(isolated.exec(sql)).rejects.toThrow(/Unexpected V2 ledger ACL/);
+      await isolated.exec('ROLLBACK');
+      expect((await isolated.query("SELECT 1 FROM pg_namespace WHERE nspname='v2'")).rows).toEqual(
+        [],
+      );
+    } finally {
+      await isolated.close();
+    }
+  },
+  30000,
+);
+
+it('accepts the exact ledger ACL for a non-superuser local provisioner', async () => {
+  const isolated = new PGlite();
+  try {
+    await isolated.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+      CREATE ROLE local_provisioner LOGIN CREATEROLE NOSUPERUSER NOBYPASSRLS;
+      GRANT CREATE ON DATABASE postgres TO local_provisioner;
+      SET SESSION AUTHORIZATION local_provisioner;`);
+    await isolated.query("SELECT set_config('v2.verified_project_fingerprint',$1,false)", [
+      bindings.targetFingerprint,
+    ]);
+    const candidate = buildCandidate(sources, {
+      ...bindings,
+      provisionerRole: 'local_provisioner',
+    });
+    await isolated.exec(candidate.applySql);
+    await isolated.exec(candidate.applySql);
+    expect((await isolated.query('SELECT version FROM v2.migration_ledger')).rows).toEqual([
+      { version: '0001' },
+    ]);
+  } finally {
+    await isolated.close();
+  }
+}, 30000);
+
 it('atomically applies the full bundle, exact replays, rejects drift and contains without deleting data', async () => {
   const candidate = buildCandidate(sources, bindings);
   await db.exec(candidate.applySql);

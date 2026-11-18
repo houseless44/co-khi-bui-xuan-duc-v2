@@ -50,7 +50,7 @@ Ownerapproved30tasks. Current authority: A+B1 granted; Owner conditionally autho
 
 - [x] R01 B1metadata report, do not infer unreadable state.
 - [ ] R02 ExactSQL/rights/recovery/V1impact.
-- [ ] R03–R04 B2liveintegration NOTAUTHORIZED.
+- [ ] R03–R04 B2liveintegration conditionally authorized18/11; exact final manifest approval and live gates pending.
 - [ ] R05 B4paidAI NOTAUTHORIZED.
 - [ ] R06 B3hosting NOTAUTHORIZED.
 - [ ] R07 B5purge NOTAUTHORIZED.

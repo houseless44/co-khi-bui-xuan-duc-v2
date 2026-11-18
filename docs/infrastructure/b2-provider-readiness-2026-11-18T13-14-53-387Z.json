@@ -1,0 +1,16 @@
+{
+  "executedAt": "2026-11-18T13:14:53.387Z",
+  "writesPerformed": false,
+  "outcome": "completed",
+  "targetFingerprint": "bcfd609e681801d3",
+  "adminSubjectSha256": "0c823a4fa4a891a4aa9a2d34caaca65641b88c716f07cb29bca61e61517d2514",
+  "adminEmailSha256": "257445edacbc388f6ff0824107a3d2f0c86f9ff0e5de7949dc55231215d8f261",
+  "keyProjectVerified": true,
+  "providerKeyProvisioningOnly": true,
+  "adminApiStatus": 200,
+  "adminIdMatches": true,
+  "adminEmailMatches": true,
+  "adminConfirmed": true,
+  "bucketHttpStatus": 400,
+  "bucketAbsent": true
+}

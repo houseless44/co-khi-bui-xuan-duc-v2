@@ -1,0 +1,12 @@
+{
+  "projectName": "dacs2-contact-test",
+  "targetFingerprint": "bcfd609e681801d3",
+  "database": "postgres",
+  "provisionerRole": "postgres",
+  "preflightPath": "docs/infrastructure/b2-provisioning-preflight-2026-11-18T08-22-54-333Z.json",
+  "adminSubjectSha256": "0c823a4fa4a891a4aa9a2d34caaca65641b88c716f07cb29bca61e61517d2514",
+  "adminEmailSha256": "257445edacbc388f6ff0824107a3d2f0c86f9ff0e5de7949dc55231215d8f261",
+  "readerSubject": "cd73e013-e029-49f6-89f3-57b7fa6f1877",
+  "readerEmailSha256": "2aecbf33291c0a9725dd3e31e3d49c5d564fd3486a7b6c87ed9e734ed4e62e23",
+  "staticMediaPaths": []
+}

@@ -1,6 +1,6 @@
 # B2 — runtime và các binding còn thiếu
 
-Ngày18/11/2026. [Bằng chứng local](../evidence/b2-runtime-integration-2026-11-18.md). Chưa có quyền ghi Supabase; không kích hoạt profile chỉ vì mã đã có.
+Ngày18/11/2026. [Bằng chứng local](../evidence/b2-runtime-integration-2026-11-18.md). **Cập nhật:** Owner đã cấp B2 có điều kiện; [thẩm quyền hiện tại](b2-owner-authorization-2026-11-18.md) thay thế các ghi chú lịch sử “chưa cấp B2” bên dưới. CLI đã xác minh đúng project và kết nối provisioning TLS/READ ONLY bằng `postgres` đã thành công; role này chỉ dành cho provisioning, không runtime. Vẫn cần hoàn tất gate provider và phê duyệt đúng manifest/target trước lần ghi đầu tiên. Không kích hoạt profile chỉ vì mã đã có.
 
 ## Candidate có thể review
 

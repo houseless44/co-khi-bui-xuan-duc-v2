@@ -208,6 +208,25 @@ SET LOCAL idle_in_transaction_session_timeout='10s';
       CREATE POLICY containment_session_owner ON v2.server_sessions TO v2_schema_owner USING(true) WITH CHECK(true);
       CREATE POLICY containment_media_owner ON v2.media_storage_config TO v2_schema_owner USING(true) WITH CHECK(true);
       CREATE POLICY containment_budget_owner ON v2.ai_budget_account TO v2_schema_owner USING(true) WITH CHECK(true);
+      -- The ledger is created after the business-object ACL guard. Check its
+      -- complete ACL separately, including grant options and missing privileges.
+      IF EXISTS(
+        WITH actual AS (
+          SELECT a.grantee,a.privilege_type,a.is_grantable
+          FROM pg_class c CROSS JOIN LATERAL aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) a
+          WHERE c.oid='v2.migration_ledger'::regclass
+        ), expected AS (
+          SELECT grantee,privilege_type,is_grantable FROM aclexplode(acldefault('r','v2_schema_owner'::regrole))
+          UNION SELECT ${literal(provisionerRole)}::regrole::oid,'SELECT',false
+        )
+        (SELECT * FROM actual EXCEPT SELECT * FROM expected)
+        UNION ALL
+        (SELECT * FROM expected EXCEPT SELECT * FROM actual)
+      ) OR EXISTS(
+        SELECT 1 FROM pg_attribute WHERE attrelid='v2.migration_ledger'::regclass AND attacl IS NOT NULL
+      ) OR (SELECT relowner FROM pg_class WHERE oid='v2.migration_ledger'::regclass)<>'v2_schema_owner'::regrole THEN
+        RAISE EXCEPTION 'Unexpected V2 ledger ACL';
+      END IF;
     END IF;
   END $b2_candidate$;
 COMMIT;

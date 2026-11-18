@@ -59,6 +59,38 @@ afterAll(async () => {
   await db?.close();
 });
 
+it('checks Storage JWT identity without privileges on the managed auth schema', async () => {
+  await db.exec('SET ROLE v2_operation_owner');
+  await expect(db.query('SELECT auth.uid()')).rejects.toThrow();
+  await actor(admin);
+  expect(
+    (
+      await db.query('SELECT v2.storage_object_allowed($1,$2,$3,true) AS allowed', [
+        'v2-media',
+        key,
+        admin,
+      ])
+    ).rows,
+  ).toEqual([{ allowed: true }]);
+  await db.exec('RESET ROLE');
+  await db.query(
+    "SELECT set_config('request.jwt.claim.sub','',false),set_config('request.jwt.claims',$1,false)",
+    [JSON.stringify({ sub: admin })],
+  );
+  await db.exec('SET ROLE authenticated');
+  expect(
+    (
+      await db.query('SELECT v2.storage_object_allowed($1,$2,$3,true) AS allowed', [
+        'v2-media',
+        key,
+        admin,
+      ])
+    ).rows,
+  ).toEqual([{ allowed: true }]);
+  await db.exec('RESET ROLE');
+  await db.query("SELECT set_config('request.jwt.claims','',false)");
+});
+
 it('admits only a bound admin immutable pending upload and preview, denies other subjects and operations', async () => {
   await actor(reader);
   await expect(
@@ -189,17 +221,27 @@ it('allows only the NOLOGIN schema owner to provision reader bindings under forc
       [reader],
     );
     expect(result.rows).toEqual([{ enabled: false }]);
-    await db.query('UPDATE v2.storage_reader_binding SET enabled=true WHERE provider_subject=$1', [reader]);
+    await db.query('UPDATE v2.storage_reader_binding SET enabled=true WHERE provider_subject=$1', [
+      reader,
+    ]);
   } finally {
     await db.exec('RESET ROLE');
   }
-  for (const role of ['anon', 'authenticated', 'service_role', 'v2_public_runtime', 'v2_admin_runtime', 'v2_session_runtime']) {
+  for (const role of [
+    'anon',
+    'authenticated',
+    'service_role',
+    'v2_public_runtime',
+    'v2_admin_runtime',
+    'v2_session_runtime',
+  ]) {
     await db.exec(`SET ROLE ${role}`);
     await expect(db.query('UPDATE v2.storage_reader_binding SET enabled=false')).rejects.toThrow();
     await db.exec('RESET ROLE');
   }
-  expect((await db.query("SELECT rolcanlogin FROM pg_roles WHERE rolname='v2_schema_owner'")).rows)
-    .toEqual([{ rolcanlogin: false }]);
+  expect(
+    (await db.query("SELECT rolcanlogin FROM pg_roles WHERE rolname='v2_schema_owner'")).rows,
+  ).toEqual([{ rolcanlogin: false }]);
 });
 
 it('removes only V2 policies before core containment so V1 policies do not call revoked helpers', async () => {

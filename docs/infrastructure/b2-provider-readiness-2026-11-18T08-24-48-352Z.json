@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-11-18T08:24:48.352Z",
+  "writesPerformed": false,
+  "outcome": "completed",
+  "keyProjectVerified": true,
+  "providerKeyProvisioningOnly": true,
+  "adminApiStatus": 200,
+  "adminIdMatches": true,
+  "adminEmailMatches": true,
+  "adminConfirmed": true,
+  "bucketHttpStatus": 400,
+  "bucketAbsent": true
+}
