@@ -102,3 +102,11 @@ Chi tiết [evidence](../docs/evidence/b2-operations-session-media-2026-11-17.md
 - [x] Kết nối lại cùng configured target thành công; kiểm kê metadata, quyền cấp bảng/cột và helper qua transaction chỉ đọc. Lỗi XX000 ở checkpoint trước không còn là blocker hiện tại.
 - [x] Safe metadata projection, focused8tests/typecheck/lint đạt; cập nhật candidate offline và tài liệu demo. [Bằng chứng và gate còn mở](../docs/evidence/b1-resume-2026-11-18.md).
 - [ ] Authority provisioning, Auth/Storage provider, runtime wiring và manifest B2 cuối vẫn cần hoàn thiện; chưa cấp quyền ghi live.
+
+## Runtime B2 và M2 — 18/11/2026
+
+- [x] Nối routes CMS/contact/public/chat với DAL, Auth durable và Storage qua opt-in profile; mock mặc định giữ nguyên, không fallback.
+- [x] Persistence M2 và grants trong nguồn SQL thứ sáu; danh sách/detail/latest/related/admin routes dùng boundary chung.
+- [x] Review, sửa ACL guard/timestamp/media preview; Storage recovery gỡ đúng policy V2 trước core, giữ V1 fixture.
+- [x] Full293unit,40E2E/build cô lập,lint/typecheck; native candidate gồm hai race bài viết qua connection LOGIN riêng đạt. [Bằng chứng](../docs/evidence/b2-runtime-integration-2026-11-18.md).
+- [ ] Binding authority provisioning/reader và manifest B2 cuối; chỉ sau approval mới live canary/Auth/Storage/V1 regression. Không apply candidate placeholder.

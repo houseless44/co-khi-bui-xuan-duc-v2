@@ -1,5 +1,7 @@
 # Evidence register
 
+Latest implementation: [18/11 runtime integration, M2 SQL and Storage recovery](b2-runtime-integration-2026-11-18.md). 293unit/40E2E, native candidate with two article races; opt-in Supabase routes wired but not activated. [Remaining bindings](../infrastructure/b2-runtime-handoff.md); no live writes.
+
 Latest: [18/11 B1 after Resume](b1-resume-2026-11-18.md). Read-only connection/catalog inventory succeeded; provisioning and provider gates remain pending. No live writes.
 
 Local implementation baseline: [17/11 operations/session/media + fail-closed fixes](b2-operations-session-media-2026-11-17.md). Native rerun7+5+4 PASS; routes remain mock.

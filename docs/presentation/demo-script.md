@@ -1,4 +1,4 @@
-﻿# Kịch bản demo — dự kiến 10–15 phút cả phần trình bày
+# Kịch bản demo — dự kiến 10–15 phút cả phần trình bày
 
 **Cập nhật17/11/2026; chưa diễn tập đo thời lượng.** Các luồng browser local có bằng chứng ở [checkpoint M2](../evidence/m2-core-2026-11-16.md) và [checkpoint media](../evidence/workshop-context-2026-11-16.md): snapshot126unit/39E2E đạt tại `a4e07c7`, không thay cho một lần diễn tập trọn bài hoặc kiểm chứng source sau đó. Demo dự kiến5phút, nằm trong11phút nội dung +1phút dự phòng = **12phút toàn bài**. Đồng bộ [slides](slides.md), [speech](speech.md), [report](../report/report.md).
 
@@ -85,3 +85,7 @@ Bằng chứng kỹ thuật dùng ca unit/integration/browser tương ứng, kh�
 |Bước đạt/lỗi|[CHỜ BẰNG CHỨNG]|
 |Artifact screenshot/video|[CHƯA CÓ]|
 |Điều chỉnh trước nghiệm thu|[CHỜ]|
+
+# Cập nhật runtime18/11
+
+Buổi demo hiện vẫn dùng mock. [Profile Supabase đã được nối với routes và M2](../evidence/b2-runtime-integration-2026-11-18.md), nhưng chưa cấp quyền B2/provisioning hoặc kích hoạt. Không đổi env trong lúc trình diễn để giả lập đã live. Chỉ thay kịch bản sang Supabase khi có manifest approval và canary thực tế; giữ nguyên mục tiêu10–15phút.

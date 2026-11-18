@@ -1,5 +1,7 @@
 # Storage policy contract — local BLOCKED template
 
+Update18/11: [runtime evidence](../evidence/b2-runtime-integration-2026-11-18.md). B1 after Resume succeeded; the XX000 paragraph below is historical. Core candidate now has six sources including M2; Storage remains separate. Published article media now joins service/project eligibility. Six local predicate/recovery tests pass. Dedicated reader password authentication is composed server-side with coalesced renewal, but no account/bucket/provider is provisioned or proven live. Run [Storage containment](../../supabase/drafts/v2-storage-containment.sql) before core containment so V1 policies cannot retain references to revoked V2 helpers.
+
 [SQL template](../../supabase/drafts/v2-storage-policy-template.sql) is separate from the five-source migration candidate. It is not an approved migration, ends in ROLLBACK, and creates no bucket, account, reader identity or enabled configuration. B2 remains withheld. The configured-target B1 attempt failed before metadata with XX000; target isolation is unknown.
 
 The only product administrator remains the active singleton `designated_admin`, bound to provider `supabase` and the verified `auth.uid()` subject. INSERT requires its immutable initiated media reservation, matching creator, bucket, key, Storage owner and unexpired upload deadline. There is no UPDATE/DELETE policy: overwrite/upsert is unsupported. Existing permissive policies may independently allow those actions; the template cannot establish target-wide denial.

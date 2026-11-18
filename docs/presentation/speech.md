@@ -60,7 +60,7 @@ Thư viện bài viết và CMS cơ bản là phần mở rộng M2 đã đượ
 
 ## Slide 8 — Kết quả kiểm thử
 
-Bảy module có tổng cộng75 tiêu chí nghiệm thu gốc và bộ20 tiêu chí M2 tách riêng. Con số này khác với số test. Lượt kiểm tra18/11 ghi262unit test và40E2E đạt, cùng lint, typecheck và build cô lập. PostgreSQL native riêng có16ca operation, session, media và1ca migration bằng tài khoản không có superuser. Những bằng chứng này không có nghĩa là toàn bộ75tiêu chí hoặc hệ thống live đã đạt; thay đổi mã tiếp theo cần kết quả kiểm chứng tương ứng.
+Bảy module có tổng cộng75 tiêu chí nghiệm thu gốc và bộ20 tiêu chí M2 tách riêng. Con số này khác với số test. Lượt kiểm tra18/11 ghi293unit test và40E2E đạt, cùng lint, typecheck và build cô lập. PostgreSQL native trước đó có16ca operation, session, media; đợt mới chạy migration bằng tài khoản không có superuser cùng hai race bài viết trên connection runtime riêng. Routes đã nối vào profile Supabase, bao gồm bài viết, nhưng chưa kích hoạt hoặc có bằng chứng live. Những bằng chứng này không có nghĩa là toàn bộ75tiêu chí hoặc hệ thống live đã đạt.
 
 Browser local đã kiểm tra responsive, bàn phím, reduced motion, một số điều kiện accessibility và hồi quy nghiệp vụ. Em chưa có số đo Core Web Vitals trên hosting, kiểm thử AI thật hoặc audit WCAG toàn diện để tuyên bố đạt các phần này. Ngoài PostgreSQL nhúng, đã có kiểm thử nhiều kết nối trên PostgreSQL native local cho operation, session và media. Đây là adapter riêng, chưa phải runtime website live. Sau khi Owner Resume database, B1 ngày18/11 đã kết nối và kiểm kê metadata cùng quyền hiện tại thành công. Chưa thực hiện migration, tạo tài khoản hoặc kiểm thử API Auth/Storage; không coi kết quả chỉ đọc là nghiệm thu live.
 

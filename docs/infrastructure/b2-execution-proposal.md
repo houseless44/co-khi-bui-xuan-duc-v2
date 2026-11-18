@@ -1,5 +1,7 @@
 # Đề xuất thực hiện B2 — cơ sở xét cấp quyền
 
+**Cập nhật18/11:** yêu cầu Owner mới đưa persistence M2 vào manifest B2. [Runtime/M2 đã tích hợp local](../evidence/b2-runtime-integration-2026-11-18.md), [candidate sáu nguồn có checksum](b2-candidate-manifest-2026-11-18.json), [binding/quyền còn thiếu](b2-runtime-handoff.md). Các mô tả adapter chưa tồn tại hoặc M2 chưa nằm trong phạm vi ở phần lịch sử bên dưới đã được thay thế. Chưa có quyền ghi live.
+
 Ngày lập: 16/11/2026; cập nhật **17/11/2026**. Trạng thái: **đề xuất, chưa được phép ghi Supabase**. Owner đã chấp thuận M2 local/mock, chưa nghiệm thu hệ thống live. Tài liệu này tổng hợp phạm vi và điều kiện cấp B2; không phải migration có thể chạy ngay. Mốc hoàn thành vẫn **19/11/2026**, không tự gia hạn hoặc giảm 75 tiêu chí gốc.
 
 ## 1. Những gì đã có và giới hạn bằng chứng

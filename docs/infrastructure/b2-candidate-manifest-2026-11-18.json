@@ -1,0 +1,57 @@
+{
+  "version": "0001",
+  "predecessor": null,
+  "schema": "v2",
+  "provisionerRole": "v2_provisioner_pending",
+  "database": "postgres",
+  "targetFingerprint": "bcfd609e681801d3",
+  "sources": [
+    {
+      "path": "supabase/drafts/v2-isolated-schema.sql",
+      "sha256": "79b2197b52c373e56850b6c075462a703b3b7ad4680ae93be68bf349a9586bc0"
+    },
+    {
+      "path": "supabase/drafts/v2-authority-contract.sql",
+      "sha256": "b80d99f859bfd107de7e38dc97e64b2739f47b747e692b14d205dff9a1d44667"
+    },
+    {
+      "path": "supabase/drafts/v2-content-operations.sql",
+      "sha256": "df364876f13566a1677ce231b9224814ad64f3069913443be1bd00127056a178"
+    },
+    {
+      "path": "supabase/drafts/v2-session-operations.sql",
+      "sha256": "a233230e1e3f39e254e895fc10e625c261cd936cc7842aced4d75edc06a86793"
+    },
+    {
+      "path": "supabase/drafts/v2-media-operations.sql",
+      "sha256": "1915556b4d2e37e5e49f4515c29a44503a6ae16552773259357f0a5d220f0ace"
+    },
+    {
+      "path": "supabase/drafts/v2-editorial-operations.sql",
+      "sha256": "b61843cca73343888ca3086b1215ad6d12ee9a1951d0e3cee4c0232af16b8750"
+    }
+  ],
+  "contractSha256": "3940d8b81f4dc5594ac7a7d46915de3f427dd5bfee6915e85a73ad95abf1a4b0",
+  "status": "BLOCKED",
+  "blockers": [
+    "B1 catalog inventory completed after Resume; provider behavior and provisioning authority remain unverified",
+    "B2 not granted; provisioning role/target capabilities require Owner binding and fresh evidence",
+    "Designated-admin Auth account, encryption/HMAC keys and private Storage/reader bindings pending",
+    "Runtime quiescence/drain and V1 metadata invariants require verified operator receipts"
+  ],
+  "outputSha256": {
+    "apply": "d123306e8679e239f6bb881dd5a2553a035f180c40c9e196e80b992f3820f120",
+    "containment": "f91b4bb92e1386cf18ed566e60a3320ab23dc3aea423f00641a81dcc58c5b5e6"
+  },
+  "storageArtifacts": [
+    {
+      "sha256": "950bcb321fbcb356bf44af424deed65410aaf8a852c989c35b13c6661c67b991",
+      "path": "supabase/drafts/v2-storage-policy-template.sql"
+    },
+    {
+      "sha256": "9a5cd6c5e1e6d0fa322883594b047f5618b2afe7f1c64ec2062e77dc36e06c04",
+      "path": "supabase/drafts/v2-storage-containment.sql"
+    }
+  ],
+  "adminEmailSha256": "257445edacbc388f6ff0824107a3d2f0c86f9ff0e5de7949dc55231215d8f261"
+}

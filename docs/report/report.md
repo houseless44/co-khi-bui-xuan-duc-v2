@@ -183,3 +183,7 @@ Lượt18/11: lint/typecheck và **262/262 unit,40files** đạt; runner E2E bui
 # Cập nhật bằng chứng B1 — 18/11/2026
 
 Sau khi Owner Resume database, kiểm kê B1 bằng cấu hình hiện có đã thành công, thay thế blocker kết nối XX000 trong checkpoint trước. Đã xác minh transaction chỉ đọc, target cấu hình, metadata V1/V2 và quyền cấp bảng/cột; chưa ghi Supabase hoặc kiểm thử provider Auth/Storage. [Receipt, phạm vi và giới hạn](../evidence/b1-resume-2026-11-18.md). Candidate B2 vẫn BLOCKED; không coi metadata inventory là nghiệm thu tích hợp live.
+
+# Cập nhật runtime và bằng chứng — 18/11/2026
+
+Đã nối các route CMS, liên hệ, Auth, Storage và M2 với profile Supabase opt-in; default vẫn mock, chưa có quyền ghi live. Đợt mới đạt293unit,40E2E/build cô lập,lint/typecheck; native candidate non-superuser gồm hai race bài viết qua các LOGIN connection riêng. Storage recovery gỡ policy V2 trước khi revoke helper để bảo toàn policy V1. [Bằng chứng và giới hạn](../evidence/b2-runtime-integration-2026-11-18.md), [binding/quyền còn thiếu](../infrastructure/b2-runtime-handoff.md). Không dùng kết quả local để tuyên bố đã nghiệm thu Supabase/Auth/Storage thật.

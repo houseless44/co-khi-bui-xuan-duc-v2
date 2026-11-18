@@ -2,6 +2,8 @@
 
 Trạng thái **BLOCKED**, cập nhật 18/11/2026. A/B1 vẫn là quyền hiện hành; không có B2 write. Hồ sơ này ghi artifact cụ thể và kết quả local, không thay thế target preflight hoặc approval cuối.
 
+Đợt runtime/M2 mới: [bằng chứng](../evidence/b2-runtime-integration-2026-11-18.md), [manifest máy sáu nguồn + Storage](b2-candidate-manifest-2026-11-18.json), [binding còn thiếu](b2-runtime-handoff.md). Routes đã được nối vào bộ chọn mock/Supabase; chưa kích hoạt hoặc kiểm thử Supabase live.
+
 ## Artifact có thể tái tạo
 
 Chạy offline `node scripts/build-b2-candidate.mjs`. Không đọc env, tạo kết nối, provision hoặc apply. Kết quả ở `.artifacts/b2-candidate/`: `apply.sql`, `containment.sql`, `manifest.json`.
@@ -12,11 +14,13 @@ Chạy offline `node scripts/build-b2-candidate.mjs`. Không đọc env, tạo k
 | Database / schema | `postgres` / `v2` |
 | Version / predecessor | `0001` / `null`, chỉ initial installation, không phải engine upgrade tổng quát |
 | Provisioner | `v2_provisioner_pending`; phải bind authority thật rồi sinh lại hash và review |
-| Contract SHA-256 | `f9ea301c9a9ddaaaf2dcc3637bb760e693083d7d4f4c2f00a38a7fe56c197176` |
-| Apply SHA-256 | `6f2b1c63b864f3db053056746b9217739823d016a830ac000397fb5a46f001bb` |
-| Containment SHA-256 | `062628a93687988cfe7c4a67106a13bfd50eec5330e3421ff9e170fb06d34cd7` |
+| Contract SHA-256 | `3940d8b81f4dc5594ac7a7d46915de3f427dd5bfee6915e85a73ad95abf1a4b0` |
+| Apply SHA-256 | `d123306e8679e239f6bb881dd5a2553a035f180c40c9e196e80b992f3820f120` |
+| Containment SHA-256 | `f91b4bb92e1386cf18ed566e60a3320ab23dc3aea423f00641a81dcc58c5b5e6` |
 
 Nguồn theo thứ tự: `v2-isolated-schema.sql` → `v2-authority-contract.sql` → `v2-content-operations.sql` → `v2-session-operations.sql` → `v2-media-operations.sql` trong `supabase/drafts/`. Manifest máy ghi SHA từng nguồn. Đổi byte nguồn/binding phải sinh lại toàn bộ; không sử dụng checksum trong tài liệu này cho bản khác.
+
+Nguồn thứ sáu hiện hành là `v2-editorial-operations.sql`. Storage policy và Storage containment là artifact riêng có checksum trong manifest máy; phải gỡ policy V2 trước core containment để tránh policy gọi helper đã bị revoke. Những mô tả bundle năm nguồn bên dưới là lịch sử và đã được bổ sung như trên.
 
 ## Transaction và quyền
 

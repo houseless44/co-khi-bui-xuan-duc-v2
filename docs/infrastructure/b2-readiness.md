@@ -1,5 +1,7 @@
 # Chuẩn bị tích hợp Supabase B2 — cập nhật 17/11/2026
 
+**Runtime update18/11:** [293 unit/40 E2E, route SQL integration và native migration/race](../evidence/b2-runtime-integration-2026-11-18.md). Adapter đã nối vào routes qua opt-in Supabase profile, bao gồm M2; cấu hình thực tế vẫn mock, chưa live. Các khoảng trống runtime trong bảng lịch sử bên dưới cần đọc cùng cập nhật này. Provisioning/binding/manifest approval vẫn BLOCKED.
+
 **Trạng thái mới nhất 18/11:** [B1 sau Resume](../evidence/b1-resume-2026-11-18.md) đã kết nối và kiểm kê metadata/quyền thành công. Các mô tả lỗi XX000 bên dưới là lịch sử, đã được thay thế. Role `contact_writer` không đủ provisioning; candidate vẫn BLOCKED, chưa có quyền B2 hoặc bằng chứng provider Auth/Storage.
 
 Cập nhật 18/11: phần kiểm kê bên dưới là lịch sử, đã được bổ sung bằng [operation/session/media evidence](../evidence/b2-operations-session-media-2026-11-17.md), [Auth orchestration](auth-runtime-local.md), [Storage policy template](storage-policy-contract.md) và [migration candidate có checksum](b2-manifest-candidate.md). Native runtime-role và non-superuser provisioning local đã có kết quả; fresh B1 lỗi XX000 trước metadata. Candidate còn BLOCKED, routes chưa nối live; không apply hoặc tự fallback.

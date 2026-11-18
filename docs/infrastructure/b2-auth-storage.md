@@ -1,5 +1,7 @@
 # B2 — Auth, phiên server và Storage
 
+**Runtime update18/11:** [Auth/Storage đã nối với route handlers](../evidence/b2-runtime-integration-2026-11-18.md); cấu hình mock mặc định được giữ nguyên, chưa kích hoạt Supabase hoặc provisioning. Reader hạ tầng riêng có re-auth sau restart/expiry; không dùng admin/service_role cho public proxy. Các câu “routes vẫn mock” bên dưới mô tả checkpoint trước wiring, không phủ nhận profile mới; live compatibility vẫn pending.
+
 **Bổ sung 18/11:** [B1 sau Resume](../evidence/b1-resume-2026-11-18.md) xác minh được metadata helper Auth/Storage và quyền role hiện tại; không thực thi helper hoặc API, không đọc tài khoản/bucket/object. Vì vậy provider behavior và runtime live vẫn là gate mở. Những mô tả chỉ đọc mã bên dưới thuộc đợt rà soát trước.
 
 Ngày rà soát: **16–17/11/2026**. Đây là hợp đồng đề xuất và kiểm kê mã nguồn, **không phải bằng chứng tích hợp live**. Chỉ đọc mã/tài liệu và tạo tài liệu local; không đọc giá trị môi trường, gọi Supabase, tạo tài khoản, bucket hoặc policy.

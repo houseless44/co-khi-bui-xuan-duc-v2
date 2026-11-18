@@ -1,5 +1,7 @@
 # Tiêu chí chưa xác minh và khả năng bàn giao — 16/11/2026
 
+**Cập nhật18/11:** [runtime/M2 integration](b2-runtime-integration-2026-11-18.md) bổ sung293unit/40E2E và native migration/race. B1 kết nối lại thành công. Chưa có B2 live, Auth/Storage provider, hosting hoặc AI thật; các gate live trong bảng dưới vẫn mở, không tự đổi nhãn thành nghiệm thu.
+
 Cập nhật17/11/2026: còn hai ngày tới mục tiêu19/11; tên file giữ ngày snapshot bằng chứng gốc. Không tự coi checkpoint trước là kết quả hồi quy cho thay đổi sau `a4e07c7`.
 
 Cập nhật18/11/2026: còn một ngày tới mục tiêu19/11, không có gia hạn. [Bằng chứng B2 local mới](b2-operations-session-media-2026-11-17.md) bổ sung SQL operation, durable Auth/media, native concurrency và migration/recovery; không tự thay trạng thái 75 tiêu chí hoặc xác nhận live. Fresh B1 thất bại ở kết nối; B2/B3/B4/B5 vẫn chưa cấp. Runtime/provider/target integration và diễn tập thực tế tiếp tục là gate còn thiếu.
