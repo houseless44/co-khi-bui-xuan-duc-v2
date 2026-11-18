@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { Illustration } from '@/components/illustration';
 import { ArticleCards, articleDate } from '@/components/article-cards';
 import { ContactBand } from '@/components/content-cards';
-import { getArticleStore, getStore } from '@/lib/store';
+import { articleData } from '@/lib/article-data';
+import { getPublicServices } from '@/lib/content';
 import { ARTICLE_TOPICS } from '@/lib/article-types';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ slug: string }> };
 // https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 // https://nextjs.org/docs/app/api-reference/functions/not-found
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = getArticleStore().getPublishedBySlug((await params).slug);
+  const article = await articleData.getPublishedBySlug((await params).slug);
   if (!article) notFound();
   return {
     title: article.seoTitle || article.title,
@@ -21,13 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticleDetail({ params }: Props) {
-  const store = getArticleStore();
-  const article = store.getPublishedBySlug((await params).slug);
+  const article = await articleData.getPublishedBySlug((await params).slug);
   if (!article) notFound();
-  const related = store.related(article.id);
-  const services = getStore()
-    .getPublic('service')
-    .filter((service) => article.relatedServiceIds.includes(service.id));
+  const related = await articleData.related(article.id);
+  const services = (await getPublicServices()).filter((service) =>
+    article.relatedServiceIds.includes(service.id),
+  );
   return (
     <>
       <article className="article-detail container">

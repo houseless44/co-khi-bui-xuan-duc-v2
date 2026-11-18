@@ -37,7 +37,7 @@ it('rejects nested transaction control but preserves dollar-quoted functions and
   expect(candidate.manifest.status).toBe('BLOCKED');
   expect(candidate.manifest.version).toBe('0001');
   expect(candidate.manifest.predecessor).toBeNull();
-  expect(candidate.manifest.sources).toHaveLength(5);
+  expect(candidate.manifest.sources).toHaveLength(6);
   const broken = {
     ...sources,
     [SOURCE_PATHS[2]]: sources[SOURCE_PATHS[2]].replace(/ROLLBACK;\s*$/, 'COMMIT; ROLLBACK;'),
@@ -66,7 +66,7 @@ it('refuses wrong target receipt and unknown existing V2 before installing roles
   await db.exec('DROP TABLE v2.unknown; DROP SCHEMA v2');
 });
 
-it('rolls back the entire composed five-source installation on a later fault', async () => {
+it('rolls back the entire composed six-source installation on a later fault', async () => {
   const broken = {
     ...sources,
     [SOURCE_PATHS[4]]: sources[SOURCE_PATHS[4]].replace(

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageIntro } from '@/components/page-intro';
 import { ArticleCards } from '@/components/article-cards';
 import { workshopScenes } from '@/lib/workshop-scenes';
-import { getArticleStore } from '@/lib/store';
+import { articleData } from '@/lib/article-data';
 import { ARTICLE_TOPICS, type ArticleQuery } from '@/lib/article-types';
 import { parseArticleQuery } from '@/lib/article-query';
 
@@ -40,7 +40,7 @@ export default async function News({
   } catch {
     invalid = true;
   }
-  const result = invalid ? null : getArticleStore().listPublished(query);
+  const result = invalid ? null : await articleData.listPublished(query);
   const pages = result ? Math.ceil(result.total / result.pageSize) : 0;
   return (
     <>

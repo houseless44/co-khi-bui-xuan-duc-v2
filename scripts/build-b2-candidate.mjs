@@ -10,6 +10,7 @@ export const SOURCE_PATHS = Object.freeze([
   'supabase/drafts/v2-content-operations.sql',
   'supabase/drafts/v2-session-operations.sql',
   'supabase/drafts/v2-media-operations.sql',
+  'supabase/drafts/v2-editorial-operations.sql',
 ]);
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 const literal = (text) => `'${text.replaceAll("'", "''")}'`;
@@ -122,7 +123,7 @@ export function buildCandidate(sources, bindings = {}) {
     Object.keys(sources).length !== SOURCE_PATHS.length ||
     SOURCE_PATHS.some((path) => typeof sources[path] !== 'string')
   )
-    throw new Error('Exact five SQL sources required');
+    throw new Error('Exact six SQL sources required');
   const bodies = SOURCE_PATHS.map((path) => body(sources[path]));
   const contract = {
     version: '0001',
@@ -171,8 +172,8 @@ SET LOCAL idle_in_transaction_session_timeout='10s';
     IF EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
       CROSS JOIN LATERAL aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a
       WHERE n.nspname='v2' AND NOT(a.grantee=p.proowner OR a.grantee='v2_operation_owner'::regrole
-        OR (a.grantee='v2_public_runtime'::regrole AND p.proname IN('read_public_content','submit_contact','media_is_public'))
-        OR (a.grantee='v2_admin_runtime'::regrole AND p.proname IN('create_content','save_content','admin_content','list_contents','publish_content','transition_content','contact_detail','list_contacts','update_contact_status','init_media','finalize_media'))
+        OR (a.grantee='v2_public_runtime'::regrole AND p.proname IN('read_public_content','submit_contact','media_is_public','read_articles','article_public_media'))
+        OR (a.grantee='v2_admin_runtime'::regrole AND p.proname IN('create_content','save_content','admin_content','list_contents','publish_content','transition_content','contact_detail','list_contacts','update_contact_status','init_media','finalize_media','create_article','mutate_article','admin_article','list_articles'))
         OR (a.grantee='v2_session_runtime'::regrole AND p.proname='require_admin'))) THEN
       RAISE EXCEPTION 'Unexpected V2 function default ACL'; END IF;`;
   const applySql =

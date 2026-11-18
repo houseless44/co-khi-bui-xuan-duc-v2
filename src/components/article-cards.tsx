@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Illustration } from '@/components/illustration';
 import { ARTICLE_TOPICS, type PublicArticle } from '@/lib/article-types';
-import { getArticleStore } from '@/lib/store';
+import { articleData } from '@/lib/article-data';
 import '@/app/news/articles.css';
 
 export function articleDate(value: string) {
@@ -58,8 +58,8 @@ export function ArticleCards({
   );
 }
 
-export function LatestArticles() {
-  const articles = getArticleStore().listPublished().items.slice(0, 3);
+export async function LatestArticles() {
+  const articles = (await articleData.listPublished()).items.slice(0, 3);
   return (
     <section
       className="section section-tint latest-articles"
