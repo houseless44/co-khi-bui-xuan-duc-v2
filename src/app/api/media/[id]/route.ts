@@ -4,12 +4,22 @@ import { getStore, getSessions, getArticleStore } from '@/lib/store';
 import { AppError } from '@/lib/errors';
 import { errorResponse } from '@/lib/http';
 import { publicMediaReference, readLocalImage } from '@/lib/media';
+import { runtimeMode } from '@/lib/runtime';
+import { getLiveMediaService } from '@/lib/media-runtime';
 
 export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   try {
     const id = (await context.params).id;
+    if (runtimeMode() === 'supabase') {
+      const token = (await cookies()).get(sessionCookie)?.value;
+      // GET preview verifies the durable session, without requiring mutation CSRF.
+      return await getLiveMediaService().read(id, token ? { token, csrfToken: '' } : undefined);
+    }
     const store = getStore();
-    if (!publicMediaReference(store, `/api/media/${id}`) && !getArticleStore().isPublicMedia(`/api/media/${id}`)) {
+    if (
+      !publicMediaReference(store, `/api/media/${id}`) &&
+      !getArticleStore().isPublicMedia(`/api/media/${id}`)
+    ) {
       const token = (await cookies()).get(sessionCookie)?.value;
       if (!getSessions().verify(token)) throw new AppError('NOT_FOUND', 404, 'Không tìm thấy ảnh.');
     }

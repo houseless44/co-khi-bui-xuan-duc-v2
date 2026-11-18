@@ -1,4 +1,4 @@
--- BLOCKED, separate Storage template, NOT part of the five-source migration candidate.
+-- BLOCKED, separate Storage template, NOT part of the six-source migration candidate.
 -- Local disposable simulation only. B2 not granted; never apply to configured target.
 -- Requires the isolated schema, authority and media drafts; actual Storage helper,
 -- object owner column, role grants and ALL existing permissive policies require target gates.
@@ -43,7 +43,7 @@ RETURNS boolean LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path=pg_catalo
       OR (NOT p_insert AND m.state='ready'
         AND EXISTS(SELECT 1 FROM v2.storage_reader_binding r
           WHERE r.singleton=1 AND r.enabled AND r.provider_subject=auth.uid())
-        AND v2.media_is_public(m.id))
+        AND (v2.media_is_public(m.id) OR v2.article_public_media(m.id)))
     )
   )
 $fn$;

@@ -30,7 +30,9 @@ beforeAll(async () => {
   for (const path of [
     'v2-isolated-schema.sql',
     'v2-authority-contract.sql',
+    'v2-content-operations.sql',
     'v2-media-operations.sql',
+    'v2-editorial-operations.sql',
   ]) {
     await db.exec(
       (await readFile(`supabase/drafts/${path}`, 'utf8')).replace(/ROLLBACK;\s*$/, 'COMMIT;'),
@@ -154,4 +156,56 @@ it('enables a provisioned reader only for ready current publication and rechecks
     await actor(reader);
     expect(await visible()).toEqual([]);
   }
+});
+
+it('includes published article media without exposing hidden or trashed article references', async () => {
+  await db.exec('RESET ROLE');
+  await db.query("INSERT INTO v2.article_items(id,draft) VALUES($1,'{}'::jsonb)", [asset]);
+  await db.query(
+    'INSERT INTO v2.article_revisions(article_id,revision,document) VALUES($1,1,$2::jsonb)',
+    [asset, JSON.stringify({ image: `/api/media/${asset}` })],
+  );
+  await db.query(
+    "UPDATE v2.article_items SET visibility='published',last_revision=1,current_revision=1 WHERE id=$1",
+    [asset],
+  );
+  await actor(reader);
+  expect(await visible()).toEqual([{ name: key }]);
+  for (const change of [
+    "visibility='hidden'",
+    "visibility='published',deleted_at=clock_timestamp()",
+  ]) {
+    await db.exec(`RESET ROLE; UPDATE v2.article_items SET ${change}`);
+    await actor(reader);
+    expect(await visible()).toEqual([]);
+  }
+});
+
+it('removes only V2 policies before core containment so V1 policies do not call revoked helpers', async () => {
+  await db.exec(`RESET ROLE;
+    CREATE TABLE v2.migration_ledger(checksum text);
+    INSERT INTO v2.migration_ledger VALUES('fixture-contract');
+    CREATE POLICY v1_fixture_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='v1-fixture');
+    INSERT INTO storage.objects VALUES('v1-fixture','kept','fixture-owner');`);
+  const recovery = await readFile('supabase/drafts/v2-storage-containment.sql', 'utf8');
+  await expect(db.exec(recovery)).rejects.toThrow(/receipt/);
+  await db.exec('ROLLBACK');
+  await db.query(
+    "SELECT set_config('v2.verified_project_fingerprint','bcfd609e681801d3',false),set_config('v2.runtime_quiesced','on',false),set_config('v2.approved_contract_sha256','fixture-contract',false)",
+  );
+  await db.exec(recovery);
+  await db.exec(recovery);
+  await db.exec(
+    'REVOKE EXECUTE ON FUNCTION v2.storage_object_allowed(text,text,text,boolean) FROM authenticated',
+  );
+  await actor(reader);
+  expect(await visible()).toEqual([{ name: 'kept' }]);
+  await db.exec('RESET ROLE');
+  expect(
+    (
+      await db.query(
+        "SELECT polname FROM pg_policy WHERE polrelid='storage.objects'::regclass ORDER BY polname",
+      )
+    ).rows,
+  ).toEqual([{ polname: 'v1_fixture_read' }]);
 });
