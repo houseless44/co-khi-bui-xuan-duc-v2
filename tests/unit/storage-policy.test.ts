@@ -181,6 +181,27 @@ it('includes published article media without exposing hidden or trashed article 
   }
 });
 
+it('allows only the NOLOGIN schema owner to provision reader bindings under forced RLS', async () => {
+  await db.exec('RESET ROLE; SET ROLE v2_schema_owner');
+  try {
+    const result = await db.query<{ enabled: boolean }>(
+      'UPDATE v2.storage_reader_binding SET enabled=false WHERE provider_subject=$1 RETURNING enabled',
+      [reader],
+    );
+    expect(result.rows).toEqual([{ enabled: false }]);
+    await db.query('UPDATE v2.storage_reader_binding SET enabled=true WHERE provider_subject=$1', [reader]);
+  } finally {
+    await db.exec('RESET ROLE');
+  }
+  for (const role of ['anon', 'authenticated', 'service_role', 'v2_public_runtime', 'v2_admin_runtime', 'v2_session_runtime']) {
+    await db.exec(`SET ROLE ${role}`);
+    await expect(db.query('UPDATE v2.storage_reader_binding SET enabled=false')).rejects.toThrow();
+    await db.exec('RESET ROLE');
+  }
+  expect((await db.query("SELECT rolcanlogin FROM pg_roles WHERE rolname='v2_schema_owner'")).rows)
+    .toEqual([{ rolcanlogin: false }]);
+});
+
 it('removes only V2 policies before core containment so V1 policies do not call revoked helpers', async () => {
   await db.exec(`RESET ROLE;
     CREATE TABLE v2.migration_ledger(checksum text);

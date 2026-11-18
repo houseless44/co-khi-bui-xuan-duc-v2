@@ -35,7 +35,7 @@
   "status": "BLOCKED",
   "blockers": [
     "B1 catalog inventory completed after Resume; provider behavior and provisioning authority remain unverified",
-    "B2 not granted; provisioning role/target capabilities require Owner binding and fresh evidence",
+    "Owner conditionally authorized B2; final artifact/target approval and fresh provisioning evidence remain required",
     "Designated-admin Auth account, encryption/HMAC keys and private Storage/reader bindings pending",
     "Runtime quiescence/drain and V1 metadata invariants require verified operator receipts"
   ],
@@ -45,7 +45,7 @@
   },
   "storageArtifacts": [
     {
-      "sha256": "950bcb321fbcb356bf44af424deed65410aaf8a852c989c35b13c6661c67b991",
+      "sha256": "77c2cccfb568f2fc32fa2e14524691a998027fd225bbcd0f24e471274a919435",
       "path": "supabase/drafts/v2-storage-policy-template.sql"
     },
     {

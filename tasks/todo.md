@@ -1,6 +1,6 @@
 ﻿# Task checklist
 
-Ownerapproved30tasks; A+B1 granted, B2–B5 withheld. Documentation done != productacceptance. Main updates coding only after actual verification. See plan.md and docs/acceptance-matrix.md.
+Ownerapproved30tasks. Current authority: A+B1 granted; Owner conditionally authorized direct B2 on `dacs2-contact-test` on18/11/2026, including M2 persistence. [Authority and pre-write gates](../docs/infrastructure/b2-owner-authorization-2026-11-18.md) supersede historical NOTAUTHORIZED statements below. Final artifact/target approval is required before first live write. B3/B4/B5 remain withheld. Documentation done != productacceptance. Main updates coding only after actual verification. See plan.md and docs/acceptance-matrix.md.
 
 - [x] T01 Persist intent/map/AGENTS/plan/checklist.
 - [x] T02 Persist DS/Auth/CMS/Contact specs and architecture.

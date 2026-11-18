@@ -23,6 +23,10 @@ REVOKE ALL ON v2.storage_reader_binding FROM PUBLIC,anon,authenticated,service_r
 GRANT SELECT ON v2.storage_reader_binding TO v2_operation_owner;
 CREATE POLICY storage_reader_operation_read ON v2.storage_reader_binding
   FOR SELECT TO v2_operation_owner USING(true);
+-- Bootstrap/recovery authority only. Runtime roles must never inherit schema ownership.
+-- FORCE RLS applies to the NOLOGIN owner too; this policy permits scoped provisioning.
+CREATE POLICY storage_reader_provisioning_owner ON v2.storage_reader_binding
+  FOR ALL TO v2_schema_owner USING(true) WITH CHECK(true);
 GRANT SELECT(provider,provider_subject) ON v2.designated_admin TO v2_operation_owner;
 -- Target must verify these pre-existing helpers' ownership, implementation and grants.
 GRANT USAGE ON SCHEMA auth TO v2_operation_owner;
