@@ -1,0 +1,879 @@
+{
+  "recordedAt": "2026-11-19T01:03:12.157Z",
+  "status": "COMPLETE_LOOPBACK_B2",
+  "manifest": {
+    "path": "docs/infrastructure/b2-review-manifest-2026-11-18.json",
+    "sha256": "ecdd61e4d09c78796eb831152f85460e3918ec1d1b9ad94f635de80490798f16"
+  },
+  "target": {
+    "projectName": "dacs2-contact-test",
+    "fingerprint": "bcfd609e681801d3",
+    "transport": "verified Session pooler TCP5432"
+  },
+  "codeCommit": "18aa232",
+  "defaultRuntime": "supabase",
+  "sources": {
+    "pooler": {
+      "path": ".artifacts/b2-pooler-readiness-result.json",
+      "sha256": "b8a76fa22a7bffbb5c91080c1ca5da9217ca71f4d5af7b9b0bc40affe51e423f"
+    },
+    "runtimePermissions": {
+      "path": ".artifacts/b2-runtime-security-result.json",
+      "sha256": "45ed11ef6b62bd6ec4a4c670ca2cb4b4d1ae2a1fce7ba80e3b5977d90acd9089"
+    },
+    "providerAuthStorage": {
+      "path": ".artifacts/b2-provider-live-check-result.json",
+      "sha256": "cdfafa9327aeb027714157ada22a79e71083234ec7a70fb26ed5d7f1a6a9f0f7"
+    },
+    "httpConcurrency": {
+      "path": ".artifacts/b2-http-race-result.json",
+      "sha256": "76142ddecc82fdf62342c63bfe885e0109e411593a991d90413ec7d1b9a3db9e"
+    },
+    "nativeConcurrency": {
+      "path": ".artifacts/b2-native-live-race-result.json",
+      "sha256": "7d774552334f392b7ac6f618f9d980ec48c8915c6a00e09f7b8ff233dc224018"
+    },
+    "lifecycle": {
+      "path": ".artifacts/b2-live-lifecycle-result.json",
+      "sha256": "188444adc19343db5095f025d47f8a98dee341c2bc8377c1b77c28f94a09eb28"
+    },
+    "fixtureVerification": {
+      "path": ".artifacts/b2-verify-fixtures-result.json",
+      "sha256": "5889f168c8b9d30dbca4ca440933f9fed2bd56504355072b1f491c2fa97e5925"
+    },
+    "browser": {
+      "path": ".artifacts/b2-live-browser-result.json",
+      "sha256": "f2287905bb49dbbe700294e8978e5b741445bb9970c51a101ed276545130b40f"
+    },
+    "v1Catalogs": {
+      "path": ".artifacts/b2-v1-compare-result.json",
+      "sha256": "8e37c47904c5f5b3e8f99000b9f516be943c930fb08bbbbcd3fd3bee096fcafd"
+    },
+    "fixtureJournal": {
+      "path": ".artifacts/b2-fixture-journal.json",
+      "sha256": "a1c605d532cec8c0b75e8e4fbb7c7cf26148f38b5b714bee96d707872d2bff2e"
+    },
+    "canaryAttempts": {
+      "path": ".artifacts/b2-live-behavior-result.json",
+      "sha256": "241321d610dadb26760d9a5eadfa1b067eb24bacf3ba5590dbe30f1ba87a51be"
+    }
+  },
+  "results": {
+    "pooler": {
+      "executedAt": "2026-11-19T00:46:20.843Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "ownerSuppliedHost": "aws-0-ap-northeast-1.pooler.supabase.com",
+      "port": 5432,
+      "writesPerformed": false,
+      "checks": [
+        {
+          "role": "postgres",
+          "pass": true,
+          "tlsVerified": true,
+          "identityVerified": true
+        },
+        {
+          "role": "v2_public_runtime",
+          "pass": true,
+          "tlsVerified": true,
+          "identityVerified": true
+        },
+        {
+          "role": "v2_admin_runtime",
+          "pass": true,
+          "tlsVerified": true,
+          "identityVerified": true
+        },
+        {
+          "role": "v2_session_runtime",
+          "pass": true,
+          "tlsVerified": true,
+          "identityVerified": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "runtimePermissions": {
+      "executedAt": "2026-11-19T00:50:04.252Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "checks": [
+        {
+          "name": "runtime-authority",
+          "role": "v2_public_runtime",
+          "pass": true
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_public_runtime",
+          "table": "contact_requests",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_public_runtime",
+          "table": "server_sessions",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_public_runtime",
+          "table": "content_items",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_public_runtime",
+          "table": "media_assets",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_public_runtime",
+          "table": "article_items",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "runtime-authority",
+          "role": "v2_admin_runtime",
+          "pass": true
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_admin_runtime",
+          "table": "contact_requests",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_admin_runtime",
+          "table": "server_sessions",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_admin_runtime",
+          "table": "content_items",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_admin_runtime",
+          "table": "media_assets",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_admin_runtime",
+          "table": "article_items",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "runtime-authority",
+          "role": "v2_session_runtime",
+          "pass": true
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_session_runtime",
+          "table": "contact_requests",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "session-broker-exact-boundary",
+          "role": "v2_session_runtime",
+          "pass": true
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_session_runtime",
+          "table": "content_items",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_session_runtime",
+          "table": "media_assets",
+          "pass": true,
+          "sqlstate": "42501"
+        },
+        {
+          "name": "direct-table-read-denied",
+          "role": "v2_session_runtime",
+          "table": "article_items",
+          "pass": true,
+          "sqlstate": "42501"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "providerAuthStorage": {
+      "executedAt": "2026-11-18T14:43:33.837Z",
+      "checks": [
+        {
+          "name": "real-provider-password-login",
+          "pass": true
+        },
+        {
+          "name": "real-provider-refresh",
+          "pass": true
+        },
+        {
+          "name": "refreshed-provider-user",
+          "pass": true
+        },
+        {
+          "name": "real-provider-local-logout",
+          "pass": true
+        },
+        {
+          "name": "reader-cannot-list",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "reader-cannot-sign",
+          "pass": true,
+          "status": 400
+        }
+      ],
+      "outcome": "passed"
+    },
+    "httpConcurrency": {
+      "executedAt": "2026-11-19T00:52:42.416Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "results": [
+        {
+          "status": 200
+        },
+        {
+          "status": 409,
+          "code": "VERSION_CONFLICT"
+        }
+      ],
+      "outcome": "passed"
+    },
+    "nativeConcurrency": {
+      "executedAt": "2026-11-18T14:38:11.825Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "role": "v2_admin_runtime",
+      "syntheticContentId": "69714e96-3070-4d91-99bf-7e0ff0f4b7ed",
+      "results": [
+        "committed",
+        "40001"
+      ],
+      "outcome": "passed"
+    },
+    "lifecycle": {
+      "executedAt": "2026-11-19T00:54:22.903Z",
+      "checks": [
+        {
+          "name": "working-draft-keeps-old-publication",
+          "pass": true
+        },
+        {
+          "name": "publication-advances-revision",
+          "pass": true
+        },
+        {
+          "name": "stale-service-revision-rejected",
+          "pass": true
+        },
+        {
+          "name": "historic-contact-snapshot-retained",
+          "pass": true
+        },
+        {
+          "name": "new-contact-snapshot-current",
+          "pass": true
+        },
+        {
+          "name": "idempotent-original-contact-count",
+          "pass": true
+        },
+        {
+          "name": "service-hidden-distinct-from-trash",
+          "pass": true
+        },
+        {
+          "name": "service-soft-trash",
+          "pass": true
+        },
+        {
+          "name": "service-restore-draft",
+          "pass": true
+        },
+        {
+          "name": "project-hidden-distinct-from-trash",
+          "pass": true
+        },
+        {
+          "name": "project-soft-trash",
+          "pass": true
+        },
+        {
+          "name": "project-restore-draft",
+          "pass": true
+        },
+        {
+          "name": "article-hidden-distinct-from-trash",
+          "pass": true
+        },
+        {
+          "name": "article-soft-trash",
+          "pass": true
+        },
+        {
+          "name": "article-restore-draft",
+          "pass": true
+        },
+        {
+          "name": "synthetic-contact-status-cancelled",
+          "pass": true
+        },
+        {
+          "name": "synthetic-contact-status-cancelled",
+          "pass": true
+        },
+        {
+          "name": "media-without-live-publication-denied",
+          "pass": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "fixtureVerification": {
+      "executedAt": "2026-11-19T00:57:18.686Z",
+      "checks": [
+        {
+          "name": "fixture-journal-complete",
+          "pass": true
+        },
+        {
+          "name": "service-1-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "service-1-published",
+          "pass": true
+        },
+        {
+          "name": "service-2-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "service-2-published",
+          "pass": true
+        },
+        {
+          "name": "service-3-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "service-3-published",
+          "pass": true
+        },
+        {
+          "name": "service-4-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "service-4-published",
+          "pass": true
+        },
+        {
+          "name": "service-5-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "service-5-published",
+          "pass": true
+        },
+        {
+          "name": "service-public-projection-count",
+          "pass": true
+        },
+        {
+          "name": "project-1-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "project-1-published",
+          "pass": true
+        },
+        {
+          "name": "project-2-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "project-2-published",
+          "pass": true
+        },
+        {
+          "name": "project-3-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "project-3-published",
+          "pass": true
+        },
+        {
+          "name": "project-public-projection-count",
+          "pass": true
+        },
+        {
+          "name": "article-1-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-1-published",
+          "pass": true
+        },
+        {
+          "name": "article-2-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-2-published",
+          "pass": true
+        },
+        {
+          "name": "article-3-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-3-published",
+          "pass": true
+        },
+        {
+          "name": "article-4-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-4-published",
+          "pass": true
+        },
+        {
+          "name": "article-5-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-5-published",
+          "pass": true
+        },
+        {
+          "name": "article-6-exact-draft-mapped",
+          "pass": true
+        },
+        {
+          "name": "article-6-published",
+          "pass": true
+        },
+        {
+          "name": "article-public-projection-count",
+          "pass": true
+        },
+        {
+          "name": "article-public-projection-excludes-internal-evidence",
+          "pass": true
+        }
+      ],
+      "expected": {
+        "services": 5,
+        "projects": 3,
+        "articles": 6
+      },
+      "outcome": "passed"
+    },
+    "browser": {
+      "executedAt": "2026-11-19T01:01:28.483Z",
+      "checks": [
+        {
+          "name": "live-service-rendered",
+          "pass": true
+        },
+        {
+          "name": "live-storage-image-loaded",
+          "pass": true
+        },
+        {
+          "name": "live-admin-ui-login",
+          "pass": true
+        },
+        {
+          "name": "opaque-cookie-http-only",
+          "pass": true
+        },
+        {
+          "name": "live-browser-session",
+          "pass": true
+        },
+        {
+          "name": "live-admin-ui-logout",
+          "pass": true
+        },
+        {
+          "name": "logged-out-private-api-denied",
+          "pass": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "v1Catalogs": {
+      "executedAt": "2026-11-19T00:50:58.763Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "customerRowsRead": false,
+      "checks": [
+        {
+          "name": "relations",
+          "rows": 3,
+          "sha256": "8e06a45fbb52540259342d821245e073223055410f09d4ee9e1be1c6e325cab1",
+          "pass": true
+        },
+        {
+          "name": "columns",
+          "rows": 36,
+          "sha256": "86423cefddfa9156b11e515c802f35b72badd8fca862a62e8f53657a9b88939f",
+          "pass": true
+        },
+        {
+          "name": "constraints",
+          "rows": 6,
+          "sha256": "6c774dadf6ff99de0f96d436388dfa3626ef2aa5a407a6f5b449d9727a9eca74",
+          "pass": true
+        },
+        {
+          "name": "indexes",
+          "rows": 1,
+          "sha256": "f15cb3ddeac9d66cc178cd728991f5b2463f353a2f35b8901a447ee07969276c",
+          "pass": true
+        },
+        {
+          "name": "policies",
+          "rows": 1,
+          "sha256": "c36aef66e8283c260f1958717c58e4b565b8c4b121f75d0faac267585b2810f1",
+          "pass": true
+        },
+        {
+          "name": "functions",
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pass": true
+        },
+        {
+          "name": "providerHelpers",
+          "rows": 3,
+          "sha256": "5eb96ea0f888df77b0d0323deabb842b9caa36c953309f7123478d37924e18fb",
+          "pass": true
+        },
+        {
+          "name": "eventTriggers",
+          "rows": 6,
+          "sha256": "fa74f5e4138fce668896368bf861724c069359874ea0573dba7863988eb03635",
+          "pass": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "fixtureJournal": {
+      "images": {
+        "/images/service-aluminium.jpg": "/api/media/cd6f251a-5ee0-4e90-bd6d-169c5807622b",
+        "/images/service-steel.jpg": "/api/media/35d124a4-f23e-4a49-aae9-1dc168f8f590",
+        "/images/service-roof.jpg": "/api/media/666c11a1-9925-4eeb-9cc1-ac503d61352c",
+        "/images/service-ceiling.jpg": "/api/media/30634fe1-34f2-49ba-bf42-ba71e0b280f3",
+        "/images/service-gate.jpg": "/api/media/3131091e-a871-4e98-b9dd-9d3b2dc5066a",
+        "/images/project-roof.jpg": "/api/media/35b6726b-78fd-45d6-8c5e-5bd2216ff89e",
+        "/images/project-gate.jpg": "/api/media/96e62c92-fee7-47e4-ac27-c230986cc62c",
+        "/images/project-metal.jpg": "/api/media/06acf072-7e9a-43b1-b4c5-bb422b8a44a5",
+        "/images/workshop.jpg": "/api/media/afacf448-d853-4dd7-8a6a-75e32e02d821"
+      },
+      "content": {
+        "service-1": {
+          "id": "b431957f-6eb2-4d46-8483-574c1703bcd2",
+          "published": true
+        },
+        "service-2": {
+          "id": "9ed28d8a-ed91-4622-86fe-40c12708c4c1",
+          "published": true
+        },
+        "service-3": {
+          "id": "8dad9cae-ec21-4025-836c-01eb9482fcb0",
+          "published": true
+        },
+        "service-4": {
+          "id": "296b67cf-ac8b-4785-b944-2d5cc7b7c253",
+          "published": true
+        },
+        "service-5": {
+          "id": "845d70bf-acb6-4f99-8622-88bd3dc93217",
+          "published": true
+        },
+        "project-1": {
+          "id": "253fd8ba-f917-4b11-9d98-c2d8eeb0940f",
+          "published": true
+        },
+        "project-2": {
+          "id": "842e6c0c-9cdc-4f3b-bbe2-532562cc3c12",
+          "published": true
+        },
+        "project-3": {
+          "id": "8d6e4c1a-04e6-4583-aa30-96892c1b8055",
+          "published": true
+        }
+      },
+      "articles": {
+        "article-1": {
+          "id": "a96eea63-e340-4a88-b582-a8b1e28ddc06",
+          "published": true
+        },
+        "article-2": {
+          "id": "7f41ba68-b56f-4522-8e44-170d3f4297bf",
+          "published": true
+        },
+        "article-3": {
+          "id": "62b5f3cb-8fd4-4f01-b280-1b95337247ae",
+          "published": true
+        },
+        "article-4": {
+          "id": "957af6c1-fdeb-43d6-91b6-a85ffdaa6e92",
+          "published": true
+        },
+        "article-5": {
+          "id": "298fb78f-57c7-471e-a999-406da518e102",
+          "published": true
+        },
+        "article-6": {
+          "id": "0afae165-4dae-4dc5-bfca-225ecfa56b53",
+          "published": true
+        }
+      },
+      "pending": null,
+      "outcome": "passed",
+      "reconciliation": [
+        {
+          "operation": "article-create",
+          "fixture": "article-4",
+          "slug": "cong-hang-rao-hop-khong-gian",
+          "matched": 0,
+          "verifiedAt": "2026-11-19T00:49:05.421Z"
+        }
+      ]
+    },
+    "canaryAttempts": {
+      "run": "61b4afa4-c4f4-44bc-a7d1-4121c5320182",
+      "outcome": "passed",
+      "checks": [
+        {
+          "name": "supabase-login",
+          "pass": true
+        },
+        {
+          "name": "service-created-as-draft",
+          "pass": true
+        },
+        {
+          "name": "existing-synthetic-media-recovered-through-runtime",
+          "pass": true
+        },
+        {
+          "name": "service-published",
+          "pass": true
+        },
+        {
+          "name": "project-created-as-draft",
+          "pass": true
+        },
+        {
+          "name": "project-published",
+          "pass": true
+        },
+        {
+          "name": "published-media-via-dedicated-reader",
+          "pass": false
+        },
+        {
+          "name": "service-published",
+          "pass": true
+        },
+        {
+          "name": "project-published",
+          "pass": true
+        },
+        {
+          "name": "published-media-via-dedicated-reader",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "m2-article-published",
+          "pass": true
+        },
+        {
+          "name": "concurrent-identical-contact-accepted",
+          "pass": true,
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        {
+          "name": "concurrent-contact-single-id",
+          "pass": true
+        },
+        {
+          "name": "idempotency-payload-conflict",
+          "pass": true
+        },
+        {
+          "name": "concurrent-cms-version-conflict",
+          "pass": false,
+          "statuses": [
+            503,
+            200
+          ]
+        },
+        {
+          "name": "native-live-cms-version-conflict",
+          "pass": true,
+          "results": [
+            "committed",
+            "40001"
+          ]
+        },
+        {
+          "name": "session-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "published-content-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "contact-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "concurrent-cms-version-conflict",
+          "pass": false,
+          "statuses": [
+            503,
+            200
+          ]
+        },
+        {
+          "name": "concurrent-cms-version-conflict",
+          "pass": true,
+          "statuses": [
+            200,
+            409
+          ]
+        },
+        {
+          "name": "service-published",
+          "pass": true
+        },
+        {
+          "name": "project-published",
+          "pass": true
+        },
+        {
+          "name": "m2-article-published",
+          "pass": true
+        },
+        {
+          "name": "session-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "published-content-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "contact-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "session-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "published-content-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "contact-survives-server-restart",
+          "pass": true
+        }
+      ],
+      "ids": {
+        "service": "2d592898-444c-487c-bd76-9b424b2d0a8e",
+        "project": "69714e96-3070-4d91-99bf-7e0ff0f4b7ed",
+        "article": "330822c0-c8a6-4985-b911-f1bf6715ea15"
+      },
+      "contactId": "a3c0e95c-110f-4c2e-be21-b8e17bb606cf"
+    }
+  },
+  "limitations": [
+    "B2 completion is for the local loopback website and Supabase persistence; B3 hosting, B4 paid OpenAI and B5 cleanup remain outside scope.",
+    "V1 evidence compares catalog metadata only, not customer row contents. No V1 mutation/reset/delete was executed.",
+    "Historical transport/Auth failures and failed verifier attempts are retained in the checkpoint/progress history. Timeouts and security validation were not relaxed.",
+    "Restart proof concerns application-server restarts. Provider disaster recovery/failover was not exercised."
+  ],
+  "localVerification": {
+    "unit": {
+      "passed": 326,
+      "failed": 0,
+      "skipped": 0,
+      "source": ".artifacts/b2-final-unit.json",
+      "sha256": "948faa96d1656bb0d3cc41fca5fc0524f80adef6883f1aee438379f1913e4b93"
+    },
+    "focusedReceiptAndMedia": {
+      "passed": 17,
+      "total": 17
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "browserShards": [
+      {
+        "path": ".artifacts/e2e-isolated-1795048839687-6c9f7d8b/shard-1.json",
+        "sha256": "5c0a5afa4bc5e91bb0621516fb48bf6528eeffaabefd6172d665a97682760c62",
+        "startTime": "2026-11-19T00:42:19.190Z",
+        "duration": 221172.50999999998,
+        "expected": 23,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "path": ".artifacts/e2e-isolated-1795048839687-6c9f7d8b/shard-2.json",
+        "sha256": "05a306d03391dade2561bbc3dc8803f208451b3ca271e29f0f817b0c5b15088d",
+        "startTime": "2026-11-19T00:46:15.019Z",
+        "duration": 85875.896,
+        "expected": 17,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    ]
+  },
+  "activation": {
+    "mode": "supabase",
+    "dedicatedDatabaseRoles": 3,
+    "provisioningCredentialCopied": false,
+    "diagnosticImportDisabled": true,
+    "defaultProfileRestartVerified": true,
+    "sessionAuthenticatedAndModeChecked": true
+  }
+}

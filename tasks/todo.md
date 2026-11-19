@@ -110,3 +110,20 @@ Chi tiết [evidence](../docs/evidence/b2-operations-session-media-2026-11-17.md
 - [x] Review, sửa ACL guard/timestamp/media preview; Storage recovery gỡ đúng policy V2 trước core, giữ V1 fixture.
 - [x] Full293unit,40E2E/build cô lập,lint/typecheck; native candidate gồm hai race bài viết qua connection LOGIN riêng đạt. [Bằng chứng](../docs/evidence/b2-runtime-integration-2026-11-18.md).
 - [ ] Binding authority provisioning/reader và manifest B2 cuối; chỉ sau approval mới live canary/Auth/Storage/V1 regression. Không apply candidate placeholder.
+
+## B2 live sau duyệt manifest — 18/11/2026
+
+Các ghi chú chưa cấp quyền/placeholder phía trên là lịch sử. Owner đã duyệt manifest `ecdd61e4d09c78796eb831152f85460e3918ec1d1b9ad94f635de80490798f16` cho `dacs2-contact-test`. [Tiến độ và bằng chứng live](../docs/evidence/b2-live-progress-2026-11-18.md).
+
+- [x] Core/Storage ledger, admin/reader binding và private bucket đúng manifest.
+- [x] Ba runtime LOGIN tối thiểu, kết nối TLS riêng; website opt-in chạy Supabase trên loopback.
+- [x] Canary ghi/publish service, project, M2; contact idempotency đồng thời; race native hai connection.
+- [x] Role boundary, Auth password/refresh/local logout, reader GET và hạn chế list/sign; đối chiếu tám nhóm catalog V1.
+- [x] Session/nội dung/liên hệ bền qua restart server riêng; recovery object upload dở qua verifier/finalizer thực.
+- [x] Sửa receipt provenance giữa các instance module route; RED/GREEN tập trung17/17, full326/326, typecheck/lint đạt.
+- [x] Hoàn tất import5dịch vụ/3công trình/6bài, UUID/media mapping và33kiểm tra readback; browser live7/7, hồi quy40/40, build, review/evidence cuối đạt.
+- [x] Chọn runtime mặc định Supabase sau các gate; restart từ .env.local xác minh authenticated=true/mode=supabase và dữ liệu còn bền. B2 hoàn tất trong phạm vi loopback; B3/B4/B5 vẫn ngoài phạm vi.
+
+19/11 checkpoint: đã import/publish5dịch vụ+3công trình+3bài; pending create bài4 phải đối soát slug trước replay. Network hiện không có route IPv6 tới database direct (`ENETUNREACH`), project vẫn ACTIVE_HEALTHY; chờ hostname Session pooler5432 đúng project. Profile mặc định vẫn mock. [Evidence và giới hạn hiện tại](../docs/evidence/b2-live-progress-2026-11-18.md#follow-up-checkpoint--19112026).
+
+19/11 kết quả cuối: checkpoint trên đã được xử lý bằng hostname Session pooler Owner cung cấp, TLS/target/runtimerole kiểm chứng đủ. Bài pending được xác nhận chưa tồn tại trước replay; đủ6bài đã publish. [B2 live completion và handoff](../docs/evidence/b2-live-completion-2026-11-19.md), [receipt cuối](../docs/infrastructure/b2-live-final-2026-11-19.json). Default Supabase đã kiểm thử sau restart; canary CMS vềDraft, liên hệ synthetic cancelled và giữ dữ liệu bằng chứng. Không đổi nguyên75tiêu chí hay tự đóng các phần B3/B4/B5.

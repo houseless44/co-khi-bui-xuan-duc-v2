@@ -1,0 +1,466 @@
+{
+  "recordedAt": "2026-11-19T00:44:27.213Z",
+  "manifestSha256": "ecdd61e4d09c78796eb831152f85460e3918ec1d1b9ad94f635de80490798f16",
+  "targetFingerprint": "bcfd609e681801d3",
+  "status": "INCOMPLETE_NETWORK_BLOCKED",
+  "defaultRuntime": "mock",
+  "sources": {
+    "httpSmoke": {
+      "path": ".artifacts/b2-http-canary-result.json",
+      "sha256": "9938884796847aa617298c83875ad6c5dc48d9b9fa959f31f12ce424f3d8469f"
+    },
+    "canaryAttempts": {
+      "path": ".artifacts/b2-live-behavior-result.json",
+      "sha256": "59db0fb89bae5c48de2971eac238198bfd688aa01fb1f44ecdb4e2d7649ec2c1"
+    },
+    "nativeRace": {
+      "path": ".artifacts/b2-native-live-race-result.json",
+      "sha256": "7d774552334f392b7ac6f618f9d980ec48c8915c6a00e09f7b8ff233dc224018"
+    },
+    "providerAuthStorage": {
+      "path": ".artifacts/b2-provider-live-check-result.json",
+      "sha256": "cdfafa9327aeb027714157ada22a79e71083234ec7a70fb26ed5d7f1a6a9f0f7"
+    },
+    "v1CatalogComparison": {
+      "path": ".artifacts/b2-v1-compare-result.json",
+      "sha256": "86707eda1d6824d3c273ad42fbb466e845abae4e1a91fa3bd0da575a47f313cf"
+    },
+    "currentRuntimeProbe": {
+      "path": ".artifacts/b2-runtime-security-result.json",
+      "sha256": "f4656b5f553327958fc5eeb7a4e279ea8b758a562584db06903f8cf404588bf2"
+    },
+    "fixtureJournal": {
+      "path": ".artifacts/b2-fixture-journal.json",
+      "sha256": "ca90355bdaa7269b26c206d68104c8d0d2bd5e106bed552891518432256e453b"
+    },
+    "liveBrowser": {
+      "path": ".artifacts/b2-live-browser-result.json",
+      "sha256": "20d3c1f396c05955dbbb3180e69427d2c0577931ce59b0cbae91bcad806cdcc7"
+    },
+    "networkDiagnosis": {
+      "path": ".artifacts/b2-network-diagnose-result.json",
+      "sha256": "9c667072c3cee7386a086fe863000d8a2facd91d0dc2d1d8e23e5d270f57bad8"
+    }
+  },
+  "results": {
+    "httpSmoke": {
+      "executedAt": "2026-11-18T14:19:37.723Z",
+      "checks": [
+        {
+          "name": "anonymous-admin-denied",
+          "status": 401,
+          "pass": true
+        },
+        {
+          "name": "live-admin-login",
+          "status": 200,
+          "mode": "supabase",
+          "opaqueCookie": true,
+          "pass": true
+        },
+        {
+          "name": "/api/admin/session",
+          "status": 200,
+          "pass": true
+        },
+        {
+          "name": "/api/admin/content?kind=service",
+          "status": 200,
+          "pass": true
+        },
+        {
+          "name": "/api/admin/articles",
+          "status": 200,
+          "pass": true
+        },
+        {
+          "name": "/api/public/services",
+          "status": 200,
+          "pass": true
+        },
+        {
+          "name": "/api/public/articles",
+          "status": 200,
+          "pass": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "canaryAttempts": {
+      "run": "61b4afa4-c4f4-44bc-a7d1-4121c5320182",
+      "outcome": "failed",
+      "checks": [
+        {
+          "name": "supabase-login",
+          "pass": true
+        },
+        {
+          "name": "service-created-as-draft",
+          "pass": true
+        },
+        {
+          "name": "existing-synthetic-media-recovered-through-runtime",
+          "pass": true
+        },
+        {
+          "name": "service-published",
+          "pass": true
+        },
+        {
+          "name": "project-created-as-draft",
+          "pass": true
+        },
+        {
+          "name": "project-published",
+          "pass": true
+        },
+        {
+          "name": "published-media-via-dedicated-reader",
+          "pass": false
+        },
+        {
+          "name": "service-published",
+          "pass": true
+        },
+        {
+          "name": "project-published",
+          "pass": true
+        },
+        {
+          "name": "published-media-via-dedicated-reader",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "m2-article-published",
+          "pass": true
+        },
+        {
+          "name": "concurrent-identical-contact-accepted",
+          "pass": true,
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        {
+          "name": "concurrent-contact-single-id",
+          "pass": true
+        },
+        {
+          "name": "idempotency-payload-conflict",
+          "pass": true
+        },
+        {
+          "name": "concurrent-cms-version-conflict",
+          "pass": false,
+          "statuses": [
+            503,
+            200
+          ]
+        },
+        {
+          "name": "native-live-cms-version-conflict",
+          "pass": true,
+          "results": [
+            "committed",
+            "40001"
+          ]
+        },
+        {
+          "name": "session-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "published-content-survives-server-restart",
+          "pass": true
+        },
+        {
+          "name": "contact-survives-server-restart",
+          "pass": true
+        }
+      ],
+      "ids": {
+        "service": "2d592898-444c-487c-bd76-9b424b2d0a8e",
+        "project": "69714e96-3070-4d91-99bf-7e0ff0f4b7ed",
+        "article": "330822c0-c8a6-4985-b911-f1bf6715ea15"
+      },
+      "contactId": "a3c0e95c-110f-4c2e-be21-b8e17bb606cf"
+    },
+    "nativeRace": {
+      "executedAt": "2026-11-18T14:38:11.825Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "role": "v2_admin_runtime",
+      "syntheticContentId": "69714e96-3070-4d91-99bf-7e0ff0f4b7ed",
+      "results": [
+        "committed",
+        "40001"
+      ],
+      "outcome": "passed"
+    },
+    "providerAuthStorage": {
+      "executedAt": "2026-11-18T14:43:33.837Z",
+      "checks": [
+        {
+          "name": "real-provider-password-login",
+          "pass": true
+        },
+        {
+          "name": "real-provider-refresh",
+          "pass": true
+        },
+        {
+          "name": "refreshed-provider-user",
+          "pass": true
+        },
+        {
+          "name": "real-provider-local-logout",
+          "pass": true
+        },
+        {
+          "name": "reader-cannot-list",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "reader-cannot-sign",
+          "pass": true,
+          "status": 400
+        }
+      ],
+      "outcome": "passed"
+    },
+    "v1CatalogComparison": {
+      "executedAt": "2026-11-18T14:32:23.518Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "customerRowsRead": false,
+      "checks": [
+        {
+          "name": "relations",
+          "rows": 3,
+          "sha256": "8e06a45fbb52540259342d821245e073223055410f09d4ee9e1be1c6e325cab1",
+          "pass": true
+        },
+        {
+          "name": "columns",
+          "rows": 36,
+          "sha256": "86423cefddfa9156b11e515c802f35b72badd8fca862a62e8f53657a9b88939f",
+          "pass": true
+        },
+        {
+          "name": "constraints",
+          "rows": 6,
+          "sha256": "6c774dadf6ff99de0f96d436388dfa3626ef2aa5a407a6f5b449d9727a9eca74",
+          "pass": true
+        },
+        {
+          "name": "indexes",
+          "rows": 1,
+          "sha256": "f15cb3ddeac9d66cc178cd728991f5b2463f353a2f35b8901a447ee07969276c",
+          "pass": true
+        },
+        {
+          "name": "policies",
+          "rows": 1,
+          "sha256": "c36aef66e8283c260f1958717c58e4b565b8c4b121f75d0faac267585b2810f1",
+          "pass": true
+        },
+        {
+          "name": "functions",
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pass": true
+        },
+        {
+          "name": "providerHelpers",
+          "rows": 3,
+          "sha256": "5eb96ea0f888df77b0d0323deabb842b9caa36c953309f7123478d37924e18fb",
+          "pass": true
+        },
+        {
+          "name": "eventTriggers",
+          "rows": 6,
+          "sha256": "fa74f5e4138fce668896368bf861724c069359874ea0573dba7863988eb03635",
+          "pass": true
+        }
+      ],
+      "outcome": "passed"
+    },
+    "currentRuntimeProbe": {
+      "executedAt": "2026-11-19T00:39:55.127Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "checks": [
+        {
+          "name": "connection",
+          "role": "v2_public_runtime",
+          "pass": false,
+          "sqlstate": "ENOTFOUND"
+        },
+        {
+          "name": "connection",
+          "role": "v2_admin_runtime",
+          "pass": false,
+          "sqlstate": "ENOTFOUND"
+        },
+        {
+          "name": "connection",
+          "role": "v2_session_runtime",
+          "pass": false,
+          "sqlstate": "ENOTFOUND"
+        }
+      ],
+      "outcome": "failed"
+    },
+    "fixtureJournal": {
+      "images": {
+        "/images/service-aluminium.jpg": "/api/media/cd6f251a-5ee0-4e90-bd6d-169c5807622b",
+        "/images/service-steel.jpg": "/api/media/35d124a4-f23e-4a49-aae9-1dc168f8f590",
+        "/images/service-roof.jpg": "/api/media/666c11a1-9925-4eeb-9cc1-ac503d61352c",
+        "/images/service-ceiling.jpg": "/api/media/30634fe1-34f2-49ba-bf42-ba71e0b280f3",
+        "/images/service-gate.jpg": "/api/media/3131091e-a871-4e98-b9dd-9d3b2dc5066a",
+        "/images/project-roof.jpg": "/api/media/35b6726b-78fd-45d6-8c5e-5bd2216ff89e",
+        "/images/project-gate.jpg": "/api/media/96e62c92-fee7-47e4-ac27-c230986cc62c",
+        "/images/project-metal.jpg": "/api/media/06acf072-7e9a-43b1-b4c5-bb422b8a44a5"
+      },
+      "content": {
+        "service-1": {
+          "id": "b431957f-6eb2-4d46-8483-574c1703bcd2",
+          "published": true
+        },
+        "service-2": {
+          "id": "9ed28d8a-ed91-4622-86fe-40c12708c4c1",
+          "published": true
+        },
+        "service-3": {
+          "id": "8dad9cae-ec21-4025-836c-01eb9482fcb0",
+          "published": true
+        },
+        "service-4": {
+          "id": "296b67cf-ac8b-4785-b944-2d5cc7b7c253",
+          "published": true
+        },
+        "service-5": {
+          "id": "845d70bf-acb6-4f99-8622-88bd3dc93217",
+          "published": true
+        },
+        "project-1": {
+          "id": "253fd8ba-f917-4b11-9d98-c2d8eeb0940f",
+          "published": true
+        },
+        "project-2": {
+          "id": "842e6c0c-9cdc-4f3b-bbe2-532562cc3c12",
+          "published": true
+        },
+        "project-3": {
+          "id": "8d6e4c1a-04e6-4583-aa30-96892c1b8055",
+          "published": true
+        }
+      },
+      "articles": {
+        "article-1": {
+          "id": "a96eea63-e340-4a88-b582-a8b1e28ddc06",
+          "published": true
+        },
+        "article-2": {
+          "id": "7f41ba68-b56f-4522-8e44-170d3f4297bf",
+          "published": true
+        },
+        "article-3": {
+          "id": "62b5f3cb-8fd4-4f01-b280-1b95337247ae",
+          "published": true
+        }
+      },
+      "pending": {
+        "operation": "article-create",
+        "fixture": "article-4",
+        "slug": "cong-hang-rao-hop-khong-gian"
+      },
+      "outcome": "in-progress"
+    },
+    "liveBrowser": {
+      "executedAt": "2026-11-18T14:45:24.520Z",
+      "checks": [
+        {
+          "name": "live-service-rendered",
+          "pass": true
+        },
+        {
+          "name": "live-storage-image-loaded",
+          "pass": true
+        }
+      ],
+      "outcome": "failed"
+    },
+    "networkDiagnosis": {
+      "executedAt": "2026-11-19T00:41:29.135Z",
+      "targetFingerprint": "bcfd609e681801d3",
+      "dns": [
+        {
+          "name": "database",
+          "method": "lookup",
+          "pass": false,
+          "code": "ENOTFOUND"
+        },
+        {
+          "name": "database",
+          "method": "resolve4",
+          "pass": false,
+          "code": "ENODATA"
+        },
+        {
+          "name": "database",
+          "method": "resolve6",
+          "records": 1,
+          "pass": true
+        },
+        {
+          "name": "auth-storage",
+          "method": "lookup",
+          "records": 2,
+          "pass": true
+        },
+        {
+          "name": "auth-storage",
+          "method": "resolve4",
+          "records": 2,
+          "pass": true
+        },
+        {
+          "name": "auth-storage",
+          "method": "resolve6",
+          "pass": false,
+          "code": "ENODATA"
+        }
+      ],
+      "project": {
+        "targetMatches": true,
+        "status": "ACTIVE_HEALTHY",
+        "region": "ap-northeast-1"
+      },
+      "ipv6Tcp": {
+        "pass": false,
+        "code": "ENETUNREACH"
+      }
+    }
+  },
+  "localVerification": {
+    "fullUnitTests": {
+      "passed": 326,
+      "total": 326
+    },
+    "focusedReceiptAndMedia": {
+      "passed": 17,
+      "total": 17
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "postFixBuildAndBrowserRegression": "in-progress"
+  },
+  "limitations": [
+    "Current network has no IPv6 route; project is ACTIVE_HEALTHY. A verified project Session pooler hostname is pending from Owner.",
+    "Fixture journal has an unknown article-create outcome. Reconcile the exact slug before replaying any write.",
+    "Native SQL race passed; earlier HTTP race returned 200/503 and remains a failed HTTP attempt.",
+    "Public page and Storage image rendered in a real browser; full browser Auth flow has not passed. The harness submit selector was corrected for the implicit submit button.",
+    "No default runtime activation, hosting, paid OpenAI, database reset or V1/resource cleanup performed."
+  ]
+}

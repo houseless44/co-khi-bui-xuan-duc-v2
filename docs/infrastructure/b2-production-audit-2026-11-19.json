@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-11-19T01:05:01.958Z",
+  "productionOnly": true,
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "outcome": "passed"
+}
