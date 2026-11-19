@@ -31,7 +31,15 @@ interface UploadFacts {
 }
 // A structural type/assertion/JSON clone is insufficient: only successful verification
 // can create a receipt. Facts never leave this server-only local preparation boundary.
-const receipts = new WeakMap<VerifiedMediaUpload, UploadFacts>();
+// Next can load separate route module instances while the process-wide DAL survives.
+// Share provenance within that server process; JSON copies still cannot become keys.
+const receiptState = globalThis as typeof globalThis & {
+  v2VerifiedMediaReceiptsV1?: WeakMap<VerifiedMediaUpload, UploadFacts>;
+};
+const receipts = (receiptState.v2VerifiedMediaReceiptsV1 ??= new WeakMap<
+  VerifiedMediaUpload,
+  UploadFacts
+>());
 const verificationFailed = () =>
   new AppError('MEDIA_VERIFICATION_FAILED', 409, 'Cần kiểm tra lại ảnh đã tải.');
 const conflict = () =>

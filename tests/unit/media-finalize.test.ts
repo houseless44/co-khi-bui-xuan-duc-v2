@@ -99,6 +99,39 @@ describe('verified upload receipt and transactional ready CAS on local SQL', () 
     });
   });
 
+  it('retains verified receipt provenance across server route module instances', async () => {
+    const id = await pending();
+    const receipt = await verified(id);
+    vi.resetModules();
+    const otherRoute = await import('../../src/lib/media-finalize');
+    expect(otherRoute.finalizePostgresMedia).not.toBe(finalizePostgresMedia);
+    await expect(otherRoute.finalizePostgresMedia(client, receipt, authorize)).resolves.toEqual({
+      id,
+      version: 2,
+    });
+    await expect(
+      otherRoute.finalizePostgresMedia(client, { ...receipt }, authorize),
+    ).rejects.toMatchObject({ code: 'MEDIA_VERIFICATION_FAILED' });
+    const query = vi.fn().mockResolvedValue({ rows: [{ value: { id, version: 2 } }] });
+    await expect(
+      otherRoute.finalizeMediaOperation({ query }, receipt, Buffer.alloc(32), Buffer.alloc(32)),
+    ).resolves.toEqual({ id, version: 2 });
+    expect(query).toHaveBeenCalledWith(
+      'SELECT v2.finalize_media($1,$2,$3::jsonb) AS value',
+      expect.any(Array),
+    );
+    query.mockClear();
+    await expect(
+      otherRoute.finalizeMediaOperation(
+        { query },
+        { ...receipt },
+        Buffer.alloc(32),
+        Buffer.alloc(32),
+      ),
+    ).rejects.toMatchObject({ code: 'MEDIA_VERIFICATION_FAILED' });
+    expect(query).not.toHaveBeenCalled();
+  });
+
   it('rejects modified bytes or identity before any DB mutation', async () => {
     const id = await pending();
     const modified = Uint8Array.from(normalized);
