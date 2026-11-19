@@ -1,6 +1,8 @@
 ﻿# Kế hoạch triển khai V2 — Owner-approved T01–T30
 
-Baseline: 09/11/2026. Bảy module và 75 tiêu chí đã duyệt; kiến trúc V1.0 tại docs/decisions/0001-architecture.md. Owner cấp A+B1; B2–B5 chưa cấp.
+Baseline: 09/11/2026. Bảy module và 75 tiêu chí đã duyệt; kiến trúc V1.0 tại docs/decisions/0001-architecture.md. Owner cấp A+B1; B2–B5 chưa cấp tại baseline.
+
+Tiếp nối 19/11/2026: Owner xác nhận [B2 hoàn tất loopback/Supabase](../docs/evidence/b2-live-completion-2026-11-19.md). B3 chỉ được lập phương án, chưa triển khai/mua dịch vụ/DNS; B4/B5 chưa cấp. Xem [kế hoạch R06/B3](b3.md), [so sánh hosting](../docs/infrastructure/b3-hosting-proposal-2026-11-19.md), [báo cáo Owner](../docs/evidence/b2-acceptance-b3-decision-2026-11-19.md). Giữ nguyên các task chưa hoàn tất/75 AC; các gate B2 bên dưới là lịch sử baseline.
 
 ## Quy tắc thực hiện
 

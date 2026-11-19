@@ -33,6 +33,13 @@ Ownerapproved30tasks. Current authority: A+B1 granted; Owner conditionally autho
 - [ ] T29 Slides/speech/measured10–15minrehearsal.
 - [ ] T30 Handover/openissues/fallback.
 
+## B3 planning — 19/11/2026
+
+- [x] Owner xác nhận B2 hoàn tất: [completion](../docs/evidence/b2-live-completion-2026-11-19.md); các trạng thái blocked/mock phía dưới là checkpoint lịch sử đã được kết quả cuối supersede.
+- [x] R06 lập [so sánh hosting/secrets/rollback](../docs/infrastructure/b3-hosting-proposal-2026-11-19.md), [kế hoạch B3](b3.md), [báo cáo Owner](../docs/evidence/b2-acceptance-b3-decision-2026-11-19.md).
+- [ ] Owner chọn platform/gói/budget/quyền B3; chưa deployment/mua dịch vụ/DNS.
+- [ ] B3-01–07 thực thi/live verification sau phê duyệt. B4/B5 ngoài phạm vi; không tự đóng các task sản phẩm còn mở hoặc thay 75 AC/M2.
+
 ## Checkpoints (verify/report/continue, not permission stops)
 
 - [x] AfterT03 baselineverification/report.
