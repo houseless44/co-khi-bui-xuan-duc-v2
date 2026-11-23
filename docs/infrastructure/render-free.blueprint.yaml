@@ -1,9 +1,9 @@
-# DRAFT ONLY. Creating a Render service starts an Internet deployment even with
-# auto-deploy off. Do not apply before Owner B3-05 approval and target binding.
+# Owner approved ONE academic demo Free service on 23/11/2026.
+# Account/repository and actual service binding are still required before activation.
 # No production secret values belong here. No database, disk, DNS or paid service.
 services:
   - type: web
-    name: v2-demo-owner-target-required
+    name: co-khi-bui-xuan-duc-v2-demo
     runtime: node
     plan: free
     region: singapore
@@ -14,7 +14,7 @@ services:
     healthCheckPath: /api/health/ready
     envVars:
       - key: NODE_VERSION
-        value: 24.8.0
+        value: 24.22.1
       - key: NEXT_TELEMETRY_DISABLED
         value: '1'
       - key: APP_MODE
@@ -65,5 +65,5 @@ services:
         sync: false
       - key: V2_MEDIA_READER_PASSWORD
         sync: false
-# Bind safely only after B3-05; never copy .env or enable automatic generation of
-# stable session/HMAC keys. Pin/review the Linux Node patch before activation.
+# Transfer only allowlisted runtime values through the authenticated API, never
+# provisioning credentials or whole .env files. Keep existing session/HMAC keys.

@@ -1,5 +1,7 @@
 # B3 Render — kết quả chuẩn bị trình Owner, 23/11/2026
 
+**Superseded về authority:** Owner sau đó duyệt triển khai một demo Render Free, giảm các gate nâng cao. [Quyền mới và checklist tối thiểu](../infrastructure/b3-academic-demo-authorization-2026-11-23.md). Các kết quả và nhận xét dưới đây giữ làm checkpoint lịch sử; không còn coi independent review/Linux benchmark trước deploy là gate bắt buộc của demo. Login Render và repository nguồn vẫn là điều kiện access cần có.
+
 **Trạng thái: candidate local đã chuẩn bị; chưa GO B3-05, chưa có URL Internet.** Owner chỉ cấp B3-01–04: code/config/tests/resource/security review. Chọn Render, ưu tiên Singapore, mục tiêu 0 USD; Starter 7 USD chỉ cân nhắc, chưa thanh toán; không duyệt 25 USD. Không tạo service kể cả Free, đặt hosting secrets, deployment, DNS hoặc paid OpenAI trong đợt này.
 
 ## Kết quả và giới hạn tài nguyên
