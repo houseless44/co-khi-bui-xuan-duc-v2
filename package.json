@@ -9,6 +9,7 @@
     "dev": "next dev --hostname 127.0.0.1 --webpack",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
+    "start:hosted": "node scripts/start-hosted.mjs",
     "local:setup": "node scripts/setup-local.mjs",
     "local:reset": "node scripts/setup-local.mjs --reset",
     "typecheck": "tsc --noEmit",

@@ -2,6 +2,8 @@
 
 19/11/2026; baseline `085c2c3`, media fix `18aa232`. Owner đã xác nhận B2 hoàn tất. Đợt hiện tại chỉ lập phương án B3, chưa deploy/thay đổi live resources.
 
+**Cập nhật quyết định:** Owner sau đó chọn Render/Singapore, mục tiêu Free 0 USD, chỉ cấp B3-01–04. Đề xuất 25 USD bên dưới giữ làm lịch sử và không được duyệt. [Kết quả chuẩn bị 23/11 và các gate trước B3-05](b3-preparation-2026-11-23.md); chưa có hosting Internet.
+
 ## B2 đã được chứng minh
 
 Website loopback dùng **Supabase thật**, project `dacs2-contact-test`, fingerprint `bcfd609e681801d3`. Kết quả dưới đây dẫn từ [completion](b2-live-completion-2026-11-19.md) / [receipt cuối](../infrastructure/b2-live-final-2026-11-19.json), không phải tests mới của đợt planning.

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "status": "PREPARATION_CANDIDATE_NOT_DEPLOYMENT_APPROVAL",
+  "baseCommit": "794e111",
+  "hashPolicy": "SHA-256 UTF-8 with CRLF normalized to LF; sorted paths; not a compiled Linux release artifact",
+  "sourceInventorySha256": "812900586379d0cbc1cd72b7cd5a6c75681ac4fe0d521cdb5b655f30a59ab7d8",
+  "inventory": [
+    {
+      "path": "docs/infrastructure/render-free.blueprint.yaml",
+      "sha256Utf8LF": "fa6069194bca54ef2b06f8d1eebd76c137c3a4015e0541d68027deda6e494d4f"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256Utf8LF": "4cd2cd1a7a9ee3fbd4667644b35c55701779146677ffa12b5f6b9fdbc1220c36"
+    },
+    {
+      "path": "package.json",
+      "sha256Utf8LF": "0210fb1189a8867957b16906fdb34a4e17e725de889c11b5750457c78d116151"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256Utf8LF": "103dcb5b778745247e007bc5473fad8d791a6f74f3980b387fbee638d727bb7b"
+    },
+    {
+      "path": "scripts/measure-b3-resources.mjs",
+      "sha256Utf8LF": "445a5a2987fc0838db11e7b1f9a813acb24c1cc9bf9b838be30378caae17697c"
+    },
+    {
+      "path": "scripts/start-hosted.mjs",
+      "sha256Utf8LF": "d1dc083897d0252a79f9139ff05114fbb01a47f8bd8e7aa5cbb0a1988237dac5"
+    },
+    {
+      "path": "src/app/api/admin/login/route.ts",
+      "sha256Utf8LF": "77ddc2477c4046a1deda777f761181e5d3c8a95d4bbdfecf1fb0a818e3448d34"
+    },
+    {
+      "path": "src/app/api/admin/logout/route.ts",
+      "sha256Utf8LF": "32652d0558dfcaaba9a60b2647f0dc43ee7c319f97a60eb481cf060ec51e7768"
+    },
+    {
+      "path": "src/app/api/admin/media/route.ts",
+      "sha256Utf8LF": "6a1d97aeab75a5ec97f05cf127be5e2e44eb8b675d46f42aaf4011acae99c302"
+    },
+    {
+      "path": "src/app/api/chat/route.ts",
+      "sha256Utf8LF": "e7bd79e8e26c07a219795837764ccda6b9b8dee879424b14d725983dd0ee72c2"
+    },
+    {
+      "path": "src/app/api/contact-requests/route.ts",
+      "sha256Utf8LF": "d71cb83c2425c148f3960bb1a1621ce997dc3f4bac782d058a0eb76fc3b8833e"
+    },
+    {
+      "path": "src/app/api/health/live/route.ts",
+      "sha256Utf8LF": "0df70b6ba680a87555b9e0e7d5149bd29a8d04998f792913d16caf5f018efb33"
+    },
+    {
+      "path": "src/app/api/health/ready/route.ts",
+      "sha256Utf8LF": "6b035ebedbfe5a53f234db0035e8c61d8f13281bf6112b7c3e0418b4ec8bcccd"
+    },
+    {
+      "path": "src/lib/auth-runtime.ts",
+      "sha256Utf8LF": "1de01712ac9a58d7bd57bfd4a7ef3c9d4bb412123127e8584db493b5771722b1"
+    },
+    {
+      "path": "src/lib/hosted-admission.ts",
+      "sha256Utf8LF": "681c35dccf4281320cd72fa67c63d441deff555781324cd4bc18e3923a176156"
+    },
+    {
+      "path": "src/lib/http.ts",
+      "sha256Utf8LF": "23f123ef4be67236e9e20540dd0c810b30c4ae65ea592b0a094520a0882d8d55"
+    },
+    {
+      "path": "src/lib/runtime-readiness.ts",
+      "sha256Utf8LF": "38373c3dff620dcc549d656d77bdbf2ccd822263006c6c2d61ada1bca3be043e"
+    },
+    {
+      "path": "src/lib/runtime.ts",
+      "sha256Utf8LF": "1eb44d50c2009577b2ac900e73c0bbf0ce249eafeed80fdb16da5015bfea71fa"
+    },
+    {
+      "path": "tests/unit/b3-resource-measurement.test.ts",
+      "sha256Utf8LF": "61211ccd2c2ca0106f97ff1ad5b7a1e280ca78acb7dd40bb42f68061633d1296"
+    },
+    {
+      "path": "tests/unit/hosted-admission.test.ts",
+      "sha256Utf8LF": "a69063084f6e3d4c3121183ab84abc9b19a6f90c17095110f4b58f549bd52f30"
+    },
+    {
+      "path": "tests/unit/hosted-login-route.test.ts",
+      "sha256Utf8LF": "3c50e2fe309e9535288aece580df2cdd819fff606b5542404adc49e99f6310f4"
+    },
+    {
+      "path": "tests/unit/hosted-runtime.test.ts",
+      "sha256Utf8LF": "947a259652d6970a1a17e779c8676309bda8c0cd1fb2793f9b0191acc44ebd2e"
+    },
+    {
+      "path": "tests/unit/runtime-readiness.test.ts",
+      "sha256Utf8LF": "e9ce7bdc71d7b976225bc8a7d1225fcbcc364d8ff34766086f12a4b07052a22c"
+    }
+  ],
+  "quality": {
+    "unit": {
+      "passed": 351,
+      "total": 351,
+      "files": 55,
+      "command": "npm test -- --maxWorkers=1"
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionAuditVulnerabilities": 0,
+    "browser": {
+      "expected": 40,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "profile": "isolated-production-loopback-mock",
+      "artifact": ".artifacts/e2e-isolated-1795413320165-e30ef73d"
+    },
+    "independentReview": "blocked_by_subagent_usage_limit"
+  },
+  "target": {
+    "provider": "Render",
+    "region": "singapore",
+    "plan": "free",
+    "accountVerified": false,
+    "serviceId": null,
+    "url": null,
+    "created": false
+  },
+  "authority": {
+    "preparationOnly": true,
+    "paymentApproved": false,
+    "deploymentApproved": false,
+    "hostingSecretsConfigured": false,
+    "dnsConfigured": false
+  },
+  "blockers": [
+    "independent security review",
+    "Linux 512 MB/CPU and shutdown validation",
+    "accepted or verified client policy",
+    "account/billing/quota and exact target binding"
+  ],
+  "inventoryScope": "B3 source/test/config plus lockfile anchored on baseCommit; not a full deployment manifest; unrelated Owner changes excluded"
+}

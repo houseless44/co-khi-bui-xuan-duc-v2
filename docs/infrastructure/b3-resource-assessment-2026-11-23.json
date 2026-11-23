@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "measured",
+  "profile": "local-mock-only",
+  "platform": "win32",
+  "node": "v24.8.0",
+  "options": {
+    "requests": 24,
+    "concurrency": 1
+  },
+  "startedAt": "2026-11-23T05:52:42.927Z",
+  "limits": [
+    "Single owned Node RSS including native sharp; excludes build, sampler, OS and other processes",
+    "No live Auth/DB/Storage, network hosting, TLS/proxy, upload route or provider latency tested",
+    "Short synthetic load; padded PNG and random JPEG are not representative of every 2 MiB photo",
+    "RSS sampling may miss brief spikes; high-water includes startup and fixture generation",
+    "Image workload mirrors decoding pipeline directly; concurrency >1 bypasses hosted media admission",
+    "No 512 MiB acceptance claim: no exclusive Linux cgroup limit or OOM/release overlap test"
+  ],
+  "capabilities": {
+    "cgroup": {
+      "status": "unavailable on this platform"
+    },
+    "docker": "CLI unavailable",
+    "enforced512MiB": false
+  },
+  "http": {
+    "route": "/",
+    "latency": {
+      "count": 24,
+      "p50Ms": 75.68899999999849,
+      "p95Ms": 187.12590000001364,
+      "maxMs": 1135.2407000000094
+    }
+  },
+  "image": {
+    "bytes": 2097152,
+    "width": 5000,
+    "height": 4000,
+    "fixture": "exact 2 MiB 20MP padded PNG plus high-entropy 3MP JPEG",
+    "jpegBytes": 1451304,
+    "latency": {
+      "count": 2,
+      "p50Ms": 846.4912000000004,
+      "p95Ms": 1333.7120999999997,
+      "maxMs": 1333.7120999999997
+    }
+  },
+  "memory": {
+    "sampledPeakRssBytes": 219250688,
+    "highWaterRssBytes": 219291648,
+    "samples": 64,
+    "intervalMs": 25
+  },
+  "finishedAt": "2026-11-23T05:54:33.504Z",
+  "assessment": "LOCAL_WINDOWS_MOCK_ONLY_NOT_512MB_ACCEPTED",
+  "hostingCreated": false,
+  "internetDeployment": false,
+  "ownerBudgetTargetUSD": 0,
+  "paidPlanApproved": false
+}

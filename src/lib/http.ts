@@ -38,28 +38,44 @@ export async function handle(work: () => unknown | Promise<unknown>) {
   }
 }
 
-export async function readJson(request: Request, limit = 32_768): Promise<unknown> {
-  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
-    throw new AppError('CONTENT_TYPE', 415, 'Yêu cầu phải sử dụng dữ liệu JSON.');
-  }
+export async function readBoundedBody(request: Request, limit: number, timeoutMs = 10_000) {
   if (Number(request.headers.get('content-length')) > limit)
     throw new AppError('PAYLOAD_TOO_LARGE', 413, 'Nội dung quá dài.');
   const reader = request.body?.getReader();
   if (!reader) throw new AppError('INVALID_JSON', 400, 'Thiếu dữ liệu gửi.');
   const chunks: Uint8Array[] = [];
   let length = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    length += value.byteLength;
-    if (length > limit) {
-      await reader.cancel();
-      throw new AppError('PAYLOAD_TOO_LARGE', 413, 'Nội dung quá dài.');
-    }
-    chunks.push(value);
-  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new AppError('REQUEST_TIMEOUT', 408, 'Hết thời gian nhận dữ liệu.'));
+      void reader.cancel().catch(() => {});
+    }, timeoutMs);
+  });
   try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), timeout]);
+      if (done) break;
+      length += value.byteLength;
+      if (length > limit) {
+        void reader.cancel().catch(() => {});
+        throw new AppError('PAYLOAD_TOO_LARGE', 413, 'Nội dung quá dài.');
+      }
+      chunks.push(value);
+    }
+    return Buffer.concat(chunks);
+  } finally {
+    clearTimeout(timer);
+    reader.releaseLock();
+  }
+}
+
+export async function readJson(request: Request, limit = 32_768): Promise<unknown> {
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json')
+    throw new AppError('CONTENT_TYPE', 415, 'Yêu cầu phải sử dụng dữ liệu JSON.');
+  const bytes = await readBoundedBody(request, limit);
+  try {
+    return JSON.parse(bytes.toString('utf8'));
   } catch {
     throw new AppError('INVALID_JSON', 400, 'Dữ liệu gửi không hợp lệ.');
   }

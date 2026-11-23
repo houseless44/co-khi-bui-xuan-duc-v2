@@ -4,7 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 import { resolve } from 'node:path';
 
-if (existsSync('.env.local')) {
+// An isolated runner supplies both synthetic credentials; do not read live local
+// configuration when no fallback value is needed.
+if (
+  (!process.env.LOCAL_ADMIN_EMAIL || !process.env.LOCAL_ADMIN_PASSWORD) &&
+  existsSync('.env.local')
+) {
   const local = parseEnv(readFileSync('.env.local', 'utf8'));
   for (const key of ['LOCAL_ADMIN_EMAIL', 'LOCAL_ADMIN_PASSWORD']) process.env[key] ??= local[key];
 }

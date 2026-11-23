@@ -2,6 +2,19 @@
 
 Khảo sát 19/11/2026; **chỉ planning, chưa có quyền deployment/mua dịch vụ/DNS**. Không kích hoạt paid OpenAI. Baseline source `085c2c3`, B2 hoàn tất trong phạm vi loopback với Supabase thật.
 
+## Quyết định mới của Owner — supersede đề xuất 25 USD bên dưới
+
+Owner chọn Render, ưu tiên Singapore; mục tiêu **0 USD/tháng**. Chỉ cấp B3-01–04 cho code/config/test/resource/security review. Starter khoảng 7 USD chỉ được cân nhắc; **chưa có khoản thanh toán nào được duyệt**, không tạo service/deploy Internet/đặt hosting secrets/DNS. Đề xuất 25 USD bên dưới là lịch sử, không còn là lựa chọn được đề nghị thực thi. Xem [kết quả chuẩn bị và các gate B3-05](../evidence/b3-preparation-2026-11-19.md).
+
+[Kết quả hiện tại 23/11](../evidence/b3-preparation-2026-11-23.md): resource local/mock khoảng 209 MiB peak RSS, chưa chứng minh Linux 512 MB/0,1 CPU; chưa GO B3-05 và chưa có URL Internet.
+
+| Candidate hiện tại | CPU/RAM niêm yết | Điều kiện demo / quyết định |
+|---|---|---|
+| Render Free | 0,1 CPU / 512 MB | Chỉ candidate demo. Cần chấp nhận ngủ/wake, quota và khả năng bị suspend do traffic DB/Storage ngoài Render; chưa chứng minh fit 512 MB trên Linux |
+| Starter (`0.5c-512mb`) | 0,5 CPU / 512 MB | Khoảng 7 USD compute/tháng cộng usage/thuế nếu có; giải quyết sleep/CPU, **không tăng RAM**; chỉ chọn sau approval thanh toán riêng |
+
+[Compute hiện hành](https://render.com/docs/compute-plans), [Free limits](https://render.com/docs/free), [giá compute](https://render.com/hosting/docker). Với mục tiêu 0 USD, trước B3-05 cần kiểm tra workspace/quota/payment-method và cơ chế tránh overage; Free không đồng nghĩa mọi usage trên tài khoản luôn miễn phí. Không thêm thẻ hoặc tự nâng gói; hết quota thì chấp nhận dừng. Không dùng ping/cron để né idle sleep. Các giới hạn Free là điều kiện demo Owner cần duyệt, không phải SLA production.
+
 ## So sánh và khuyến nghị
 
 | Nền tảng | Chạy ứng dụng | Bảo mật và ràng buộc | Chi phí tham khảo USD/tháng | Bảo trì |

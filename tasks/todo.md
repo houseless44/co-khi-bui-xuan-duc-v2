@@ -37,7 +37,8 @@ Ownerapproved30tasks. Current authority: A+B1 granted; Owner conditionally autho
 
 - [x] Owner xác nhận B2 hoàn tất: [completion](../docs/evidence/b2-live-completion-2026-11-19.md); các trạng thái blocked/mock phía dưới là checkpoint lịch sử đã được kết quả cuối supersede.
 - [x] R06 lập [so sánh hosting/secrets/rollback](../docs/infrastructure/b3-hosting-proposal-2026-11-19.md), [kế hoạch B3](b3.md), [báo cáo Owner](../docs/evidence/b2-acceptance-b3-decision-2026-11-19.md).
-- [ ] Owner chọn platform/gói/budget/quyền B3; chưa deployment/mua dịch vụ/DNS.
+- [x] Owner chọn Render/Singapore, mục tiêu Free 0 USD; cho chuẩn bị B3-01–04, chưa deployment/mua dịch vụ/hosting secrets/DNS. Starter 7 USD chưa duyệt thanh toán; 25 USD không duyệt.
+- [x] Candidate code/config/tests/resource local: [kết quả 23/11](../docs/evidence/b3-preparation-2026-11-23.md); chưa có URL Internet. Các gate Linux/review/target còn mở, không đóng B3-04 hoặc B3-05 bằng local results.
 - [ ] B3-01–07 thực thi/live verification sau phê duyệt. B4/B5 ngoài phạm vi; không tự đóng các task sản phẩm còn mở hoặc thay 75 AC/M2.
 
 ## Checkpoints (verify/report/continue, not permission stops)

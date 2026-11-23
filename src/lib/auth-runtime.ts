@@ -3,7 +3,7 @@ import { createAuthProviderHttp } from './auth-provider-http';
 import { createDurableAuthService } from './durable-auth-service';
 import { AppError } from './errors';
 import { getDatabaseRuntime } from './database-runtime';
-import { runtimeMode } from './runtime';
+import { loginClientScope, runtimeMode } from './runtime';
 import { getSessions } from './store';
 import type { SessionKeyring } from './session-envelope';
 import { readDurableSessionSecret } from './durable-session';
@@ -70,9 +70,9 @@ function live() {
   return liveService;
 }
 
-export async function loginAdmin(email: string, password: string) {
+export async function loginAdmin(email: string, password: string, request?: Request) {
   if (runtimeMode() === 'mock') return getSessions().login(email, password, 'loopback');
-  return live().login({ email, password, trustedClient: 'loopback' });
+  return live().login({ email, password, trustedClient: loginClientScope(request) });
 }
 export async function verifyAdmin(token: string | undefined, csrfToken?: string) {
   if (!token) throw denied();

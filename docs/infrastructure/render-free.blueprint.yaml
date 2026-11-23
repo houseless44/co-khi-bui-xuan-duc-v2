@@ -1,0 +1,69 @@
+# DRAFT ONLY. Creating a Render service starts an Internet deployment even with
+# auto-deploy off. Do not apply before Owner B3-05 approval and target binding.
+# No production secret values belong here. No database, disk, DNS or paid service.
+services:
+  - type: web
+    name: v2-demo-owner-target-required
+    runtime: node
+    plan: free
+    region: singapore
+    numInstances: 1
+    autoDeployTrigger: off
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:hosted
+    healthCheckPath: /api/health/ready
+    envVars:
+      - key: NODE_VERSION
+        value: 24.8.0
+      - key: NEXT_TELEMETRY_DISABLED
+        value: '1'
+      - key: APP_MODE
+        value: supabase
+      - key: V2_HOSTED_APPROVED
+        sync: false
+      - key: V2_RENDER_SERVICE_ID
+        sync: false
+      - key: V2_PUBLIC_ORIGIN
+        sync: false
+      - key: V2_HOSTED_CLIENT_POLICY
+        sync: false
+      - key: V2_LIVE_APPROVED
+        sync: false
+      - key: V2_TARGET_FINGERPRINT
+        value: bcfd609e681801d3
+      - key: V2_DATABASE_HOST
+        sync: false
+      - key: V2_PUBLIC_DATABASE_URL
+        sync: false
+      - key: V2_ADMIN_DATABASE_URL
+        sync: false
+      - key: V2_SESSION_DATABASE_URL
+        sync: false
+      - key: V2_DATABASE_CA
+        sync: false
+      - key: V2_CONTACT_HMAC_VERSION
+        sync: false
+      - key: V2_CONTACT_HMAC_KEY
+        sync: false
+      - key: V2_SUPABASE_URL
+        sync: false
+      - key: V2_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: V2_ADMIN_SUBJECT
+        sync: false
+      - key: V2_SESSION_ACTIVE_KEY_VERSION
+        sync: false
+      - key: V2_SESSION_KEYS_JSON
+        sync: false
+      - key: V2_LIMITER_KEYS_JSON
+        sync: false
+      - key: V2_MEDIA_BUCKET
+        value: v2-media
+      - key: V2_MEDIA_READER_SUBJECT
+        sync: false
+      - key: V2_MEDIA_READER_EMAIL
+        sync: false
+      - key: V2_MEDIA_READER_PASSWORD
+        sync: false
+# Bind safely only after B3-05; never copy .env or enable automatic generation of
+# stable session/HMAC keys. Pin/review the Linux Node patch before activation.
