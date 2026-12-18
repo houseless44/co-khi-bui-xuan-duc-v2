@@ -1,0 +1,46 @@
+.card-slideshow {
+  position: relative;
+  overflow: hidden;
+}
+.card-slide-link,
+.card-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.card-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-slide-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  background: rgb(10 30 48 / 85%);
+  color: white;
+  cursor: pointer;
+}
+.card-slide-toggle:focus-visible {
+  outline: 3px solid #c9b27b;
+  outline-offset: 3px;
+}
+.service-card h3 a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-slide {
+    transform: none !important;
+  }
+}

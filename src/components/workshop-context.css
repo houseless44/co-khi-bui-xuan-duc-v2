@@ -1,0 +1,48 @@
+.workshop-context {
+  background: #eceeea;
+}
+.context-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.context-scene {
+  margin: 0;
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.context-scene-image {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--navy);
+}
+.context-scene-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.context-scene figcaption {
+  padding: 1.25rem;
+  border-top: 3px solid var(--gold);
+}
+.context-scene figcaption strong {
+  display: block;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+.context-scene figcaption span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.context-scene--compact {
+  margin-top: 2rem;
+}
+@media (max-width: 760px) {
+  .context-scene-grid {
+    grid-template-columns: 1fr;
+  }
+}
